@@ -20,7 +20,7 @@ t = [dict(nome="Candelária, volta na praça, dia", pontos=volta("Candelária", 
 for q in t: q["segundos"] = seg
 reg = R / "ferramentas/registro"; reg.mkdir(exist_ok=True); rot, sai = reg / "percursos.json", reg / "medida.json"
 rot.write_text(json.dumps(t), encoding="utf-8"); sai.unlink(missing_ok=True)
-gd = "C:/dev/ferramentas/godot-4.8/Godot_v4.8-stable_win64_console.exe"
+gd = "C:/dev/ferramentas/godot-4.8/Godot_v4.8-stable_win64.exe"
 r = subprocess.run([gd, "--path", str(R / "jogo"), "--resolution", "1920x1080", "--windowed", "--", f"--medir={sai.as_posix()}", f"--roteiro={rot.as_posix()}"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=seg * 6 + 240)
 for l in dict.fromkeys((r.stdout + r.stderr).splitlines()):
     if "ERROR" in l or "WARNING" in l: print(l[:200])

@@ -1,0 +1,83 @@
+class_name Breu
+extends Node3D
+## Liga o grau do lugar ao que se ve e ao que se gasta: ceu, nevoa, candeia, oleo e Esquecimento.
+
+signal mudou_de_grau(de: int, para: int)
+signal acabou_o_oleo
+
+## quanto da cor do Breu entra em cada grau, e ate onde se enxerga (metros)
+const PESO := [0.0, 0.55, 0.80, 0.92, 1.0]
+const VISTA := [0.0, 230.0, 95.0, 40.0, 16.0]
+
+var jog: Jogador
+var mundo: Mundo
+var estado: Estado
+var grau := 0
+var alcance := 12.0
+var em_punho := false
+var abafada := false
+var luz := OmniLight3D.new()
+var _vez := 0.0
+var _mistura := 0.0
+var _vista := 9000.0
+var _acabou := false
+var _t := 0.0
+
+func _ready() -> void:
+	luz.light_color = Color("#ffb066")
+	luz.omni_attenuation = 1.1
+	luz.shadow_enabled = true
+	luz.shadow_caster_mask = 0xFFFFF & ~2          # o corpo do jogador nao faz sombra na propria luz
+	luz.light_energy = 0.0
+	add_child(luz)
+
+func passo(dt: float) -> void:
+	_t += dt
+	estado.passar(dt)
+	var f := jog.ficha
+	_vez -= dt
+	if _vez <= 0.0:
+		_vez = 0.25
+		var g := Graus.em(Vector2(jog.global_position.x, jog.global_position.z), estado)
+		if g != grau:
+			var antes := grau
+			grau = g
+			mudou_de_grau.emit(antes, g)
+	if jog.comando.quer("candeia"):
+		em_punho = not em_punho
+	jog.na_luz = grau == 0
+	Graus.cobrar(f, grau, dt)
+	if f.oleo <= 0.0 and grau > 0 and not _acabou:
+		_acabou = true
+		acabou_o_oleo.emit()
+	elif f.oleo > 0.0:
+		_acabou = false
+	alcance = lerpf(alcance, Graus.alcance(f, grau, em_punho, abafada), 1.0 - exp(-dt * 4.0))
+	_candeia(dt)
+	_ceu(dt)
+	for c: Criatura in get_tree().get_nodes_in_group("criaturas"):
+		c.na_candeia = c.global_position.distance_to(jog.global_position) < alcance
+
+func _candeia(dt: float) -> void:
+	var escuro := maxf(_mistura, mundo.ceu.atual.noite)
+	var mao := jog.boneco.na_mao("mao_e") if em_punho else null
+	var p := jog.global_position + Vector3(0, 1.05, 0) - jog.boneco.global_basis.x * 0.42 - jog.boneco.global_basis.z * 0.10
+	if mao:
+		p = mao.global_position + Vector3(0, 0.25, 0)
+	luz.global_position = luz.global_position.lerp(p, 1.0 - exp(-dt * 20.0)) if luz.global_position.distance_to(p) < 3.0 else p
+	luz.omni_range = alcance * 1.25
+	var fraca := jog.ficha.oleo < 20.0 and grau > 0
+	var treme := 1.0 + 0.05 * sin(_t * 11.0) + 0.04 * sin(_t * 23.7) - (0.22 * maxf(0.0, sin(_t * 5.3) * sin(_t * 17.0)) if fraca else 0.0)
+	luz.light_energy = 3.4 * smoothstep(0.02, 0.5, escuro) * treme * (0.35 if jog.ficha.oleo <= 0.0 and grau > 0 else 1.0)
+	luz.visible = luz.light_energy > 0.02
+
+func _ceu(dt: float) -> void:
+	var c := mundo.ceu
+	_mistura = lerpf(_mistura, PESO[grau], 1.0 - exp(-dt * 1.6))
+	var hora := c.da_hora(estado.hora)
+	var b := c.escuridao(estado.noite())
+	var alvo := c.misturar(hora, b, _mistura)
+	_vista = lerpf(_vista, VISTA[grau] if grau > 0 else 1.0 / hora.nevoa, 1.0 - exp(-dt * 1.2))
+	alvo.nevoa = 1.0 / maxf(_vista, 4.0) if _mistura > 0.02 else hora.nevoa
+	alvo.cor = lerpf(1.0, 0.38, _mistura)
+	c.por(alvo)

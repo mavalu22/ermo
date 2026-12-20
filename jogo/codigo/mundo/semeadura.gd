@@ -87,6 +87,29 @@ func _instancia(c: Camada, i: int, mm: MultiMesh) -> MultiMeshInstance3D:
 		m.set_instance_shader_parameter("balanco", 1.0)
 	return m
 
+## Acende ou apaga pecas de um tipo: `acesa` recebe a posicao e responde. Devolve quantas mudaram.
+func rever_luz(tipo: String, acesa: Callable) -> int:
+	var mudou := 0
+	var cel: Dictionary = celulas.get(tipo, {})
+	for k: Vector2i in cel:
+		var q: Vector2i = cel[k]
+		for i in q.y:
+			var o := q.x + i * FLOATS
+			var v := maxf(absf(flo[o + 19]), 0.001) * (1.0 if acesa.call(flo[o + 3], flo[o + 11]) else -1.0)
+			if signf(v) != signf(flo[o + 19]) or flo[o + 19] == 0.0:
+				flo[o + 19] = v
+				mudou += 1
+	return mudou
+
+## Refaz tudo o que esta na tela com os dados atuais.
+func refazer() -> void:
+	_ultimo = Vector3.INF
+	for c in camadas:
+		for k: String in c.blocos:
+			for m: Node in c.blocos[k]:
+				m.queue_free()
+		c.blocos.clear()
+
 ## Chamado a cada quadro. Devolve falso enquanto ainda ha o que montar.
 func atualizar(olho: Vector3, tudo := false) -> bool:
 	var plano := Vector3(olho.x, 0, olho.z)

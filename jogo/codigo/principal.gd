@@ -3,7 +3,8 @@ extends Node3D
 ##   --fotos=roteiro.json      lista de {arq, x, z, acima, giro, inclina, luz}
 ##   --medir=saida.json        percorre trechos e grava o tempo de cada quadro
 
-var mundo := Mundo.new()
+var mundo: Mundo
+var jogo: Jogo
 var camera := CameraLivre.new()
 var args := {}
 
@@ -12,9 +13,19 @@ func _ready() -> void:
 		var v := a.trim_prefix("--").split("=", true, 1)
 		args[v[0]] = v[1] if v.size() > 1 else ""
 	var t := Time.get_ticks_msec()
-	if args.has("fotos") or args.has("medir"):
+	if args.has("fotos") or args.has("medir") or args.has("vitrine") or args.has("roteiro_jogo") or args.has("medir_jogo"):
 		get_window().set_flag(Window.FLAG_NO_FOCUS, true)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if args.has("vitrine"):
+		set_process(false)
+		var v := Vitrine.new()
+		add_child(v)
+		v.montar(args.vitrine)
+		return
+	if args.has("roteiro_jogo") or not (args.has("fotos") or args.has("medir")):
+		_jogar()
+		return
+	mundo = Mundo.new()
 	add_child(mundo)
 	camera.far = 16000.0
 	camera.near = 0.12
@@ -28,6 +39,36 @@ func _ready() -> void:
 		_fotografar.call_deferred()
 	elif args.has("medir"):
 		_medir.call_deferred()
+
+func _jogar() -> void:
+	set_process(false)
+	jogo = Jogo.new()
+	add_child(jogo)
+	var f := Ficha.nova(args.get("classe", "vaqueiro"), args.has("ela"))
+	f.armas.assign([{mao = {familia = {"vaqueiro": "lanca", "mateiro": "arco", "acendedor": "vara"}[f.classe], nivel = 1, raridade = "Simples"}}, {mao = {familia = "facao", nivel = 1, raridade = "Simples"}}])
+	for p: String in Ficha.PARTES:
+		f.armadura[p] = {categoria = "media" if f.classe == "vaqueiro" else "leve", nivel = 1}
+	jogo.montar(f)
+	var c := Dados.povoado("Candelária")
+	jogo.por_em(c.praca[0] + 16, c.praca[1] + 14, 0.8)
+	if args.has("medir_jogo"):
+		var r := RoteiroDeJogo.new()
+		add_child(r)
+		r.medir(jogo, args.medir_jogo)
+	elif args.has("roteiro_jogo"):
+		var r := RoteiroDeJogo.new()
+		add_child(r)
+		r.comecar(jogo, args.roteiro_jogo)
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(e: InputEvent) -> void:
+	if jogo == null:
+		return
+	if e.is_action_pressed("menu"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+	elif e is InputEventMouseButton and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _ir(x: float, z: float, acima: float, giro: float, inclina: float) -> void:
 	camera.position = Vector3(x, maxf(mundo.altura(x, z), 0.0) + acima, z)

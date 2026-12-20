@@ -207,7 +207,9 @@ Cada etapa termina em algo jogável e em uma decisão de seguir ou ajustar.
 | Pinheirais, a cavalo | 3,6 ms | 4,1 ms | 10,3 ms |
 | Voo alto, 60 m/s | 3,0 ms | 9,2 ms | 10,8 ms |
 
-A meta é 16,7 ms, e nenhum quadro passou dela. O jogo usou 1,5 GB de memória e 1,3 GB de vídeo, com o mapa inteiro carregado a 2 m por ponto. Falta medir em placa mais fraca e com personagens, criaturas e colisões.
+A meta é 16,7 ms, e nenhum quadro passou dela. O jogo usou 1,5 GB de memória e 1,3 GB de vídeo, com o mapa inteiro carregado a 2 m por ponto. Falta medir em placa mais fraca.
+
+Com personagem, criaturas, colisões e tela (`--medir_jogo`), o quadro típico foi de 5,0 ms correndo em Candelária, 3,5 ms na estrada dentro do Breu e 4,0 ms numa luta com seis. O pior quadro levou 16,5 ms.
 
 A etapa 3 já é um jogo pequeno e completo. Se o projeto parar ali, ainda existe algo para mostrar.
 

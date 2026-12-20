@@ -10,6 +10,7 @@ instance uniform vec4 faixa = vec4(-1.0, 0.0, 100000000.0, 1000000000.0);
 instance uniform float balanco = 0.0;
 varying flat ivec2 tipo;
 varying flat float sorte;
+varying flat float aceso;
 varying vec3 cor;
 varying vec3 local;
 varying vec3 normal_m;
@@ -21,7 +22,8 @@ void vertex() {
 	aparece = presenca(faixa, distance(raiz.xz, olho.xz));
 	ivec4 m = ivec4(round(CUSTOM0 * 255.0));
 	tipo = m.xz;
-	sorte = INSTANCE_CUSTOM.a + float(m.w) * 0.013;
+	sorte = abs(INSTANCE_CUSTOM.a) + float(m.w) * 0.013;
+	aceso = INSTANCE_CUSTOM.a < 0.0 ? 0.0 : 1.0;
 	cor = m.y == 1 ? COLOR.rgb : m.y == 2 ? INSTANCE_CUSTOM.rgb : TOM[m.y];
 	local = VERTEX;
 	mat3 giro = mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz));
@@ -43,11 +45,11 @@ void fragment() {
 		vec2 q = floor(local.xy * vec2(0.9, 0.6) + 0.5);
 		float acesa = step(0.42, fract(sin(dot(q, vec2(12.9, 78.2)) + sorte * 91.7) * 437.5));
 		ALBEDO = vec3(0.02, 0.024, 0.03); ROUGHNESS = 0.06; SPECULAR = 0.8;
-		EMISSION = vec3(1.0, 0.50, 0.16) * 1.3 * acesa * noite * (0.75 + 0.35 * sin(local.y * 5.0 + sorte));
+		EMISSION = vec3(1.0, 0.50, 0.16) * 1.3 * acesa * aceso * noite * (0.75 + 0.35 * sin(local.y * 5.0 + sorte));
 	} else if (f == 2) {
 		ALBEDO = vec3(0.0); EMISSION = vec3(3.6, 1.75, 0.55) * (1.0 + 0.12 * sin(TIME * 11.0 + sorte * 9.0));
 	} else if (f == 3) {
-		ALBEDO = vec3(0.6, 0.57, 0.5); ROUGHNESS = 0.3; EMISSION = vec3(4.2, 2.3, 0.85) * (1.0 + 0.08 * sin(TIME * 9.0 + sorte * 20.0)) * noite;
+		ALBEDO = vec3(0.6, 0.57, 0.5); ROUGHNESS = 0.3; EMISSION = vec3(4.2, 2.3, 0.85) * (1.0 + 0.08 * sin(TIME * 9.0 + sorte * 20.0)) * noite * aceso;
 	} else if (f == 6) {
 		ALBEDO = vec3(0.010, 0.009, 0.008); ROUGHNESS = 1.0; SPECULAR = 0.0;
 	} else {

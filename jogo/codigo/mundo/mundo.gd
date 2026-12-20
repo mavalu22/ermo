@@ -12,6 +12,9 @@ var pronto := false
 var mat_objeto := ShaderMaterial.new()
 var mat_folha := ShaderMaterial.new()
 var mat_retrato := ShaderMaterial.new()
+var mat_fogo := ShaderMaterial.new()
+var _luzes: Array = []                      # [posicao, alcance, cor, forca, zona]
+var _acesas: Array = []
 var _rasteiras: Array[ShaderMaterial] = []
 var _luz_vez := 0.0
 
@@ -45,6 +48,9 @@ func _materiais() -> void:
 	mat_objeto.set_shader_parameter("relevos", rel)
 	mat_objeto.set_shader_parameter("ruido", ruido)
 	mat_folha.set_shader_parameter("folhas", folhas)
+	mat_fogo.shader = load("res://sombreadores/fogo.gdshader")
+	for k: String in ["cores", "relevos", "ruido"]:
+		mat_fogo.set_shader_parameter(k, mat_objeto.get_shader_parameter(k))
 	mat_retrato.set_shader_parameter("retratos", Dados.camadas("retratos_cor"))
 	mat_retrato.set_shader_parameter("retratos_normal", Dados.camadas("retratos_nor"))
 
@@ -99,6 +105,8 @@ func _pecas() -> void:
 	pecas.name = "Pecas"
 	add_child(pecas)
 	pecas.abrir("pecas")
+	for tipo: String in ["lume_menor", "grande_lume"]:          # estes tem malha propria, em fogos.gd
+		pecas.celulas.erase(tipo)
 	for tipo: String in pecas.celulas:
 		var t: Dictionary = Dados.visual.tipos[tipo]
 		var perto := float(t.perto)
@@ -188,6 +196,39 @@ func _ligar_rasteiras() -> void:
 		for par in [["_height_maps", terreno.data.get_height_maps_rid()], ["_control_maps", terreno.data.get_control_maps_rid()], ["_color_maps", terreno.data.get_color_maps_rid()]]:
 			RenderingServer.material_set_param(m.get_rid(), par[0], par[1])
 
+## Que luzes existem depende do estado: cidade sempre, vila acesa, estrada de regiao acesa ou perto de um Lume.
+func rever_luzes(e: Estado) -> void:
+	if _luzes.is_empty():
+		for v: Array in Dados.mundo.luzes:
+			if float(v[3]) in [15.0, 60.0]:          # lampioes e farol; os outros fogos sao de fogos.gd
+				_luzes.append(v)
+	var acesa := func(x: float, z: float) -> bool: return _tem_luz(x, z, e)
+	_acesas = _luzes.filter(func(v: Array) -> bool: return _tem_luz(v[0], v[2], e))
+	var mudou := 0
+	for tipo: String in pecas.celulas:
+		if tipo == "lampiao" or Dados.visual.tipos[tipo].get("casa", false):
+			mudou += pecas.rever_luz(tipo, acesa)
+	if mudou > 0:
+		pecas.refazer()
+
+func _tem_luz(x: float, z: float, e: Estado) -> bool:
+	for p: Dictionary in Dados.mundo.povoados:
+		if absf(p.x - x) < p.raio * 1.6 and absf(p.z - z) < p.raio * 1.6 and Vector2(p.x - x, p.z - z).length() < p.raio * 1.5:
+			return p.t == "cidade" or e.vila(p.n) > Estado.ABANDONADA
+	return e.grandes.has(Dados.regioes[Dados.indice(x, z)]) or Graus.lume_perto(Vector2(x, z), e)
+
+## Nivel da agua no ponto, ou -999. So lagoas e mar; rio e raso.
+func na_agua(x: float, z: float) -> bool:
+	var h := altura(x, z)
+	return h < 0.1 or Dados.lagos[Dados.indice(x, z)] > h + 0.1
+
+## Verdadeiro se nao ha ponte nem passarela por perto: so ai vale puxar quem caiu para cima do chao.
+func piso_livre(p: Vector3) -> bool:
+	for q: Array in Dados.mundo.pontesMalha:
+		if absf(q[1] - p.x) < 40.0 and absf(q[3] - p.z) < 40.0:
+			return false
+	return true
+
 func altura(x: float, z: float) -> float:
 	return terreno.data.get_height(Vector3(x, 0, z))
 
@@ -210,7 +251,7 @@ func _acender(olho: Vector3) -> void:
 	var k: float = ceu.atual.noite
 	var l := []
 	if k > 0.05:
-		for v: Array in Dados.mundo.luzes:
+		for v: Array in _acesas:
 			var d := Vector2(v[0] - olho.x, v[2] - olho.z).length() - float(v[3]) * 0.6
 			if d < 160.0:
 				l.append([d, v])

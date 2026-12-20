@@ -69,6 +69,38 @@ func _resolver(l: Dictionary) -> Dictionary:
 		r[k] = cor(l[k])
 	return r
 
+## Luz da hora: 0 amanhece, 0.667 anoitece. O sol cruza o ceu de leste a oeste.
+func da_hora(h: float) -> Dictionary:
+	const QUANDO := [[0.0, "tarde"], [0.07, "dia"], [0.50, "dia"], [0.62, "tarde"], [0.70, "noite"], [0.95, "noite"], [1.0, "tarde"]]
+	var i := 0
+	while i < QUANDO.size() - 2 and h > QUANDO[i + 1][0]:
+		i += 1
+	var t := smoothstep(QUANDO[i][0], QUANDO[i + 1][0], h)
+	var r := misturar(_resolver(LUZES[QUANDO[i][1]]), _resolver(LUZES[QUANDO[i + 1][1]]), t)
+	var dia := h < 0.667
+	var k := h / 0.667 if dia else (h - 0.667) / 0.333
+	var a := lerpf(0.10, PI - 0.10, k)
+	r.sol = Vector3(cos(a), maxf(sin(a) * 0.92, 0.10), 0.38).normalized()
+	return r
+
+## Cores dentro do Breu: cinza e baixo de dia, quase nada de noite.
+func escuridao(noite: bool) -> Dictionary:
+	var r := _resolver(LUZES.breu)
+	if not noite:
+		r.cor_sol = cor(["#8d8798", .34])
+		r.alto = cor(["#4b4853", .34])
+		r.horiz = cor(["#6b6670", .34])
+		r.amb = cor(["#8a8592", .30])
+		r.noite = 0.30
+		r.breu = 1.0
+	return r
+
+## Poe uma luz ja resolvida, sem transicao: quem chama cuida da suavidade.
+func por(l: Dictionary) -> void:
+	atual = l
+	alvo = l
+	_aplicar()
+
 func misturar(a: Dictionary, b: Dictionary, t: float) -> Dictionary:
 	var r := {}
 	for k in a:
@@ -97,6 +129,8 @@ func _aplicar() -> void:
 	ambiente.fog_light_energy = fh
 	ambiente.fog_density = atual.nevoa
 	ambiente.fog_sun_scatter = 0.05
+	ambiente.adjustment_enabled = true
+	ambiente.adjustment_saturation = atual.get("cor", 1.0)
 	_ceu.set_shader_parameter("breu", atual.breu)
 	for par in [["noite", atual.noite], ["vento", atual.vento], ["sol_direcao", atual.sol], ["nuvens", atual.nuvens], ["sol_cor", Vector3(c.r, c.g, c.b)], ["ceu_alto", _v(atual.alto)], ["ceu_horizonte", _v(atual.horiz)]]:
 		RenderingServer.global_shader_parameter_set(par[0], par[1])
