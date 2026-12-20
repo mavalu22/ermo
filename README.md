@@ -12,7 +12,8 @@ Uma escuridão chamada **Breu** cobriu o Ermo, e onde nenhum fogo fica aceso o m
 
 | Arquivo | O que é |
 |---|---|
-| [PLANO.md](PLANO.md) | Mundo, nível gráfico, stack, etapas e riscos |
+| [design/README.md](design/README.md) | **Comece por aqui.** O documento do jogo: história, classes, magias, armas, itens, criaturas e missões |
+| [PLANO.md](PLANO.md) | Mundo, nível gráfico, tecnologia, etapas e riscos |
 | [planejamento/maquete.html](planejamento/maquete.html) | Maquete 3D do mundo: 8 cidades, 40 vilas, estradas e mapa |
 | [planejamento/gerar_mapa.py](planejamento/gerar_mapa.py) | Programa que gera o mundo a partir de um número-semente |
 

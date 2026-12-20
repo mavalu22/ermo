@@ -2,7 +2,7 @@
 
 RPG de mundo aberto em terceira pessoa, para um jogador, no PC.
 
-Este documento é uma proposta. O que ainda depende de você está em [Decisões em aberto](#decisões-em-aberto). Para ver e andar no mundo, abra [planejamento/maquete.html](planejamento/maquete.html) no navegador.
+Este documento é uma proposta e trata do mundo, do nível gráfico, da tecnologia e das etapas. O jogo em si (classes, magias, armas, itens, criaturas e história) está em [design/README.md](design/README.md), que também reúne tudo o que depende de você decidir. Para ver e andar no mundo, abra [planejamento/maquete.html](planejamento/maquete.html) no navegador.
 
 ![Praça de Candelária, a capital](planejamento/imagens/candelaria-dia.jpg)
 
@@ -96,13 +96,13 @@ O ciclo é: ver algo no horizonte, preparar óleo e comida, atravessar o Breu, r
 **Entra na primeira versão**
 
 - **Exploração:** correr, pular, nadar, montaria, mapa que se revela pela luz, viagem rápida entre Lumes acesos.
-- **Candeia:** o óleo é o seu alcance no Breu. Ela também é a "magia": clarão que atordoa, fogo na lâmina, revelar coisas escondidas.
+- **Candeia:** o óleo é o seu alcance no Breu. Toda classe usa a candeia para ofuscar com um clarão e revelar coisas escondidas.
 - **Combate:** em tempo real, com ataque leve e pesado, defesa, esquiva, arco e trava de mira. Poucos golpes, bem-feitos.
-- **Evolução:** sem classes. Você melhora naquilo que usa e escolhe vantagens ao acender Lumes.
+- **Classes e magia:** três das seis classes (Vaqueiro, Mateiro e Acendedor), com 10 magias. As regras estão no [documento do jogo](design/README.md).
 - **Vilas:** três estados (abandonada, acesa, habitada), com comércio e missões que surgem conforme o estado.
 - **Missões:** uma linha principal por região e tarefas secundárias, com diálogo em texto.
 
-**Fica de fora por enquanto:** multijogador, dublagem, construção de casas, escalada livre, celular e console. Multijogador é o único que sairia muito caro acrescentar depois; se fizer questão dele, precisa ser decidido agora.
+**Fica de fora por enquanto:** multijogador, dublagem, construção de casas, escalada livre (só se sobe em lugares marcados), celular e console. Multijogador é o único que sairia muito caro acrescentar depois; se fizer questão dele, precisa ser decidido agora.
 
 ## Nível gráfico
 
@@ -212,10 +212,7 @@ A etapa 3 já é um jogo pequeno e completo. Se o projeto parar ali, ainda exist
 
 Já decidido: o visual sobe de nível, com cidades principais, vilas caprichadas e estradas, tudo no mapa.
 
-1. **Tema:** seguimos com paisagens, arquitetura e criaturas brasileiras (minha sugestão, já no mapa) ou prefere fantasia medieval clássica?
-2. **Tamanho:** os 16 km parecem certos depois de andar neles? Metade disso (8 × 8 km) teria um quarto da área para preencher.
-3. **Pasta:** posso criar o projeto do jogo em `C:\dev\rpg`, fora do OneDrive?
-4. **Downloads:** posso baixar o Godot 4.8 e o Terrain3D 1.1 dos sites oficiais?
+As perguntas em aberto, inclusive tema, tamanho do mapa, pasta do projeto e downloads, estão reunidas em [O que preciso que você decida](design/README.md#o-que-preciso-que-você-decida).
 
 ## Fontes
 
