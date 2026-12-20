@@ -1,0 +1,38 @@
+config_version=5
+
+[application]
+
+config/name="Ermo"
+run/main_scene="res://cenas/principal.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/vram_compression/import_s3tc_bptc=true
+anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+olho={"type": "vec3", "value": Vector3(0, 0, 0)}
+noite={"type": "float", "value": 0.0}
+vento={"type": "float", "value": 1.0}
+sol_direcao={"type": "vec3", "value": Vector3(0.63, 0.65, 0.41)}
+sol_cor={"type": "vec3", "value": Vector3(3.7, 3.2, 2.4)}
+ceu_alto={"type": "vec3", "value": Vector3(0.05, 0.2, 0.6)}
+ceu_horizonte={"type": "vec3", "value": Vector3(0.5, 0.7, 0.8)}
+nuvens={"type": "float", "value": 0.85}

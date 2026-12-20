@@ -196,6 +196,19 @@ Cada etapa termina em algo jogável e em uma decisão de seguir ou ajustar.
 | 5 | **Demais regiões**, uma por vez | Cada uma passa no mesmo teste da etapa 3 |
 | 6 | **Acabamento e lançamento** | |
 
+**Etapa 0 medida em 20/12/2026** (Radeon RX 6750 XT, 1920 × 1061, `python ferramentas/medir.py`):
+
+| Trecho | Quadro típico | 99% abaixo de | Pior quadro |
+|---|---:|---:|---:|
+| Praça de Candelária, dia | 3,4 ms | 5,3 ms | 10,4 ms |
+| Praça de Candelária, noite | 3,6 ms | 4,4 ms | 9,9 ms |
+| Estrada do Barro, a cavalo | 2,7 ms | 3,2 ms | 9,4 ms |
+| Mata Funda, a cavalo | 3,6 ms | 4,1 ms | 10,9 ms |
+| Pinheirais, a cavalo | 3,6 ms | 4,1 ms | 10,3 ms |
+| Voo alto, 60 m/s | 3,0 ms | 9,2 ms | 10,8 ms |
+
+A meta é 16,7 ms, e nenhum quadro passou dela. O jogo usou 1,5 GB de memória e 1,3 GB de vídeo, com o mapa inteiro carregado a 2 m por ponto. Falta medir em placa mais fraca e com personagens, criaturas e colisões.
+
 A etapa 3 já é um jogo pequeno e completo. Se o projeto parar ali, ainda existe algo para mostrar.
 
 ## Riscos

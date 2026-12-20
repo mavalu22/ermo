@@ -12,3 +12,7 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .claude/settings.local.json
+
+# gerado por ferramentas/exportar e jogo/assar
+jogo/gerado/
+ferramentas/registro/

@@ -1,0 +1,110 @@
+extends Node3D
+## Abre o mundo. Com argumentos depois de "--", tira fotos ou mede desempenho e fecha:
+##   --fotos=roteiro.json      lista de {arq, x, z, acima, giro, inclina, luz}
+##   --medir=saida.json        percorre trechos e grava o tempo de cada quadro
+
+var mundo := Mundo.new()
+var camera := CameraLivre.new()
+var args := {}
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		var v := a.trim_prefix("--").split("=", true, 1)
+		args[v[0]] = v[1] if v.size() > 1 else ""
+	var t := Time.get_ticks_msec()
+	if args.has("fotos") or args.has("medir"):
+		get_window().set_flag(Window.FLAG_NO_FOCUS, true)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	add_child(mundo)
+	camera.far = 16000.0
+	camera.near = 0.12
+	camera.fov = 62.0
+	add_child(camera)
+	camera.make_current()
+	var c := Dados.povoado("Candelária")
+	_ir(c.x + 60, c.z + 90, 12.0, 0.5, -0.12)
+	print("mundo montado em %.1f s" % ((Time.get_ticks_msec() - t) / 1000.0))
+	if args.has("fotos"):
+		_fotografar.call_deferred()
+	elif args.has("medir"):
+		_medir.call_deferred()
+
+func _ir(x: float, z: float, acima: float, giro: float, inclina: float) -> void:
+	camera.position = Vector3(x, maxf(mundo.altura(x, z), 0.0) + acima, z)
+	camera.rotation = Vector3(inclina, giro, 0)
+
+func _process(_dt: float) -> void:
+	mundo.seguir(camera)
+
+## Cada trecho: {nome, pontos [[x, z], ...], vel, acima, luz, segundos}. Nada mais deve rodar na maquina enquanto isso.
+func _medir() -> void:
+	var saida := {placa = RenderingServer.get_video_adapter_name(), tela = [get_window().size.x, get_window().size.y], trechos = []}
+	for q: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(args.roteiro)):
+		var p: Array = q.pontos
+		mundo.ceu.usar(q.luz, true)
+		_ir(p[0][0], p[0][1], q.acima, atan2(-(p[1][0] - p[0][0]), -(p[1][1] - p[0][1])), q.get("inclina", -0.03))
+		mundo.seguir(camera, true)
+		for i in 90:
+			await get_tree().process_frame
+		var tempos := PackedFloat32Array()
+		var andado := 0.0
+		var trecho := 0
+		var t0 := Time.get_ticks_usec()
+		var antes := t0
+		var fim: int = t0 + int(q.segundos * 1e6)
+		while antes < fim and trecho < p.size() - 1:
+			await get_tree().process_frame
+			var agora := Time.get_ticks_usec()
+			var dt := (agora - antes) / 1e6
+			antes = agora
+			tempos.append(dt * 1000.0)
+			var passo: float = q.vel * minf(dt, 0.1)
+			while passo > 0.0 and trecho < p.size() - 1:
+				var alvo := Vector2(p[trecho + 1][0], p[trecho + 1][1])
+				var aqui := Vector2(camera.position.x, camera.position.z)
+				var falta := aqui.distance_to(alvo)
+				if falta <= passo:
+					trecho += 1
+					passo -= falta
+					andado += falta
+					camera.position = Vector3(alvo.x, 0, alvo.y)
+				else:
+					var n := aqui.move_toward(alvo, passo)
+					camera.position = Vector3(n.x, 0, n.y)
+					andado += passo
+					passo = 0.0
+				camera.rotation.y = lerp_angle(camera.rotation.y, atan2(-(alvo.x - aqui.x), -(alvo.y - aqui.y)), minf(dt * 4.0, 1.0))
+			camera.position.y = maxf(mundo.altura(camera.position.x, camera.position.z), 0.0) + q.acima
+		tempos.sort()
+		var n := tempos.size()
+		var soma := 0.0
+		var lentos := 0
+		var engasgos := 0
+		for v in tempos:
+			soma += v
+			lentos += int(v > 16.7)
+			engasgos += int(v > 33.4)
+		saida.trechos.append({nome = q.nome, quadros = n, andado_m = roundi(andado), media_ms = soma / n, mediana_ms = tempos[n / 2], p99_ms = tempos[int(n * 0.99)], pior_ms = tempos[n - 1], acima_de_16_7_pct = 100.0 * lentos / n, engasgos = engasgos,
+			video_mb = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1e6, desenhos = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), triangulos_mi = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6})
+	var s := []
+	OS.execute("powershell", ["-NoProfile", "-Command", "(Get-Process -Id %d).PeakWorkingSet64" % OS.get_process_id()], s)
+	saida.memoria_pico_mb = float(str(s[0]).strip_edges()) / 1e6
+	var f := FileAccess.open(args.medir, FileAccess.WRITE)
+	f.store_string(JSON.stringify(saida, " "))
+	f.close()
+	print("medido")
+	get_tree().quit()
+
+func _fotografar() -> void:
+	var lista: Array = JSON.parse_string(FileAccess.get_file_as_string(args.fotos))
+	for f: Dictionary in lista:
+		mundo.ceu.usar(f.get("luz", "dia"), true)
+		_ir(f.x, f.z, f.get("acima", 2.0), f.get("giro", 0.0), f.get("inclina", 0.0))
+		mundo.seguir(camera, true)
+		for i in 24:                       # sombras, ceu e exposicao assentam em alguns quadros
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var im := get_viewport().get_texture().get_image()
+		im.save_jpg(f.arq, 0.9)
+		print("foto ", f.arq)
+	get_tree().quit()

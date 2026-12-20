@@ -6,7 +6,7 @@ Uma escuridão chamada **Breu** cobriu o Ermo, e onde nenhum fogo fica aceso o m
 
 ![Praça de Candelária](planejamento/imagens/candelaria-dia.jpg)
 
-**Situação:** em planejamento. O jogo ainda não começou a ser programado.
+**Situação:** em construção. O mundo já roda no Godot; personagem, combate e missões vêm a seguir.
 
 ## O que há aqui
 
@@ -14,8 +14,14 @@ Uma escuridão chamada **Breu** cobriu o Ermo, e onde nenhum fogo fica aceso o m
 |---|---|
 | [design/README.md](design/README.md) | **Comece por aqui.** O documento do jogo: história, classes, magias, armas, itens, criaturas e missões |
 | [PLANO.md](PLANO.md) | Mundo, nível gráfico, tecnologia, etapas e riscos |
+| [jogo/](jogo/) | O jogo, em Godot 4.8 com Terrain3D 1.1 |
+| [ferramentas/gerar.sh](ferramentas/gerar.sh) | Refaz relevo, modelos, texturas e posições, que não ficam no repositório |
 | [planejamento/maquete.html](planejamento/maquete.html) | Maquete 3D do mundo: 8 cidades, 40 vilas, estradas e mapa |
 | [planejamento/gerar_mapa.py](planejamento/gerar_mapa.py) | Programa que gera o mundo a partir de um número-semente |
+
+## Abrir o jogo
+
+Precisa de Godot 4.8, Node 20 e Microsoft Edge. Na primeira vez, rode `GD=/caminho/do/godot ferramentas/gerar.sh` no Git Bash e depois abra a pasta `jogo` no Godot.
 
 ## Ver a maquete
 
