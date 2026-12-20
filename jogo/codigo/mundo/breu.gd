@@ -46,7 +46,10 @@ func passo(dt: float) -> void:
 	if jog.comando.quer("candeia"):
 		em_punho = not em_punho
 	jog.na_luz = grau == 0
-	Graus.cobrar(f, grau, dt)
+	var antes_do_oleo := f.oleo
+	var economia := f.comeu("oleo_estrada") if f.comida and Graus.na_estrada(Vector2(jog.global_position.x, jog.global_position.z)) else 0.0
+	Graus.cobrar(f, grau, dt, economia)
+	f.fumaca = maxf(0.0, f.fumaca - (antes_do_oleo - f.oleo))
 	if f.oleo <= 0.0 and grau > 0 and not _acabou:
 		_acabou = true
 		acabou_o_oleo.emit()

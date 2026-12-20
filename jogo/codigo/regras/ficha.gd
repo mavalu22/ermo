@@ -30,6 +30,15 @@ var pratica := {}                           # familia -> golpes contados
 var armas: Array[Dictionary] = []           # ate dois conjuntos: {mao, secundaria}
 var conjunto := 0
 var armadura := {}                          # parte -> {categoria, nivel, raridade, melhoria}
+var acessorios := {}                       # cordao, anel, fivela -> nome
+var comida := {}                           # {nome, resta}: um prato por vez
+var unto := {}                             # {efeito, resta}: passado na arma
+var resiste_por := {}                      # {valores, resta}: resistencia de um preparo
+var fumaca := 0.0                          # medidas de oleo de sebo que ainda faltam queimar
+var magias := ["Clarão", "Lâmina Acesa", "Revelar"]
+var habilidades := {}                      # nome -> grau
+var acoes := ["Clarão", "Lâmina Acesa", "", "", "", ""]
+var lembrancas := []
 var melhorias := {"reservatorio": 0, "alcance": 0, "goles": 0, "clarao": 0}
 var fagulhas := 0
 var vintens := 30
@@ -55,7 +64,7 @@ func nome_da_classe() -> String:
 
 # ---------------------------------------------------------------- recursos
 func vida_max() -> float:
-	return 60.0 + 10.0 * atributos.vigor + 5.0 * nivel
+	return 60.0 + 10.0 * atributos.vigor + 5.0 * nivel + comeu("vida")
 
 func folego_max() -> float:
 	return 60.0 + 4.0 * atributos.fibra
@@ -71,10 +80,33 @@ func goles_max() -> int:
 
 ## Alcance da candeia na cintura, em metros, antes do grau do Breu.
 func alcance_da_luz() -> float:
-	return 12.0 + 2.0 * melhorias.alcance + 0.1 * (atributos.chama - 5)
+	return 12.0 + 2.0 * melhorias.alcance + 0.1 * (atributos.chama - 5) - (2.0 if fumaca > 0.0 else 0.0)
 
 func carga_max() -> float:
-	return 40.0 + 3.0 * atributos.forca
+	return 40.0 + 3.0 * atributos.forca + comeu("carga") + (6.0 if usa("Fivela de Arreio") else 0.0)
+
+func usa(acessorio: String) -> bool:
+	return acessorio in acessorios.values()
+
+## O que a comida da vez acrescenta a um valor.
+func comeu(o_que: String) -> float:
+	return Consumo.COMIDA.get(comida.get("nome", ""), {}).get(o_que, 0.0)
+
+## Resistencia a um tipo de dano, de 0 a 0,75.
+func resistencia(tipo: String) -> float:
+	var r: float = Consumo.COMIDA.get(comida.get("nome", ""), {}).get("resiste", {}).get(tipo, 0.0)
+	r += resiste_por.get("valores", {}).get(tipo, 0.0)
+	return minf(r, 0.75)
+
+## Passa o tempo do que foi comido, passado ou bebido.
+func passar(dt: float) -> void:
+	for c: String in ["comida", "unto", "resiste_por"]:
+		var d: Dictionary = get(c)
+		if not d.is_empty():
+			d.resta -= dt
+			if d.resta <= 0.0:
+				d.clear()
+	vida = minf(vida, vida_max())
 
 func encher() -> void:
 	vida = vida_max()
@@ -155,7 +187,7 @@ static func reduzir(dano_bruto: float, def: float) -> float:
 # ---------------------------------------------------------------- guardar
 func salvar() -> Dictionary:
 	var d := {}
-	for c: String in ["classe", "feminino", "nome", "nivel", "xp", "atributos", "pontos_atributo", "pontos_oficio", "pratica", "armas", "conjunto", "armadura", "melhorias", "fagulhas", "vintens", "vida", "folego", "brasa", "oleo", "esquecimento", "goles"]:
+	for c: String in ["classe", "feminino", "nome", "nivel", "xp", "atributos", "pontos_atributo", "pontos_oficio", "pratica", "armas", "conjunto", "armadura", "melhorias", "fagulhas", "vintens", "acessorios", "comida", "unto", "resiste_por", "fumaca", "magias", "habilidades", "acoes", "lembrancas", "vida", "folego", "brasa", "oleo", "esquecimento", "goles"]:
 		d[c] = get(c)
 	return d
 
@@ -164,6 +196,10 @@ static func abrir(d: Dictionary) -> Ficha:
 	for c: String in d:
 		if c == "armas":
 			f.armas.assign(d.armas)
+			for a in f.armas:
+				if a.get("mao", {}).has("nivel"):
+					a.mao.nivel = int(a.mao.nivel)
+					a.mao.melhoria = int(a.mao.get("melhoria", 0))
 		elif f.get(c) is int:
 			f.set(c, int(d[c]))
 		else:

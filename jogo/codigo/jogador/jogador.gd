@@ -5,6 +5,7 @@ extends CharacterBody3D
 signal acertou(alvo: Node3D, dano: float, critico: bool)
 signal recebeu(resultado: String, dano: float)
 signal morreu
+signal engenho(nome: String, modo: String)   ## lancar, armar ou deixar no chao
 
 enum {LIVRE, GOLPE, ESQUIVA, BEBENDO, APANHOU, ABERTO, MORTO}
 
@@ -17,6 +18,7 @@ const CANCELA := 0.80                       ## a partir daqui o golpe seguinte j
 const ARCO := {faca = 100.0, facao = 120.0, porrete = 110.0, machado = 140.0, malho = 120.0, lanca = 46.0, vara = 90.0}
 
 var ficha: Ficha
+var mochila: Mochila
 var efeitos := Efeitos.new()
 var boneco: Boneco
 var camera: CameraOmbro
@@ -41,9 +43,11 @@ var _aparou_vale := 0.0
 var _folego_espera := 0.0
 var _tempo := 0.0
 var _piscar := 0.0
+var _curas: Array = []                      # [por segundo, resta]
 
 func _init(f: Ficha = null) -> void:
 	ficha = f if f else Ficha.nova("vaqueiro")
+	mochila = Mochila.new(ficha)
 
 func _ready() -> void:
 	add_to_group("jogador")
@@ -149,7 +153,7 @@ func _livre(quero: Vector3, dt: float) -> Vector3:
 	if comando.quer("trocar") and ficha.armas.size() > 1:
 		ficha.conjunto = 1 - ficha.conjunto
 		vestir_arma()
-	if ficha.folego > 0.0 and comando.quer("esquivar"):
+	if ficha.folego > 0.0 and mochila.faixa_de_carga() < 3 and comando.quer("esquivar"):
 		_esquivar(quero)
 		return velocity
 	if comando.quer("cabaca") and ficha.goles > 0 and ficha.vida < ficha.vida_max():
@@ -171,7 +175,7 @@ func _livre(quero: Vector3, dt: float) -> Vector3:
 		vel = ANDAR
 	elif comando.abaixar:
 		vel = ABAIXADO
-	elif comando.correr and v > 0.3 and (em_combate <= 0.0 or ficha.folego > 0.0):
+	elif comando.correr and v > 0.3 and mochila.faixa_de_carga() < 3 and (em_combate <= 0.0 or ficha.folego > 0.0):
 		vel = CORRER
 		if em_combate > 0.0:
 			_gastar(8.0 * dt)
@@ -276,6 +280,8 @@ func _acertar(c: Criatura) -> void:
 	var info := {de = self, tipo = Armas.FAMILIAS[fam].tipo, golpe = tipo, familia = fam, postura = Armas.postura(fam, tipo), critico = ficha.chance_critica(), dano = ficha.dano(Armas.GOLPE[tipo], efeitos.dano_causado())}
 	var r := c.receber(info)
 	if r.dano > 0.0:
+		if not ficha.unto.is_empty() and not c.morta:
+			c.efeitos.aplicar(ficha.unto.efeito)
 		ficha.contar_golpe(fam)
 		if not na_luz:
 			ficha.brasa = minf(ficha.brasa_max(), ficha.brasa + Armas.BRASA[tipo] * Armas.FAMILIAS[fam].mult)
@@ -309,7 +315,16 @@ func _gastar(q: float) -> void:
 	ficha.folego = maxf(0.0, ficha.folego - q)
 	_folego_espera = 0.8
 
+## Cura uma fracao da vida maxima ao longo de alguns segundos.
+func curar_aos_poucos(fracao: float, seg: float) -> void:
+	_curas.append([fracao * ficha.vida_max() / seg, seg])
+
 func _recursos(dt: float) -> void:
+	ficha.passar(dt)
+	for c: Array in _curas:
+		ficha.vida = minf(ficha.vida_max(), ficha.vida + c[0] * minf(dt, c[1]) * (0.5 if efeitos.tem("Envenenado") else 1.0))
+		c[1] -= dt
+	_curas = _curas.filter(func(c: Array) -> bool: return c[1] > 0.0)
 	_folego_espera -= dt
 	if _folego_espera <= 0.0 and not (_bloqueava and estado == LIVRE):
 		ficha.folego = minf(ficha.folego_max(), ficha.folego + 30.0 * dt * (1.25 if efeitos.tem("Animado") else 1.0) * (0.5 if efeitos.tem("Gelado") else 1.0))
@@ -345,7 +360,7 @@ func receber(g: Dictionary) -> String:
 	var frente := Vector2(-sin(boneco.rotation.y), -cos(boneco.rotation.y))
 	var bruto: float = g.dano
 	if _bloqueava and estado == LIVRE and not g.get("agarrao", false) and absf(rad_to_deg(frente.angle_to(para))) < 75.0:
-		if _desde_bloqueio <= 0.20:
+		if _desde_bloqueio <= (0.25 if ficha.usa("Anel de Arame") else 0.20):
 			boneco.tocar("aparar")
 			_desde_bloqueio = 1.0           # um aparo por guarda erguida
 			_aparou_vale = 1.5
@@ -366,7 +381,7 @@ func receber(g: Dictionary) -> String:
 			return "quebrou"
 		recebeu.emit("bloqueou", 0.0)
 		return "bloqueou"
-	var d := Ficha.reduzir(bruto, ficha.defesa()) * efeitos.dano_recebido(g.tipo)
+	var d := Ficha.reduzir(bruto, ficha.defesa()) * efeitos.dano_recebido(g.tipo) * (1.0 - ficha.resistencia(g.tipo))
 	if g.tipo == "breu":
 		ficha.esquecimento = minf(100.0, ficha.esquecimento + d * 0.20)
 	_ferir(d)

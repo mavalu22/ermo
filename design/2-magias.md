@@ -16,7 +16,7 @@ Magia no Ermo é lembrança posta para trabalhar: quem lembra bem de um fogo, de
 
 | Magia | Círculo | Custo | Gesto | Alcance | Efeito | Como se aprende | v1 |
 |---|---:|---|---|---|---|---|---|
-| Clarão | 1 | 10 | Erguer a candeia | 6 m ao redor | Deixa Ofuscado por 2 s quem estiver na área e tira 40 de postura das criaturas do Breu. Não causa dano e tem recarga de 12 s. É a saída de quem foi cercado. | Todo personagem começa com ela. | Sim |
+| Clarão | 1 | 10 | Erguer a candeia | 6 m ao redor | Deixa Ofuscado por 2 s quem estiver na área e tira 25 de postura das criaturas do Breu. Não causa dano e tem recarga de 12 s. É a saída de quem foi cercado. | Todo personagem começa com ela. | Sim |
 | Lâmina Acesa | 1 | 12 | Erguer a candeia | Em si | Por 30 s cada golpe da arma soma 25% do dano como Fogo, e o golpe pesado deixa Queimando. | Todo personagem começa com ela. | Sim |
 | Revelar | 1 | 10 | Erguer a candeia | 20 m ao redor | Mostra por 15 s baús, portas, trilhas, rastros e criaturas que o Breu escondeu, inclusive atrás de parede. | Todo personagem começa com ela. | Sim |
 | Tição | 1 | 12 | Lançar | 25 m | Causa 1,8 × de Fogo em um alvo e deixa Queimando por 5 s. É o tiro de quem não tem arco. | Mestre em Candelária, 100 vinténs. | Sim |
