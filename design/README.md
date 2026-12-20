@@ -1,6 +1,6 @@
 # Ermo: documento do jogo
 
-Esta é a proposta do jogo inteiro, para você ler, riscar e decidir. Nada daqui foi programado.
+Este é o desenho do jogo inteiro, aprovado em 20/12/2026. A primeira região, Campos do Lume Velho, já foi programada e se joga do começo ao fim; o resto ainda está só aqui. O que falta está no [plano](../PLANO.md#etapas).
 
 As primeiras páginas bastam para entender a ideia e responder o que falta. O resto deste documento explica as regras. As listas completas (cada magia, arma, item, criatura e missão) ficam nos anexos.
 
@@ -46,7 +46,9 @@ O jogo completo tem cerca de 52 horas. A **primeira versão** é só a região i
 
 ### O que preciso que você decida
 
-Para o jogo em si. A minha recomendação já está aplicada no documento inteiro; mudar agora é barato, e depois não.
+**Respondido em 20/12/2026:** seguir com as dez recomendações. As perguntas ficam aqui como registro.
+
+Para o jogo em si. A recomendação já está aplicada no documento inteiro.
 
 | # | Decisão | Recomendação | O que custa a outra opção |
 |---|---|---|---|

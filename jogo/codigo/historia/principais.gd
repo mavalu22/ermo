@@ -516,6 +516,8 @@ func _entra_no_fogo() -> void:
 		jogo().acender_grande(g)
 		m.acoes_depois(6.0, func() -> void:
 			e().marcas["pegou_ferradura"] = true
+			jog().mochila.receitas["Sete Léguas"] = true
+			jogo().hud.ganhou("Receita: Sete Léguas", 1)
 			m.fechar("galope", 100, {"Ferradura da Mula": 1})
 			jogo().menu.abrir("Lembrança", "Lume Velho")))
 

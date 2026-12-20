@@ -470,12 +470,12 @@ func _feitio_no_acerto(c: Criatura, tipo: String, investia: bool) -> void:
 func _depois_do_acerto(c: Criatura, r: Dictionary, d: float, tipo: String, fam: String) -> void:
 	var total: float = r.dano
 	if acoes.lamina > 0.0 and not c.morta:
-		total += c.receber({de = self, tipo = "fogo", dano = d * 0.25, postura = 0.0}).dano
+		total += c.receber({de = self, tipo = "fogo", dano = d * 0.25 * Acoes.fogo_na_chuva, postura = 0.0}).dano
 		if tipo != "leve" and not c.morta:
 			c.efeitos.aplicar("Queimando", d)
 	if ficha.ponta_acesa and not c.morta:
 		ficha.ponta_acesa = false
-		total += c.receber({de = self, tipo = "fogo", dano = d * 0.60, postura = 0.0}).dano
+		total += c.receber({de = self, tipo = "fogo", dano = d * 0.60 * Acoes.fogo_na_chuva, postura = 0.0}).dano
 		if not c.morta:
 			c.efeitos.aplicar("Queimando", d)
 	if not ficha.unto.is_empty() and not c.morta:

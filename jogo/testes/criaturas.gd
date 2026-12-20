@@ -18,7 +18,7 @@ func _initialize() -> void:
 	Boneco.ossos = Dados.ler_json("res://gerado/figuras/ossos.json").ossos
 	Boneco.material = ShaderMaterial.new()
 	await process_frame
-	for t: Callable in [_todas_nascem, _vulto, _fatuo, _guara, _queixada, _cascavel, _tamandua, _arranca, _bandoleiro, _fuga, _luz_barra, _porca, _mula]:
+	for t: Callable in [_todas_nascem, _vulto, _fatuo, _guara, _queixada, _cascavel, _tamandua, _arranca, _bandoleiro, _fuga, _luz_barra, _chuva, _porca, _mula]:
 		await t.call()
 		if is_instance_valid(arena):
 			arena.queue_free()
@@ -297,3 +297,18 @@ func _mula() -> void:
 	u._bater()
 	certo("o Relincho assombra e não fere", jog.efeitos.tem("Assombrado") and jog.ficha.vida == antes)
 	certo("sem o nome, levanta com 30%", absf(u.vida / u.vida_max - 0.30) < 0.001 and u.estado == Criatura.PERSEGUE)
+
+## De costas, o bicho so ouve: corrida a 12 m no seco ele percebe, na chuva nao.
+func _chuva() -> void:
+	_nova()
+	var c := _por("guara", -12.0)
+	await _q(2)
+	c.viu = false
+	c._rumo = 0.0
+	jog.velocity = Vector3(0, 0, 6)
+	Acoes.fogo_na_chuva = 1.0
+	certo("no seco ouve a corrida a 12 m", c._percebe(12.0, Vector3(0, 0, 12)))
+	Acoes.fogo_na_chuva = 0.75
+	certo("na chuva nao ouve a 12 m", not c._percebe(12.0, Vector3(0, 0, 12)))
+	certo("na chuva ainda ouve a 8 m", c._percebe(8.0, Vector3(0, 0, 8)))
+	Acoes.fogo_na_chuva = 1.0

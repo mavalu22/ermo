@@ -13,6 +13,8 @@ var jog: Jogador
 var mundo: Mundo
 var estado: Estado
 var grau := 0
+var chovendo := false
+var _nublado := 0.0
 var parado := false                         ## conversando ou num menu: nao gasta
 var forcado := -1                           ## grau de um lugar fechado, ou -1
 var alcance := 12.0
@@ -55,7 +57,10 @@ func passo(dt: float) -> void:
 		acabou_o_oleo.emit()
 	elif f.oleo > 0.0:
 		_acabou = false
-	alcance = lerpf(alcance, Graus.alcance(f, grau, jog.acoes.em_punho, jog.acoes.abafada), 1.0 - exp(-dt * 4.0))
+	var ate := Graus.alcance(f, grau, jog.acoes.em_punho, jog.acoes.abafada)
+	if chovendo and forcado < 0 and f.pecas_do("Lida de Roça") < 2:
+		ate = maxf(minf(ate, 2.0), ate - 2.0)
+	alcance = lerpf(alcance, ate, 1.0 - exp(-dt * 4.0))
 	jog.alcance_agora = alcance
 	_candeia(dt)
 	_ceu(dt)
@@ -100,9 +105,17 @@ func _ceu(dt: float) -> void:
 	var hora := c.da_hora(estado.hora)
 	var b := c.escuridao(estado.noite())
 	var alvo := c.misturar(hora, b, _mistura)
-	_vista = lerpf(_vista, VISTA[grau] if grau > 0 else 1.0 / hora.nevoa, 1.0 - exp(-dt * 1.2))
-	alvo.nevoa = 1.0 / maxf(_vista, 4.0) if _mistura > 0.02 else hora.nevoa
-	alvo.cor = lerpf(1.0, 0.38, _mistura)
+	_nublado = move_toward(_nublado, 1.0 if chovendo else 0.0, dt * 0.25)
+	if _nublado > 0.0:                      # ceu fechado: menos sol, menos cor, menos distancia
+		alvo.expo *= lerpf(1.0, 0.66, _nublado)
+		alvo.cor_sol = (alvo.cor_sol as Color).lerp((alvo.amb as Color) * 1.3, _nublado * 0.80)
+		for k: String in ["horiz", "alto"]:
+			if alvo.has(k):
+				var q: Color = alvo[k]
+				alvo[k] = q.lerp(Color(0.40, 0.43, 0.47) * maxf(q.get_luminance() * 1.6, 0.03), _nublado * 0.85)
+	_vista = lerpf(_vista, VISTA[grau] if grau > 0 else lerpf(1.0 / hora.nevoa, 900.0, _nublado), 1.0 - exp(-dt * 1.2))
+	alvo.nevoa = 1.0 / maxf(_vista, 4.0) if _mistura > 0.02 or _nublado > 0.0 else hora.nevoa
+	alvo.cor = lerpf(1.0, 0.38, _mistura) * lerpf(1.0, 0.72, _nublado)
 	if _mistura > 0.02:
 		alvo.expo *= lerpf(1.0, brilho, _mistura)
 	c.por(alvo)

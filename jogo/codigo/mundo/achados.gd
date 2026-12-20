@@ -16,6 +16,8 @@ const COLHEITA := {
 	"Ferro Pardo": {malha = "veio", cor = "#7d4630", e = 1.0, chance = 0.85, onde = "caverna", q = [2, 3]},
 	"Cristal de Rocha": {malha = "cristal", cor = "#dfe9ee", e = 1.0, chance = 0.22, onde = "caverna", q = [1, 1]},
 }
+## folheto que ensina magia, no primeiro bau aberto de cada tipo de lugar
+const FOLHETOS := {"acampamento": "Baga de Mamona", "ruina": "Pirilampo"}
 const BAUS := {"ruina": 2, "caverna": 2, "acampamento": 1}
 ## pecas com lugar certo, uma de cada: tipo de lugar -> nome
 const CERTOS := {"ruina": ["Chuço de Porteira"], "caverna": ["Presa no Barbante"], "vila": ["Bodoque de Menino", "Dedal de Costureira"]}
@@ -28,6 +30,7 @@ class Achado:
 	var pecas: Array = []
 	var vintens := 0
 	var dura := INF
+	var folheto := ""
 
 var mundo: Mundo
 var estado: Estado
@@ -102,6 +105,8 @@ func _bau(chave: String, lugar: String, centro: Vector2, k: int, semente: int) -
 		var qual: String = lista[absi(semente) % lista.size()]
 		if not estado.marcas.has("achou_" + qual):
 			a.pecas = [[qual, ""]]
+	if k == 0 and FOLHETOS.has(lugar) and FOLHETOS[lugar] not in jog.ficha.magias:
+		a.folheto = FOLHETOS[lugar]
 	a.no = _objeto("bau", Color("#6b4a2e"), 1.0)
 	_por(a, onde, r.randf() * TAU)
 
@@ -297,6 +302,9 @@ func _pegar(a: Achado) -> void:
 		jog.mochila.por_peca(p[0], p[1] if Tabelas.grupo(p[0]) == "armaduras" else "")
 		estado.marcas["achou_" + p[0]] = true
 		pegou.emit(p[0], 1)
+	if a.folheto and a.folheto not in jog.ficha.magias:
+		jog.ficha.magias.append(a.folheto)
+		pegou.emit("Folheto de magia: " + a.folheto, 1)
 	if a.vintens > 0:
 		jog.ficha.vintens += a.vintens
 		pegou.emit("vinténs", a.vintens)

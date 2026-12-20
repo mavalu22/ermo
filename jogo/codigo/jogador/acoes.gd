@@ -20,6 +20,11 @@ var _arapucas: Array[Dictionary] = []       ## {onde, dano, preso, forte, no, ti
 var _quedas: Array[Dictionary] = []         ## golpes de area com atraso
 static var _chama: ParticleProcessMaterial
 static var _malha_chama: Mesh
+static var fogo_na_chuva := 1.0
+
+static func chove() -> bool:
+	return fogo_na_chuva < 1.0
+
 
 func _ready() -> void:
 	top_level = true
@@ -172,7 +177,7 @@ func _em_linha(longe: float, largo: float) -> Array[Criatura]:
 
 ## Dano de magia ou habilidade, que nao passa pela tabela de golpes.
 func ferir(c: Criatura, dano: float, tipo: String, postura := 0.0, critico := -1.0) -> Dictionary:
-	var m := 1.0 + jog.efeitos.dano_causado() + bonus_contra(c)
+	var m := (1.0 + jog.efeitos.dano_causado() + bonus_contra(c)) * (fogo_na_chuva if tipo == "fogo" else 1.0)
 	var r := c.receber({de = jog, tipo = tipo, dano = dano * m, postura = postura, critico = ficha().chance_critica() if critico < 0.0 else critico})
 	jog.em_combate = 6.0
 	jog.acertou.emit(c, r.dano, r.critico)

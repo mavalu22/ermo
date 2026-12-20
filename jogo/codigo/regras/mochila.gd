@@ -24,10 +24,13 @@ var receitas := {}                          ## receitas aprendidas
 var rapidos := ["Garrafada de Arnica", "", "", ""]
 var ficha: Ficha
 var alforje_livre := 0.0                   ## kg que o burro leva quando esta por perto
+var flechas_max := 20                      ## a mao; o Mateiro parte com 30, e a Aljava de Palha leva 40
 var oleos_max := OLEOS_MAX                 ## 3 na mochila e mais 3 no alforje
 
 func _init(f: Ficha = null) -> void:
 	ficha = f
+	if f and f.classe == "mateiro":
+		flechas_max = 30
 	for r: Dictionary in Tabelas.t().receitas:
 		if not r.equipamento and r.nome != "Tora Suspensa" and int(Tabelas.item(r.nome).get("fase", 9)) == 1 and r.nome != "Óleo de Mamona":
 			receitas[r.nome] = true
@@ -39,6 +42,8 @@ func quantos(nome: String) -> int:
 func por(nome: String, q := 1, feita := false) -> int:
 	if Tabelas.item(nome).get("tipo", "") == "oleo":
 		q = mini(q, oleos_max - _frascos())
+	elif nome.begins_with("Flecha"):
+		q = mini(q, flechas_max - quantos("Flecha de Caça") - quantos("Flecha de Estopa"))
 	if q <= 0:
 		return 0
 	itens[nome] = quantos(nome) + q
@@ -260,7 +265,7 @@ func comprar(nome: String, custo: int, parte := "") -> bool:
 
 # ---------------------------------------------------------------- guardar
 func salvar() -> Dictionary:
-	return {itens = itens, feitos = feitos, pecas = pecas, receitas = receitas.keys(), rapidos = rapidos}
+	return {itens = itens, feitos = feitos, pecas = pecas, receitas = receitas.keys(), rapidos = rapidos, flechas_max = flechas_max}
 
 static func abrir(d: Dictionary, f: Ficha) -> Mochila:
 	var m := Mochila.new(f)
@@ -274,4 +279,5 @@ static func abrir(d: Dictionary, f: Ficha) -> Mochila:
 	for r: String in d.receitas:
 		m.receitas[r] = true
 	m.rapidos = d.rapidos
+	m.flechas_max = int(d.get("flechas_max", m.flechas_max))
 	return m

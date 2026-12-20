@@ -284,6 +284,8 @@ func _percebe(longe: float, d: Vector3) -> bool:
 	var ouve := 18.0 if v > 5.0 else 6.0 if v > 0.5 else 1.5
 	if _jog.comando.abaixar:
 		ouve = 1.0 if Habilidades.grau(_jog.ficha, "Passo de Onça") > 0 else 2.0
+	if Acoes.chove():
+		ouve *= 0.5
 	if longe < ouve or viu and longe < 34.0:
 		return true
 	var vista := 30.0 if dados.natureza == "gente" else 25.0

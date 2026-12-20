@@ -133,7 +133,7 @@ func _investindo(d: Vector3, longe: float, dt: float) -> void:
 	_rastro -= dt
 	if fase == 2 and _rastro <= 0.0:
 		_rastro = 0.16
-		var z := Zonas.por("rastro", global_position, 0.8, 6.0)
+		var z := Zonas.por("rastro", global_position, 0.8, 3.0 if Acoes.chove() else 6.0)
 		z.no = Node3D.new()
 		get_parent().add_child(z.no)
 		z.no.global_position = global_position

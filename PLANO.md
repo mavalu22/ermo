@@ -209,7 +209,7 @@ Cada etapa termina em algo jogável e em uma decisão de seguir ou ajustar.
 
 A meta é 16,7 ms, e nenhum quadro passou dela. O jogo usou 1,5 GB de memória e 1,3 GB de vídeo, com o mapa inteiro carregado a 2 m por ponto. Falta medir em placa mais fraca.
 
-Com o jogo completo da primeira região rodando (`--medir_jogo`), o quadro típico foi de 4,6 ms correndo em Candelária, 3,1 ms na estrada dentro do Breu e 3,2 ms numa luta com seis. O pior quadro levou 12,1 ms.
+Com o jogo completo da primeira região rodando (`--medir_jogo`), o quadro típico foi de 4,6 ms correndo em Candelária, 3,1 ms na estrada dentro do Breu e 3,2 ms numa luta com seis, com ou sem chuva. Nas duas últimas medições o pior quadro levou 15,1 ms; numa anterior, um quadro isolado chegou a 24,6 ms em Candelária.
 
 **Etapas 1 a 3 construídas em 20/12/2026.** A região dos Campos se joga da cripta ao fim. O critério da etapa 3 é gente, e não teste: falta alguém de fora jogar 1 hora sem ajuda.
 
@@ -220,6 +220,8 @@ Com o jogo completo da primeira região rodando (`--medir_jogo`), o quadro típi
 | Arranca-Línguas (elite) | cerca de 25 a 50 s |
 | Porca, com 4 leitões presos | cerca de 40 a 70 s; derruba o Acendedor que luta só de perto |
 | Mula sem Cabeça | derruba sempre um jogador automático que erra um em cada quatro avisos e não usa comida, garrafada nem técnica |
+
+**O que a primeira versão prometia e ainda não tem:** subir escada de mão; escolher rosto, cabelo, barba e voz; trocar as teclas; paletas para daltonismo e opção de apertar em vez de segurar; esconder partes da tela uma a uma; e a roda de consumíveis (segurar Q passa para o próximo).
 
 A Mula é o número que mais precisa de gente: se ficar dura demais, os ajustes estão em `jogo/codigo/criaturas/especies.gd`.
 
@@ -235,11 +237,11 @@ A etapa 3 já é um jogo pequeno e completo. Se o projeto parar ali, ainda exist
 | Combate sem graça | Ele entra na etapa 2, antes de produzir conteúdo em volta |
 | Projeto dentro do OneDrive | O Godot recria milhares de arquivos de cache, e a sincronização pode travá-los. Mover para fora antes da etapa 0 |
 
-## Decisões em aberto
+## Decisões
 
-Já decidido: o visual sobe de nível, com cidades principais, vilas caprichadas e estradas, tudo no mapa.
+Já decidido: o visual sobe de nível, com cidades principais, vilas caprichadas e estradas, tudo no mapa, e as dez recomendações de [O que preciso que você decida](design/README.md#o-que-preciso-que-você-decida).
 
-As perguntas em aberto, inclusive tema, tamanho do mapa, pasta do projeto e downloads, estão reunidas em [O que preciso que você decida](design/README.md#o-que-preciso-que-você-decida).
+Em aberto: seguir para a segunda região ou ajustar a primeira depois de jogar, e baixar ou não os modelos de exportação do Godot (1,35 GB), necessários para gerar um `.exe`.
 
 ## Fontes
 

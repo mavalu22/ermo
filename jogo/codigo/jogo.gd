@@ -38,6 +38,10 @@ var _sorte := RandomNumberGenerator.new()
 var _salvar_em := 300.0
 var _chocalhou_em := 0.0
 var _trouxa: Node3D
+var chuva := 0.0                            ## segundos que faltam
+var _chuva_em := 1500.0
+var _gotas: GPUParticles3D
+var _coberto := false
 var _estoque := {}                          ## loja|item -> [dia, quantos ja saiu]
 var _era_noite := false
 var _mare_em := 900.0
@@ -88,6 +92,8 @@ func montar(ficha: Ficha, e: Estado = null, m: Mochila = null, o: Opcoes = null)
 		hud.ganhou(n, q)
 		som.tocar("pegar"))
 	add_child(achados)
+	_gotas = Jogo._fazer_gotas()
+	add_child(_gotas)
 	mundo.terreno.collision.mode = Terrain3DCollision.DYNAMIC_GAME
 	mundo.terreno.collision.radius = 96
 	_sorte.randomize()
@@ -274,8 +280,67 @@ func _margem(p: Vector3) -> Vector3:
 				return q
 	return estado.ultimo_fogo
 
+## De vez em quando chove de tres a cinco minutos: a luz encolhe, o fogo perde forca e quem esta ao relento se molha.
+func chover(seg: float) -> void:
+	chuva = seg
+	hud.avisar("Começou a chover", "A luz alcança menos e o fogo perde força", 3.4)
+
+func _chove(dt: float) -> void:
+	_chuva_em -= dt
+	if _chuva_em <= 0.0:
+		_chuva_em = _sorte.randf_range(1500.0, 2600.0)
+		chover(_sorte.randf_range(180.0, 300.0))
+	chuva = maxf(0.0, chuva - dt)
+	_gotas.emitting = chuva > 0.0
+	breu.chovendo = chuva > 0.0
+	Acoes.fogo_na_chuva = 0.75 if chuva > 0.0 else 1.0
+	if chuva <= 0.0:
+		return
+	_gotas.global_position = camera.camera.global_position + Vector3.UP * 9.0
+	if Engine.get_physics_frames() % 20 == 0:
+		var p := jog.global_position + Vector3.UP * 1.9
+		_coberto = not get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p, p + Vector3.UP * 14.0, 1)).is_empty()
+	if not _coberto:
+		jog.efeitos.aplicar("Molhado")
+	for c: Criatura in get_tree().get_nodes_in_group("criaturas"):
+		if not c.efeitos.tem("Molhado"):
+			c.efeitos.aplicar("Molhado")
+
+static func _fazer_gotas() -> GPUParticles3D:
+	var g := GPUParticles3D.new()
+	g.amount = 2600
+	g.lifetime = 0.9
+	g.preprocess = 0.9
+	g.emitting = false
+	g.local_coords = false
+	g.visibility_aabb = AABB(Vector3(-18, -16, -18), Vector3(36, 24, 36))
+	var p := ParticleProcessMaterial.new()
+	p.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(15, 1, 15)
+	p.direction = Vector3(0.08, -1, 0)
+	p.spread = 2.0
+	p.initial_velocity_min = 17.0
+	p.initial_velocity_max = 21.0
+	p.gravity = Vector3.ZERO
+	g.process_material = p
+	var q := QuadMesh.new()
+	q.size = Vector2(0.016, 0.70)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	m.albedo_color = Color(0.80, 0.86, 0.94, 0.40)
+	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA     # gota colada na camera vira coluna
+	m.distance_fade_min_distance = 2.5
+	m.distance_fade_max_distance = 6.0
+	q.material = m
+	g.draw_pass_1 = q
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return g
+
 ## Manha, noite, mare de Breu e salvamento de tempos em tempos.
 func _tempo(dt: float) -> void:
+	_chove(dt)
 	if _era_noite and not estado.noite():
 		missoes.evento("amanheceu", null)
 	_era_noite = estado.noite()
@@ -748,6 +813,8 @@ func _um_grupo(q: Vector3) -> void:
 	var estrada := Graus.na_estrada(Vector2(q.x, q.z), 30.0)
 	var bons := []
 	for x: Array in GRUPOS:
+		if chuva > 0.0 and (x[0].contains("cascavel") or x[0].contains("fatuo")):
+			continue                        # cobra fica na toca, e o Fogo-Fatuo nao aparece
 		if x[3] == "breu" and g < 2 or x[3] == "noite" and not estado.noite() or x[3] == "campo" and estrada:
 			continue
 		for i in x[2]:

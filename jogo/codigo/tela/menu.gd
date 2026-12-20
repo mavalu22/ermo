@@ -459,6 +459,12 @@ func _loja() -> void:
 				f.vintens -= Gente.PRECO_RECEITA
 				m.receitas[n] = true
 				_montar(), f.vintens >= Gente.PRECO_RECEITA)
+	if _modo == "couro" and m.flechas_max < 40:
+		_linha(a, "Aljava de Palha", "60 vinténs", func() -> void:
+			f.vintens -= 60
+			m.flechas_max = 40
+			jogo.hud.ganhou("Aljava de Palha", 1)
+			_montar(), f.vintens >= 60)
 	if l.has("burro"):
 		var tem: bool = jogo.estado.marcas.has("burro")
 		var custo: int = int(l.burro) - (70 if jogo.estado.marcas.has("desconto_burro") else 0)

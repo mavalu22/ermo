@@ -18,6 +18,7 @@ var _bichos := AudioStreamPlayer.new()
 var _candeia := AudioStreamPlayer.new()
 var _musica := AudioStreamPlayer.new()
 var _tambor := AudioStreamPlayer.new()
+var _agua := AudioStreamPlayer.new()
 var _passo := 0.0
 var _chefe := false
 var _completa := false
@@ -47,7 +48,7 @@ func _ready() -> void:
 		p.bus = "Efeitos"
 		add_child(p)
 		_retas.append(p)
-	for p: AudioStreamPlayer in [_vento, _bichos, _candeia, _musica, _tambor]:
+	for p: AudioStreamPlayer in [_vento, _bichos, _candeia, _musica, _tambor, _agua]:
 		p.bus = "Musica" if p in [_musica, _tambor] else "Efeitos"
 		p.volume_db = -60.0
 		add_child(p)
@@ -99,7 +100,7 @@ func seguir(j: Jogo, dt: float) -> void:
 		WorkerThreadPool.wait_for_task_completion(_tarefa)
 		_tarefa = -1
 		_pronto = true
-		for par: Array in [[_vento, "ambiente_vento"], [_bichos, "ambiente_grilo"], [_candeia, "ambiente_fogo"], [_tambor, "tambor"]]:
+		for par: Array in [[_vento, "ambiente_vento"], [_bichos, "ambiente_grilo"], [_candeia, "ambiente_fogo"], [_tambor, "tambor"], [_agua, "ambiente_chuva"]]:
 			par[0].stream = _pega(par[1])
 			par[0].play()
 	if not _pronto:
@@ -109,6 +110,7 @@ func seguir(j: Jogo, dt: float) -> void:
 	_levar(_vento, (-19.0 + 2.2 * breu) if not j.fechado else -34.0, dt)
 	_levar(_bichos, -25.0 if breu == 0.0 and not j.fechado else -60.0, dt)       # no Breu os bichos se calam
 	_bichos.pitch_scale = lerpf(1.35, 1.0, noite)
+	_levar(_agua, (-25.0 if j._coberto else -18.0) if j.chuva > 0.0 else -60.0, dt)
 	var f := j.jog.ficha
 	var fraca := f.oleo < 20.0 and breu > 0.0
 	_levar(_candeia, (-21.0 if breu > 0.0 or j.fechado else -38.0) + (6.0 * maxf(0.0, sin(Time.get_ticks_msec() * 0.013) * sin(Time.get_ticks_msec() * 0.0037)) if fraca else 0.0), dt * 3.0)
@@ -174,6 +176,7 @@ func _fazer_tudo() -> void:
 	for n: String in _fila:
 		_guardar(n, _som(n), false)
 	_guardar("ambiente_vento", _ar(6.0, 420.0, 0.35), true)
+	_guardar("ambiente_chuva", _ar(4.0, 5200.0, 0.30), true)
 	_guardar("ambiente_grilo", _grilos(5.0), true)
 	_guardar("ambiente_fogo", _estalos(4.0), true)
 	_guardar("tambor", _caixa(), true)

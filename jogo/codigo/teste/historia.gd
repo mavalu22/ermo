@@ -539,6 +539,20 @@ func _gente() -> void:
 	certo("Língua de Boi", m().feita("lingua"))
 
 func _contrato() -> void:
+	print("-- chuva")
+	var campo := Vector3(400, 0, 1000)
+	jogo.por_em(campo.x, campo.z, 0.0)
+	jogo.estado.hora = 0.3
+	await _q(90)
+	var seco := jogo.breu.alcance
+	jogo.chover(12.0)
+	await _q(330)
+	certo("a chuva encolhe a luz em 2 m", absf(seco - jogo.breu.alcance - 2.0) < 0.3, [seco, jogo.breu.alcance])
+	certo("e molha quem está ao relento", jog().efeitos.tem("Molhado"))
+	certo("o fogo perde um quarto", Acoes.fogo_na_chuva == 0.75 and Acoes.chove())
+	await _foto("18-chuva")
+	await _q(480)
+	certo("e passa", jogo.chuva == 0.0 and Acoes.fogo_na_chuva == 1.0)
 	print("-- contrato")
 	var c := m().cadernos[2] as Contratos
 	var q := c.quadro()
@@ -631,6 +645,7 @@ func _galope() -> void:
 	p.guardou_lembranca()
 	await _q(10)
 	certo("aprendeu Rastilho", "Rastilho" in jog().ficha.magias)
+	certo("e a receita da Sete Léguas", jog().mochila.receitas.has("Sete Léguas") and jog().mochila.quantos("Ferradura da Mula") == 1)
 	var g := p.grande().onde
 	jogo.por_em(g.x - 62, g.z + 78, atan2(-62, 78))
 	jogo.camera.altura = 0.28

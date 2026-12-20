@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_vestir()
 	_consumo()
 	_guardar()
+	_tudo_se_consegue()
 	print("itens: %d verificacoes, %d falhas" % [feitos, falhas])
 	if falhas == 0:
 		print("PRONTO")
@@ -194,3 +195,27 @@ func _guardar() -> void:
 	certo("regrava por cima", Salvo.gravar("_teste", d))
 	Salvo.apagar("_teste")
 	certo("apaga", Salvo.ler("_teste").is_empty())
+
+## Nada da primeira versao pode existir so na tabela: cada coisa tem de vir de loja, bau, queda, receita ou missao.
+func _tudo_se_consegue() -> void:
+	var fontes := ""
+	for a: String in ["historia/gente", "historia/principais", "historia/secundarias", "historia/contratos", "mundo/achados", "jogo", "tela/menu"]:
+		fontes += FileAccess.get_file_as_string("res://codigo/%s.gd" % a)
+	var t := Tabelas.t()
+	for g: String in ["armas", "focos", "armaduras", "acessorios", "selas", "magias"]:
+		for n: String in t[g]:
+			if t[g][n].v1:
+				certo("se consegue " + n, fontes.contains("\"%s\"" % n))
+	var quedas := []
+	for c: String in t.quedas:
+		if t.quedas[c].v1:
+			for q: Array in t.quedas[c].itens:
+				quedas.append(q[0])
+	for n: String in t.itens:
+		if t.itens[n].get("v1", false):
+			certo("se consegue " + n, n in quedas or fontes.contains("\"%s\"" % n) or not Tabelas.receita(n).is_empty() and Tabelas.receita(n).v1)
+	var m := _pronta()
+	certo("cabem 20 flechas a mao", m.por("Flecha de Caça", 50), 20)
+	certo("30 para o Mateiro", Mochila.new(Ficha.nova("mateiro")).flechas_max, 30)
+	m.flechas_max = 40
+	certo("e 40 com a Aljava", m.por("Flecha de Caça", 50), 20)
