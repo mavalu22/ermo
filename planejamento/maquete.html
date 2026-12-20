@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ermo: maquete do mundo</title>
+<style>
+  :root { --tinta:#fbf1dc; --fundo:rgba(24,18,12,.74); --brasa:#ffb547; --papel:#f2e6c8; --sepia:#3a2a1a; --serifa:"Palatino Linotype",Palatino,Georgia,serif; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#1a1410; color:var(--tinta); font:15px/1.45 "Segoe UI",system-ui,sans-serif; }
+  #tela { position:fixed; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+  #tela.arrasta { cursor:grabbing; }
+  #lugar { position:fixed; left:24px; top:18px; pointer-events:none; text-shadow:0 1px 8px rgba(0,0,0,.8); }
+  #lugar h1 { margin:0; font:600 30px/1.15 var(--serifa); text-wrap:balance; }
+  #lugar p { margin:4px 0 0; font-variant-numeric:tabular-nums; }
+  #barra { position:fixed; left:12px; right:12px; bottom:18px; width:fit-content; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; padding:8px 12px; background:var(--fundo); border-radius:10px; }
+  #barra div { display:flex; gap:4px; }
+  button { font:inherit; color:inherit; background:transparent; border:1px solid transparent; border-radius:6px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+  button:hover { background:rgba(251,241,220,.14); }
+  button:focus-visible, canvas:focus-visible { outline:2px solid var(--brasa); outline-offset:1px; }
+  button[aria-pressed=true] { background:var(--brasa); color:#2a1806; font-weight:600; }
+  #mini { position:fixed; right:22px; top:20px; width:176px; height:176px; border-radius:50%; border:4px solid var(--papel); box-shadow:0 2px 14px rgba(0,0,0,.5); cursor:pointer; background:#3e6876; }
+  #ajuda { position:fixed; right:22px; top:212px; width:240px; padding:10px 14px; background:var(--fundo); border-radius:10px; }
+  #ajuda p { margin:0 0 4px; } #ajuda button { margin:6px 0 0 -12px; text-decoration:underline; }
+  kbd { font:inherit; font-weight:600; color:var(--brasa); }
+  #mapa { position:fixed; inset:0; display:none; background:#3e6876; color:var(--sepia); }
+  #mapa.aberto { display:grid; grid-template-columns:minmax(0,1fr) 264px; }
+  #folha { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+  #lateral { background:var(--papel); border-left:3px solid var(--sepia); padding:18px 16px; overflow:auto; display:flex; flex-direction:column; gap:18px; }
+  #lateral h2 { margin:0 0 6px; font:600 21px/1.2 var(--serifa); }
+  #lateral button { width:100%; text-align:left; padding:5px 10px; margin-left:-10px; }
+  #lateral button:hover { background:rgba(58,42,26,.12); }
+  #cidades button b { display:block; font:600 17px/1.25 var(--serifa); color:#5a1d12; } #cidades button span { font-size:13px; }
+  #legenda { list-style:none; margin:0; padding:0; display:grid; gap:2px; } #legenda li { display:flex; align-items:center; gap:10px; } #legenda canvas { flex:none; }
+  #dica { position:absolute; left:18px; bottom:16px; margin:0; padding:6px 12px; background:var(--papel); border-radius:6px; font-weight:600; } #dica:empty { display:none; }
+  #fechaMapa { border-color:var(--sepia) !important; margin:auto 0 0 !important; text-align:center !important; }
+  #erro { position:fixed; inset:0; display:none; place-items:center; padding:24px; text-align:center; background:#1a1410; }
+  @media (max-width:760px) { #ajuda { display:none; } #mini { width:112px; height:112px; } #mapa.aberto { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; } #lateral { max-height:38vh; border-left:0; border-top:3px solid var(--sepia); } }
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="lugar"><h1 id="nome">Carregando o mundo…</h1><p id="info"></p></div>
+<canvas id="mini" title="Abrir o mapa"></canvas>
+<div id="ajuda">
+  <p><kbd>W A S D</kbd> andar, <kbd>arrastar</kbd> olhar</p>
+  <p><kbd>roda</kbd> aproximar, <kbd>M</kbd> mapa</p>
+  <button id="fecha">Ocultar ajuda</button>
+</div>
+<div id="barra">
+  <div id="luzes">
+    <button data-luz="dia" aria-pressed="true">Dia</button>
+    <button data-luz="tarde">Entardecer</button>
+    <button data-luz="breu">Breu</button>
+  </div>
+  <div id="modos">
+    <button data-modo="pe" aria-pressed="true">A pé</button>
+    <button data-modo="montado">Montado</button>
+    <button data-modo="voo">Voo</button>
+  </div>
+  <div><button id="abre">Mapa</button></div>
+</div>
+<div id="mapa">
+  <div style="position:relative; min-width:0; min-height:0"><canvas id="folha"></canvas><p id="dica"></p></div>
+  <div id="lateral">
+    <section><h2>Ir para</h2><div id="cidades"></div></section>
+    <section><h2>Legenda</h2><ul id="legenda"></ul></section>
+    <p style="margin:0">Role para aproximar até ver as ruas. Clique em qualquer ponto para ir até lá.</p>
+    <button id="fechaMapa">Voltar ao mundo</button>
+  </div>
+</div>
+<div id="erro"></div>
+<script>
+  function falha(t) { for (const i of ["barra", "ajuda", "mini", "lugar"]) document.getElementById(i)?.remove(); const e = document.getElementById("erro"); e.style.display = "grid"; e.textContent = t; }
+</script>
+<script src="mundo.js?v=8"></script>
+<script>
+  if (!window.MUNDO) { falha("Não consegui ler o arquivo mundo.js. Abra esta página em um navegador (Edge, Chrome ou Firefox), com mundo.js e a pasta maquete ao lado dela."); throw new Error("mundo.js ausente"); }
+</script>
+<script src="maquete/nucleo.js?v=8"></script>
+<script src="maquete/mapa.js?v=8"></script>
+<script src="maquete/texturas.js?v=8"></script>
+<script src="maquete/modelos.js?v=8"></script>
+<script src="maquete/plantas.js?v=8"></script>
+<script src="maquete/sombreadores.js?v=8"></script>
+<script src="maquete/cena.js?v=8"></script>
+<script src="maquete/jogo.js?v=8"></script>
+</body>
+</html>

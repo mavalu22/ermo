@@ -1,0 +1,107 @@
+{
+  "semente": 7,
+  "area_total_km2": 268.4,
+  "area_terra_km2": 166.9,
+  "altura_maxima_m": 844,
+  "regioes": {
+    "Campos do Lume Velho": {
+      "area_km2": 19.5,
+      "lugares": 32
+    },
+    "Pinheirais": {
+      "area_km2": 18.6,
+      "lugares": 37
+    },
+    "Serra do Cutelo": {
+      "area_km2": 21.5,
+      "lugares": 37
+    },
+    "Chapadas Rubras": {
+      "area_km2": 20.1,
+      "lugares": 36
+    },
+    "Sertão de Osso": {
+      "area_km2": 17.9,
+      "lugares": 33
+    },
+    "Areal das Mil Lagoas": {
+      "area_km2": 18.2,
+      "lugares": 32
+    },
+    "Alagado Grande": {
+      "area_km2": 25.7,
+      "lugares": 37
+    },
+    "Mata Funda": {
+      "area_km2": 25.3,
+      "lugares": 52
+    }
+  },
+  "cidades": {
+    "Candelária": {
+      "regiao": "Campos do Lume Velho",
+      "predios": 646,
+      "por_estrada_km": 0.0
+    },
+    "Pinhal Alto": {
+      "regiao": "Pinheirais",
+      "predios": 216,
+      "por_estrada_km": 3.9
+    },
+    "Ouro Frio": {
+      "regiao": "Serra do Cutelo",
+      "predios": 362,
+      "por_estrada_km": 13.7
+    },
+    "Barro Rubro": {
+      "regiao": "Chapadas Rubras",
+      "predios": 245,
+      "por_estrada_km": 4.2
+    },
+    "Cruz do Sertão": {
+      "regiao": "Sertão de Osso",
+      "predios": 382,
+      "por_estrada_km": 5.8
+    },
+    "Porto das Dunas": {
+      "regiao": "Areal das Mil Lagoas",
+      "predios": 412,
+      "por_estrada_km": 10.3
+    },
+    "Carnaubal": {
+      "regiao": "Alagado Grande",
+      "predios": 164,
+      "por_estrada_km": 6.1
+    },
+    "Clareira Grande": {
+      "regiao": "Mata Funda",
+      "predios": 187,
+      "por_estrada_km": 7.7
+    }
+  },
+  "povoados_sem_estrada": [],
+  "lugares": {
+    "cidade": 8,
+    "vila": 40,
+    "grande_lume": 8,
+    "lume_menor": 49,
+    "caverna": 44,
+    "ruina": 68,
+    "acampamento": 47,
+    "marco": 32
+  },
+  "lugares_total": 296,
+  "predios_total": 4145,
+  "estradas_km": {
+    "real": 38.1,
+    "vicinal": 70.9,
+    "trilha": 45.2
+  },
+  "pontes": 35,
+  "rios_km": 76.9,
+  "distancia_media_ao_vizinho_m": 658,
+  "cruzar_mapa_min": {
+    "correndo": 45.5,
+    "montado": 19.5
+  }
+}
