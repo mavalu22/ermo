@@ -58,6 +58,8 @@ var _dentro_da_luz := false
 var _demora := 0.0                          ## Passo de Onca: segundos a mais para perceber
 var _foge_por := 4.0
 var _foge_de_vez := false
+var _presa := 0.0
+var _contorna := 0.0
 
 func _init(qual := "sem_nome", n := 1) -> void:
 	especie = qual
@@ -142,6 +144,7 @@ func passo(dt: float) -> void:
 	var y := velocity.y - 18.0 * dt
 	if is_on_floor():
 		y = maxf(y, -1.0)
+	_desviar(dt)
 	_anda *= efeitos.velocidade()
 	var plano := Vector3(velocity.x, 0, velocity.z).move_toward(_anda, dt * (26.0 if estado == INVESTE else 16.0))
 	velocity = Vector3(plano.x, y, plano.z)
@@ -152,6 +155,21 @@ func passo(dt: float) -> void:
 	if _piscar > 0.0:
 		_piscar = maxf(0.0, _piscar - dt * 7.0)
 		boneco.efeito("golpe", _piscar)
+
+## Quem quer andar e nao sai do lugar esta contra uma pedra ou parede: contorna por um lado, depois pelo outro.
+func _desviar(dt: float) -> void:
+	if estado in [INVESTE, GOLPEIA, CENA] or _anda.length() < 0.8 or morta:
+		_presa = 0.0
+		return
+	if _contorna > 0.0:
+		_contorna -= dt
+		_anda = _anda.rotated(Vector3.UP, 1.35 * _lado)
+		return
+	_presa = _presa + dt if Vector2(velocity.x, velocity.z).length() < _anda.length() * 0.35 and is_on_wall() else 0.0
+	if _presa > 0.35:
+		_presa = 0.0
+		_contorna = 1.5
+		_lado = -_lado
 
 func _parar_por_efeito() -> void:
 	if estado in [GOLPEIA, INVESTE]:

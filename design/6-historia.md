@@ -4,7 +4,7 @@
 
 A história do Ermo é contada em três camadas. As **missões principais** levam o jogador a descobrir, em cada região, o nome de quem virou o Grande Assombro, e a acender o Grande Lume. As **missões secundárias** são histórias pequenas de gente; quarenta delas devolvem os moradores a uma vila. Os **contratos** são tarefas curtas, geradas por regra, para quem quer vinténs e fama entre uma missão e outra.
 
-Toda missão aparece no mapa só depois que alguém a pede ou que o jogador encontra o lugar. Nenhuma tem prazo, salvo quando a tabela diz. Missão de retorno só fecha com a vila acesa e o Lume menor mais próximo aceso. Escolha feita não se desfaz, e a tabela diz o que fica visível no mundo depois dela. As missões de classe aparecem para todos; quem tem a classe, ou a tem como segundo ofício, ganha um jeito a mais de resolver e uma recompensa a mais. Quando uma missão diz "convencer", não há teste de conversa: é preciso trazer a coisa ou a pessoa que muda a resposta.
+Toda missão aparece no mapa só depois que alguém a pede ou que o jogador encontra o lugar. Nenhuma tem prazo, salvo quando a tabela diz. Missão de retorno só fecha com a vila acesa e o Lume menor mais próximo da mesma região aceso. Escolha feita não se desfaz, e a tabela diz o que fica visível no mundo depois dela. As missões de classe aparecem para todos; quem tem a classe, ou a tem como segundo ofício, ganha um jeito a mais de resolver e uma recompensa a mais. Quando uma missão diz "convencer", não há teste de conversa: é preciso trazer a coisa ou a pessoa que muda a resposta.
 
 ## 1. Sinopse
 

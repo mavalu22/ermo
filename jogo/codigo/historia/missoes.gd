@@ -126,7 +126,7 @@ func anotadas() -> Array:
 		for id: String in c.lista():
 			if em(id) > 0:
 				var m: Dictionary = c.lista()[id]
-				l.append({id = id, nome = m.nome, feita = feita(id), agora = c.agora(id) if not feita(id) else m.get("fim", "Concluída."), principal = m.tipo == "principal"})
+				l.append({id = id, nome = m.nome, feita = feita(id), agora = c.agora(id) if not feita(id) else m.get("fim", "Concluída.") + c.depois_de_feita(id), principal = m.tipo == "principal"})
 	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.feita) < int(b.feita) if a.feita != b.feita else int(a.principal) > int(b.principal))
 	return l
 
@@ -143,6 +143,12 @@ func marcada() -> String:
 
 func marcas() -> Array:
 	var l := []
+	for id: String in Secundarias.LISTA:        # missao feita, vila ainda sem gente: mostra o que falta acender
+		var s: Dictionary = Secundarias.LISTA[id]
+		if s.has("vila") and em(id) > 0 and estado().vila(s.vila) != Estado.HABITADA:
+			var lume := jogo._lume_da_vila(s.vila)
+			if not lume.aceso:
+				l.append({nome = "Lume de " + s.vila, onde = lume.onde, id = "lume_" + s.vila})
 	for a: Dictionary in anotadas():
 		if not a.feita:
 			var o: Vector3 = de(a.id).onde(a.id, em(a.id))

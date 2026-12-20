@@ -8,7 +8,7 @@ const LISTA := {
 	"bigorna": {nome = "Bigorna Fria", tipo = "retorno", vila = "Pouso do Tropeiro", passos = {
 		1: "A bigorna de Pouso do Tropeiro está no acampamento de Rosalvo Trinca.", 2: "Leve a bigorna a Zefa Mourão."}},
 	"gado": {nome = "Gado na Luz", tipo = "retorno", vila = "Curral Velho", passos = {
-		1: "Ache o gado estourado e traga-o para Curral Velho. Ele segue a luz da candeia.", 2: "Conte a Nhô Quim que o gado voltou."}},
+		1: "Ache o gado estourado e leve-o até o curral, na beira de Curral Velho. Ele segue a luz da candeia.", 2: "Conte a Nhô Quim que o gado voltou."}},
 	"roca": {nome = "De Quem É a Roça", tipo = "retorno", vila = "Três Porteiras", passos = {
 		1: "Ache, com Revelar, os marcos de divisa em volta de Três Porteiras.", 2: "Decida com Maria Preá de quem é a roça."}},
 	"panela": {nome = "Primeira Panela", tipo = "retorno", vila = "Arraial do Pequi", passos = {
@@ -38,6 +38,7 @@ var _gado: Array[Companhia] = []
 var _tempo_dos_lampioes := 0.0
 var _na_panela := 0.0
 var _marcos := 0
+var _curral_onde := Vector3.INF
 var _postos := 0
 var _relogio := 0.0
 
@@ -71,7 +72,7 @@ func onde(id: String, passo: int) -> Vector3:
 		"bigorna":
 			return lugar(CAMPO_DE_ROSALVO) if passo == 1 else gente("Zefa Mourão")
 		"gado":
-			return _pasto() if passo == 1 else gente("Nhô Quim Rezende")
+			return (_curral() if _perto_do_gado() else _pasto()) if passo == 1 else gente("Nhô Quim Rezende")
 		"roca":
 			return vila("Três Porteiras") if passo == 1 else gente("Maria Preá")
 		"panela":
@@ -97,12 +98,42 @@ func onde(id: String, passo: int) -> Vector3:
 func _pasto() -> Vector3:
 	return no_chao(vila("Curral Velho") + Vector3(330, 0, 210))
 
+## Na beira da vila, do lado do pasto.
+func _curral() -> Vector3:
+	if _curral_onde == Vector3.INF:
+		var v := vila("Curral Velho")
+		var d := (_pasto() - v).normalized()
+		_curral_onde = firme(v + Vector3(d.x, 0, d.z) * (float(Dados.povoado("Curral Velho").fora) + 22.0), 40.0, 12.0)
+	return _curral_onde
+
+func _erguer_curral() -> void:
+	var c := _curral()
+	var d := _pasto() - c
+	var porteira := atan2(d.z, d.x)
+	var o := Obra.new()
+	for i in 18:
+		var a := porteira + (i + .5) * TAU / 18.0
+		if absf(angle_difference(a, porteira)) < .42:
+			continue
+		var p := Vector3(cos(a) * 11.0, 0, sin(a) * 11.0)
+		var y := jogo().mundo.altura(c.x + p.x, c.z + p.z) - c.y
+		o.caixa(p + Vector3(0, y - .3, 0), Vector3(.18, 1.6, .18), "tabua", "madeira", false)
+		for h: float in [.45, .85, 1.2]:
+			o.caixa(p + Vector3(0, y + h - .05, 0), Vector3(3.9, .10, .07), "tabua", "madeira", h > 1.0, -a + PI / 2)
+	m.pontos.por("mundo.curral", c, "", Callable(), o.erguer())
+
 func _saida_da_cidade() -> Vector3:
 	var c := vila("Candelária")
 	var l := lugar(Principais.CAPELINHA)
 	return no_chao(c.lerp(l, 0.40))
 
+## Depois de feita, a missao de retorno ainda lembra o que falta para a vila encher.
+func depois_de_feita(id: String) -> String:
+	return jogo().o_que_falta_na_vila(LISTA[id].vila) if LISTA[id].has("vila") else ""
+
 func abriu() -> void:
+	if m.feita("gado"):
+		_erguer_curral()
 	if m.feita("bigorna") and not m.feita("trinca"):
 		_rosalvo_no_campo()
 	if e().marcas.get("cancela", "") == "posta":
@@ -115,6 +146,7 @@ func preparar(id: String, passo: int) -> void:
 			if passo == 1:
 				m.gatilho("bigorna.campo", lugar(CAMPO_DE_ROSALVO), 26.0, _chega_no_campo)
 		"gado":
+			_erguer_curral()
 			if passo == 1:
 				_soltar_gado()
 		"roca":
@@ -178,6 +210,7 @@ func _lutar_rosalvo() -> void:
 	var l := jogo().nascer("bandoleiro", p, 2, 5.0)
 	for c in l + [_rosalvo]:
 		c.acordar()
+	_rosalvo.morreu_uma.connect(func(_c: Criatura) -> void: _rosalvo_perde.call_deferred())
 	_rosalvo.apanhou.connect(func(c: Criatura, _d: float, _x: bool) -> void:
 		if c.vida < c.vida_max * 0.22 and c.estado != Criatura.RENDIDA:
 			_rosalvo_perde.call_deferred())
@@ -234,17 +267,20 @@ func _espalhou() -> void:
 	jogo().hud.avisar("O gado se espalhou", "Sem luz, boi nenhum vem. Recomece do pasto.", 4.0)
 	_soltar_gado()
 
+func _perto_do_gado() -> bool:
+	return _gado.any(func(b: Companhia) -> bool: return is_instance_valid(b) and not b.parado and b.segue() and b.global_position.distance_to(jog().global_position) < 20.0)
+
 func _longe_do_gado() -> bool:
 	return _gado.all(func(b: Companhia) -> bool: return not is_instance_valid(b) or b.global_position.distance_to(jog().global_position) > 22.0)
 
 func _passo_do_gado(dt: float) -> void:
-	var casa := vila("Curral Velho")
+	var casa := _curral()
 	var n := int(e().marcas.get("bois_em_casa", 0))
 	for b in _gado:
 		if not is_instance_valid(b):
 			continue
 		b.passo(dt)
-		if not b.parado and Vector2(b.global_position.x - casa.x, b.global_position.z - casa.z).length() < 24.0:
+		if not b.parado and Vector2(b.global_position.x - casa.x, b.global_position.z - casa.z).length() < 8.5:
 			b.parado = true
 			n += 1
 			e().marcas["bois_em_casa"] = n
@@ -399,7 +435,7 @@ func _isca() -> void:
 			e().marcas.missoes["lingua"] = 3
 		jogo().hud.avisar("Afaste-se e espere", "Ele bate no peito antes de correr. Saia de lado no fim.", 4.0)
 		m.acoes_depois(6.0, func() -> void:
-			_arranca = jogo().nascer_um("arranca", lugar(CAVERNA_DO_ARRANCA) + Vector3(-8, .3, 0), 4)
+			_arranca = jogo().nascer_um("arranca", firme(p + Vector3(-5, 0, 13), 6.0, 2.0), 4)
 			_arranca.de_missao = true
 			_arranca.acordar()
 			jogo().hud.chefe(_arranca)), null, false, 3.0)

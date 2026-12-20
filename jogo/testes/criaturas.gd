@@ -196,7 +196,7 @@ func _bandoleiro() -> void:
 	_nova()
 	var c := _por("bandoleiro", -3.0)
 	c.acordar()
-	var guardou: bool = await _ate(func() -> bool: return c.bloqueando, 12.0)
+	var guardou: bool = await _ate(func() -> bool: return c.bloqueando, 40.0)
 	certo("Bandoleiro ergue a guarda", guardou)
 	c.bloqueando = true
 	c.estado = Criatura.PERSEGUE

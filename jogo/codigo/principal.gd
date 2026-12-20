@@ -16,7 +16,7 @@ func _ready() -> void:
 		var v := a.trim_prefix("--").split("=", true, 1)
 		args[v[0]] = v[1] if v.size() > 1 else ""
 	var t := Time.get_ticks_msec()
-	if args.has("fotos") or args.has("medir") or args.has("vitrine") or args.has("roteiro_jogo") or args.has("medir_jogo"):
+	if args.has("fotos") or args.has("medir") or args.has("vitrine") or args.has("roteiro_jogo") or args.has("medir_jogo") or args.has("historia"):
 		get_window().set_flag(Window.FLAG_NO_FOCUS, true)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	if args.has("vitrine"):
@@ -25,7 +25,7 @@ func _ready() -> void:
 		add_child(v)
 		v.montar(args.vitrine)
 		return
-	if args.has("roteiro_jogo") or args.has("medir_jogo") or args.has("classe"):
+	if args.has("roteiro_jogo") or args.has("medir_jogo") or args.has("classe") or args.has("historia"):
 		_jogar()
 		return
 	if not (args.has("fotos") or args.has("medir")):
@@ -85,12 +85,19 @@ func _comecar(d: Dictionary) -> void:
 func _jogar() -> void:
 	set_process(false)
 	jogo = Jogo.new()
-	jogo.conduz = not (args.has("roteiro_jogo") or args.has("medir_jogo"))
+	jogo.conduz = not (args.has("roteiro_jogo") or args.has("medir_jogo") or args.has("historia"))
 	add_child(jogo)
 	var f := Jogo.ficha_de_partida(args.get("classe", "vaqueiro"), args.has("ela"))
 	jogo.montar(f, null, Jogo.mochila_de_partida(f), opcoes)
-	if args.get("roteiro_jogo", "").ends_with("historia"):
+	if args.has("historia"):
+		f.oleo = 30.0
 		jogo.comecar_do_zero()
+		var h := Historia.new()
+		add_child(h)
+		h.de = int(args.get("de", "0"))
+		h.ate = int(args.get("ate", "99"))
+		h.comecar(jogo, args.historia)
+		return
 	else:
 		jogo.comecar_na_praca()
 	if args.has("medir_jogo"):

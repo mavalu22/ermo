@@ -50,12 +50,14 @@ Todos os botões podem ser trocados.
 | Bloquear ou mirar; aparar é bloquear na hora certa | Botão direito | LB |
 | Esquivar; segurar corre | Espaço | B |
 | Pular | Ctrl | A |
+| Abaixar | X | Apertar a alavanca esquerda |
 | Interagir, colher, acender | E | X |
 | Ações 1 a 6 | 1 a 6 | LT + X, Y, B, A, RB, RT |
 | Mecânica própria da classe | F | Y |
 | Cabaça, consumível em uso | R, Q | Direcional para cima, para baixo |
 | Trocar conjunto de arma | Roda do mouse | Direcional para a direita |
 | Candeia em punho ou na cintura; segurar abafa | C | Direcional para a esquerda |
+| Avivar a Brasa com óleo | V | Segurar direcional para cima |
 | Travar mira | Botão do meio | Apertar a alavanca direita |
 | Chamar montaria | H | Segurar direcional para a direita |
 | Mapa, mochila, caderno | M, I, J | Botões do meio |

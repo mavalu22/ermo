@@ -350,8 +350,9 @@ func _leitoes(passo: int) -> void:
 		_montar_curral()
 	match passo:
 		2, 3:
-			if passo == 3 and (not is_instance_valid(_porca) or _porca.morta):
-				e().marcas.missoes["leitoes"] = 2
+			if is_instance_valid(_porca) and not _porca.morta:
+				return
+			e().marcas.missoes["leitoes"] = 2
 			m.gatilho("leitoes.chega", curral(), 34.0, _solta_a_porca, func() -> bool: return e().noite())
 			m.gatilho("leitoes.cedo", curral(), 24.0, func() -> void:
 				if not e().noite():
@@ -366,9 +367,9 @@ func _leitoes(passo: int) -> void:
 				m.ir("moda", 1), o.erguer())
 
 func _solta_a_porca() -> void:
-	m.ir("leitoes", 3)
 	var c := curral()
 	_porca = jogo().nascer_um("porca", c + Vector3(5, .3, 0), 4) as Porca
+	m.ir("leitoes", 3)
 	_porca.de_missao = true
 	_porca.corda = 45.0
 	_porca.nascer_leitoes(jogo(), _chiqueiro, 3.4, jogo().mundo.altura)
@@ -444,10 +445,9 @@ func _apagar_lampiao(i: int) -> void:
 	jogo().som.em("pancada", _lampioes[i].global_position)
 
 func _solta_a_mula() -> void:
-	m.ir("galope", 2)
 	var c := encruzilhada()
-	_montar_encruzilhada()
 	_mula = jogo().nascer_um("mula", c + Vector3(-30, .4, 12), 6) as Mula
+	m.ir("galope", 2)
 	_mula.de_missao = true
 	_mula.levanta_com = jogo().opcoes.mula_levanta()
 	_mula.lampioes.clear()

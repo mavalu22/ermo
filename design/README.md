@@ -709,7 +709,7 @@ Para acender: vencer o que guarda o lugar e gastar 10 medidas de óleo. O que mu
 3. Vira ponto de viagem rápida e de descanso: enche óleo e cabaça, permite subir de nível e trocar ações.
 4. Dá 1 Fagulha e experiência de 20 × nível.
 5. Criaturas do Breu não entram no raio de luz. Bichos e gente continuam aparecendo.
-6. Permite que as vilas para as quais ele é o Lume menor mais próximo se tornem habitadas, mesmo que fiquem em outra região (ver abaixo).
+6. Permite que as vilas da mesma região para as quais ele é o Lume menor mais próximo se tornem habitadas (ver abaixo).
 
 ### Grande Lume aceso
 
@@ -730,7 +730,7 @@ Para acender: completar a linha principal da região. O que muda:
 |---|---|---|
 | Abandonada | Estado inicial nas regiões apagadas | Nada. Tem criaturas e alguma coisa para achar |
 | Acesa | Limpar a vila e acender o fogo de praça (20 medidas de óleo), ou acender o Grande Lume da região | Raio de 150 m de intensidade 0; descanso; arca; um mascate com óleo, comida e remédio básicos |
-| Habitada | Vila acesa, mais o Lume menor mais próximo aceso, mais a **missão de retorno** da vila concluída | Moradores, pouso, loja completa, uma estação de ofício própria da vila, de 1 a 2 missões secundárias, quadro de contratos; conta para os preços da região e para o final Ermo Contado |
+| Habitada | Vila acesa, mais o Lume menor mais próximo da mesma região aceso, mais a **missão de retorno** da vila concluída | Moradores, pouso, loja completa, uma estação de ofício própria da vila, de 1 a 2 missões secundárias, quadro de contratos; conta para os preços da região e para o final Ermo Contado |
 
 Cada uma das 40 vilas tem uma missão de retorno, montada a partir de 5 moldes (buscar quem fugiu, trazer de volta um ofício, limpar a fonte de água, reabrir a estrada, resolver uma assombração). As 8 cidades nunca ficam abandonadas: resistem com lampiões e poucos moradores, e se abrem por completo quando o Grande Lume acende. Antes disso, a luz de uma cidade cobre a praça e as ruas com lampião; becos, torres, porões e a nave da matriz ficam em Breu Ralo. Carnaubal é a exceção: vive de fogo coberto, e só dentro das casas há luz.
 

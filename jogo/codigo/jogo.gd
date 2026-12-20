@@ -500,12 +500,13 @@ func rever_vilas() -> void:
 			mundo.rever_luzes(estado)
 			moradores.rever_vilas()
 
+## O Lume menor mais perto, dentro da mesma regiao.
 func _lume_da_vila(nome: String) -> Fogos.Fogo:
 	var v := Dados.povoado(nome)
 	var melhor: Fogos.Fogo = null
 	var m := INF
 	for f in fogos.lista:
-		if f.tipo == "lume_menor":
+		if f.tipo == "lume_menor" and f.regiao == int(v.r):
 			var d := Vector2(f.onde.x - v.x, f.onde.z - v.z).length()
 			if d < m:
 				m = d
@@ -745,11 +746,11 @@ func _lugares_com_gente(p: Vector3, minuto: int) -> void:
 				if not estado.marcas.get("anistia", false):
 					g = nascer("bandoleiro", o, 3, 5.0)
 			"ruina":
-				g = nascer("sem_nome", o, 3, 6.0) + nascer("cascavel", o + Vector3(7, 0, -5), 2, 2.0)
+				g = nascer("sem_nome", o, 3, 8.0) + nascer("cascavel", o + Vector3(7, 0, -5), 2, 2.0)
 			"caverna":
-				g = nascer("vulto", o, 3, 6.0)
+				g = nascer("vulto", o, 3, 11.0)
 				if i != Secundarias.CAVERNA_DO_ARRANCA and estado.noite():
-					g += nascer("arranca", o + Vector3(-6, 0, 4), 1, 1.0)
+					g += nascer("arranca", o, 1, 12.0)
 		_juntar(g)
 		for c in g:
 			c.set_meta("lugar", k)
