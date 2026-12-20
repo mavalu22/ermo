@@ -17,8 +17,8 @@ A natureza da criatura muda o que o jogador faz antes mesmo do primeiro golpe.
 |---|---|---|---|
 | Bicho | Defender toca, cria, comida ou território. Quase todo bicho avisa antes de atacar. | A candeia não o fere nem o afasta. Dentro de intensidade 0 o bicho bravo volta a ser manso e só reage se apanhar. | Recuar no aviso, contornar o território, espantar com fogo ou barulho, ou dar comida. |
 | Gente | Vinténs, a carga do jogador ou cumprir ordem. Bloqueia, flanqueia, pede ajuda e se rende. | Enxerga a candeia acesa de longe à noite. Não sofre com a luz. | Pagar, intimidar ou poupar quem se rende. |
-| Esquecido | Ser visto. Anda para a luz sem raiva e sem tática. | Recebe 20% a mais de dano dentro do alcance da candeia e não entra em intensidade 0. Sente a luz, e não o corpo do jogador. | Passar com a candeia abafada, ou acender o fogo do lugar, que o faz parar e sumir. |
-| Assombro | Cumprir a história que o povo contou sobre ele. Cada um segue uma regra que pode ser aprendida. | Reage como o Esquecido. O Clarão tira 40 de postura. | Não cumprir a condição da história: não andar de noite, não responder ao chamado, não olhar. |
+| Esquecido | Ser visto. Anda para a luz sem raiva e sem tática. | Recebe 20% a mais de dano dentro do alcance da candeia e não entra na luz de Lume e de fogo de praça. Sente a luz, e não o corpo do jogador. | Passar com a candeia abafada, ou acender o fogo do lugar, que o faz parar e sumir. |
+| Assombro | Cumprir a história que o povo contou sobre ele. Cada um segue uma regra que pode ser aprendida. | Reage como o Esquecido. O Clarão tira 25 de postura. | Não cumprir a condição da história: não andar de noite, não responder ao chamado, não olhar. |
 
 Um Esquecido vencido não morre: desfaz-se em cinza e continua esquecido. Quando um Lume menor acende, os Sem-Nome a até 500 m param, olham o fogo e somem, e isso rende a mesma experiência de vencê-los.
 
@@ -47,7 +47,7 @@ Quem percebe algo fica desconfiado por 2 s, com um sinal sobre a cabeça; sair d
 | Fora da tela | Quem está atrás da câmera não começa golpe forte e solta um som 0,5 s antes de qualquer golpe. |
 | Bicho foge | Comum foge com 30% de vida, ou quando o maior do grupo cai. Com Queimando ou Assombrado foge na hora. Forte foge com 20% se houver para onde. |
 | Gente foge ou se rende | Com 30% de vida e em desvantagem, larga a arma. Poupar rende os vinténs dela sem os materiais. |
-| Esquecido e Assombro | Não fogem. Recuam da borda de qualquer intensidade 0. |
+| Esquecido e Assombro | Não fogem. Recuam da borda da luz de Lume e de fogo de praça; a luz feita pelo jogador só segura os comuns. |
 | Bicho espantado | Rende a experiência inteira e não volta por 5 minutos. Pelo e pena caem na fuga com metade da chance; couro, osso, sebo, garra e presa só de bicho morto. |
 
 ### Voltar a aparecer

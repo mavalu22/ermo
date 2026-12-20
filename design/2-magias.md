@@ -8,7 +8,7 @@ Magia no Ermo é lembrança posta para trabalhar: quem lembra bem de um fogo, de
 - **Grande Lume:** a magia aprendida ali pode ser usada por qualquer classe, mesmo acima do círculo dela na escola Candeia. Só o nível do círculo é exigido.
 - **Gesto:** lançar leva 0,6 s; erguer a candeia e bater no chão, 0,8 s; fincar no chão e gritar ou cantar, 1 s; beber, 1,2 s. Não há recarga, salvo quando a tabela diz. O limite é a Brasa.
 - **Leitura do efeito:** "1,8 × de Fogo" quer dizer 1,8 vez o poder, em dano de Fogo. Com o mesmo investimento, 1,0 × equivale a um golpe leve de Facão.
-- **A luz:** em território aceso a Brasa volta sozinha e a magia é farta. No Breu, cada lançamento precisa ser ganho no golpe ou pago em óleo, e as magias mais fortes de Candeia ainda pedem óleo por cima. A escola Breu funciona ao contrário: cobra em Esquecimento, que a luz limpa depressa, mas dentro de Luz (grau 0) sai com metade do dano e da duração.
+- **A luz:** em território aceso a Brasa volta sozinha e a magia é farta. No Breu, cada lançamento precisa ser ganho no golpe ou pago em óleo, e as magias mais fortes de Candeia ainda pedem óleo por cima. A escola Breu funciona ao contrário: cobra em Esquecimento, que a luz limpa depressa, mas dentro da intensidade 0 sai com metade do dano e da duração, e ali a barra só começa a descer 5 s depois do último lançamento.
 
 ## Candeia
 
@@ -42,7 +42,7 @@ Os oito Grandes Lumes ensinam Rastilho, Fogo de Chão, Alvorada, Estio, Fogo Cor
 | Magia | Círculo | Custo | Gesto | Alcance | Efeito | Como se aprende | v1 |
 |---|---:|---|---|---|---|---|---|
 | Casca Grossa | 1 | 12 | Bater no chão | Em si | Deixa Guardado por 10 s. Rende mais logo antes de um golpe forte que não dá para esquivar. | Mestre em Pinhal Alto, 100 vinténs. | Não |
-| Cauterizar | 1 | 10 | Erguer a candeia | Em si | Tira Sangrando e Gelado e devolve 10% da vida em 3 s. | Mestre em Pinhal Alto, 100 vinténs. | Não |
+| Cauterizar | 1 | 10 | Erguer a candeia | Em si | Tira Sangrando e Gelado e devolve 10% da vida em 3 s. Recarga de 20 s. | Mestre em Pinhal Alto, 100 vinténs. | Não |
 | Golpe de Forja | 1 | 15 | Erguer a candeia | Em si | O próximo golpe pesado, em até 10 s, soma 80% do dano como Fogo e tira o dobro de postura. | Mestre em Pinhal Alto, 100 vinténs. | Não |
 | Chapa Quente | 2 | 20 | Erguer a candeia | Em si | Por 15 s, bloquear devolve 1,0 × de Fogo ao atacante e aparar deixa Queimando. Serve contra quem bate rápido e muitas vezes. | Mestre em Pinhal Alto, 500 vinténs. | Não |
 | Sangue Quente | 2 | 20 | Beber | Em si | Por 3 minutos o jogador não fica Gelado, seca em 3 s e recebe metade do dano de Frio. Dispensa agasalho na geada. | Folheto em caverna dos Pinheirais. | Não |
@@ -58,7 +58,7 @@ Os oito Grandes Lumes ensinam Rastilho, Fogo de Chão, Alvorada, Estio, Fogo Cor
 
 | Magia | Círculo | Custo | Gesto | Alcance | Efeito | Como se aprende | v1 |
 |---|---:|---|---|---|---|---|---|
-| Chá de Arnica | 1 | 12 | Beber | Em si | Devolve 20% da vida em 6 s e tira Sangrando. Poupa um gole da cabaça em ferimento pequeno. | Mestre em Candelária, 100 vinténs. | Sim |
+| Chá de Arnica | 1 | 12 | Beber | Em si | Devolve 20% da vida em 6 s e tira Sangrando. Recarga de 20 s. Poupa um gole da cabaça em ferimento pequeno. | Mestre em Candelária, 100 vinténs. | Sim |
 | Baga de Mamona | 1 | 12 | Lançar | 15 m | Causa 0,8 × de Peçonha e deixa Envenenado por 12 s. Rende contra alvo de muita vida, porque o veneno tira parte da vida máxima. | Folheto em acampamento dos Campos do Lume Velho. | Sim |
 | Fumaça de Nó de Pinho | 1 | 12 | Fincar no chão | 5 m ao redor | Por 20 s, criaturas de natureza Bicho não entram na fumaça e as que estão dentro saem. Deixa colher e abrir baú em paz. | Folheto em acampamento dos Pinheirais. | Não |
 | Mate Amargo | 1 | 10 | Beber | Em si | Por 30 s o fôlego começa a voltar depois de 0,3 s sem gastar, em vez de 0,8 s. Sustenta luta longa de esquiva. | Mestre na vila habitada de Erval Velho, 100 vinténs. | Não |
@@ -75,7 +75,7 @@ Os oito Grandes Lumes ensinam Rastilho, Fogo de Chão, Alvorada, Estio, Fogo Cor
 
 ## Toada
 
-É cantar para mexer com quem ouve: dar ânimo, atrasar, espantar, chamar. Vem do aboio do vaqueiro, do canto de mutirão, do desafio de feira, da embolada. O Cantador a usa inteira; Vaqueiro, Acendedor e Raizeiro pegam dois círculos. Uma toada **sustentada** continua enquanto o jogador luta, gasta 3 de Brasa por segundo e cai se ele for derrubado; só se sustenta uma por vez. O ponto fraco é esse custo corrido, que seca a Brasa depressa no Breu, e o pouco dano. Foco: Viola.
+É cantar para mexer com quem ouve: dar ânimo, atrasar, espantar, chamar. Vem do aboio do vaqueiro, do canto de mutirão, do desafio de feira, da embolada. O Cantador a usa inteira; Vaqueiro, Acendedor e Raizeiro pegam dois círculos. Uma toada **sustentada** continua enquanto o jogador luta, gasta 3 de Brasa por segundo e cai se ele for derrubado; só se sustenta uma por vez. Cantarolar, que é exclusivo do Cantador, não é magia: não gasta Brasa, não tem efeito de toada e só funciona fora de combate. O ponto fraco é esse custo corrido, que seca a Brasa depressa no Breu, e o pouco dano. Foco: Viola.
 
 | Magia | Círculo | Custo | Gesto | Alcance | Efeito | Como se aprende | v1 |
 |---|---:|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Os oito Grandes Lumes ensinam Rastilho, Fogo de Chão, Alvorada, Estio, Fogo Cor
 | Toada de Mutirão | 1 | 12 para puxar, mais 3 por segundo | Gritar ou cantar | 10 m ao redor | Sustentada. Enquanto dura, o jogador e quem luta ao lado dele ficam Animados. | Mestre em Candelária, 100 vinténs. | Sim |
 | Tangida | 1 | 12 | Gritar ou cantar | Leque de 8 m | Deixa Assombrado por 10 s; criatura comum foge por 4 s. Abre caminho no meio de um bando. | Mestre em Pinhal Alto, 100 vinténs. | Não |
 | Moda do Nome | 1 | 15 | Gritar ou cantar | 10 m | Um Esquecido comum se lembra de si: para de atacar, diz uma fala com pista de lugar e vai embora, valendo como vencido. Em forte ou elite, deixa Assombrado. | Roda dos Contadores, com fama Conhecido. | Não |
-| Assobio de Rumo | 1 | 10 | Gritar ou cantar | Em si | O eco mostra por 20 s a direção e a distância do fogo aceso mais perto, da estrada e da trouxa. Funciona mesmo no estado Esquecido. | Os Tropeiros, com fama Conhecido. | Não |
+| Assobio de Rumo | 1 | 10 | Gritar ou cantar | Em si | O eco mostra por 20 s a direção e a distância do fogo aceso mais perto, da estrada e da trouxa. Funciona mesmo no estado Sumindo. | Os Tropeiros, com fama Conhecido. | Não |
 | Embolada | 2 | 20 para puxar, mais 3 por segundo | Gritar ou cantar | 8 m ao redor | Sustentada. Os inimigos na área se atrapalham e atacam 30% mais devagar. | Mestre em Pinhal Alto, 500 vinténs. | Não |
 | Cutucar Onça | 2 | 20 | Gritar ou cantar | 20 m | O alvo larga quem estava atacando e vem no jogador, recebendo 20% a mais de dano por 10 s. Salva morador, tropa escoltada e montaria. | Mestre em Cruz do Sertão, 500 vinténs. | Não |
 | Coco de Roda | 2 | 22 | Bater no chão | 6 m ao redor | A pisada causa 1,8 × de Impacto e tira 30 de postura. No Compasso, vale 2 Versos. | Mestre em Carnaubal, 500 vinténs. | Não |
@@ -96,7 +96,7 @@ Os oito Grandes Lumes ensinam Rastilho, Fogo de Chão, Alvorada, Estio, Fogo Cor
 
 ## Breu
 
-É usar o esquecimento em vez de sofrê-lo: fazer o inimigo perder o jogador de vista, perder o companheiro, perder o golpe que deu. O Mateiro vai até o fim dela; as outras classes, menos o Acendedor, chegam ao círculo 2. O custo enche a barra de Esquecimento, e no Breu ela só desce quando o jogador volta à luz: são cerca de oito magias de círculo 1 antes do estado Esquecido. Os pontos fracos são dois. O dano de Breu rende metade contra Esquecidos e Assombros. E a escola pede fama com os Apagados, que custa fama com a Irmandade. Foco: Abafador.
+É usar o esquecimento em vez de sofrê-lo: fazer o inimigo perder o jogador de vista, perder o companheiro, perder o golpe que deu. O Mateiro vai até o fim dela; as outras classes, menos o Acendedor, chegam ao círculo 2. O custo enche a barra de Esquecimento, e no Breu ela só desce quando o jogador volta à luz: são cerca de oito magias de círculo 1 antes do estado Sumindo. Os pontos fracos são dois. O dano de Breu rende metade contra Esquecidos e Assombros. E a escola pede fama com os Apagados, que custa fama com a Irmandade; antes disso, só O Saci ensina, e apenas as três do círculo 1, por 300 vinténs cada. Foco: Abafador.
 
 | Magia | Círculo | Custo | Gesto | Alcance | Efeito | Como se aprende | v1 |
 |---|---:|---|---|---|---|---|---|
@@ -150,7 +150,7 @@ São 15 folhetos de magia, 24 magias de mestre de cidade, 10 dos Apagados, 8 dos
 
 ## Equilíbrio bruto
 
-A conta usa a linha do jogador da tabela de referência (arma ou foco Fino +3, 1 ponto por nível no atributo), em que 1,0 × equivale a um golpe leve. A magia de dano em um alvo de cada círculo é comparada no nível em que o círculo abre. O golpe leve acerta 0,77 vez por segundo numa luta de verdade. A Brasa é a do Acendedor que põe 1 ponto por nível em Chama.
+A conta usa a linha do jogador da tabela de referência (arma ou foco Fino +3, 1 ponto por nível no atributo), em que 1,0 × equivale a um golpe leve. A magia de dano em um alvo de cada círculo é comparada no nível em que o círculo abre, contando 0,2 s entre um lançamento e o seguinte. O golpe leve acerta 0,77 vez por segundo numa luta de verdade. A Brasa é a do Acendedor que põe 1 ponto por nível em Chama.
 
 | Círculo | Nível | Magia de referência | Golpes leves por 10 de Brasa | Golpes leves por segundo, lançando sem parar | Brasa cheia | O que a Brasa cheia paga |
 |---:|---:|---|---:|---:|---:|---|

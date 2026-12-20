@@ -87,7 +87,7 @@ Focos: Vara (Candeia), a candeia em punho (Candeia), Cuia (Raiz), Viola (Toada),
 | Aberto | Postura quebrada; recebe crítico |
 | Preso | Não se move |
 | Assombrado | Causa menos dano, ou foge |
-| Esquecido | O Breu pegou o jogador |
+| Sumindo | O Breu pegou o jogador |
 | Abrigado | Está na luz |
 | Alimentado | Bônus de comida |
 | Descansado | Mais experiência |

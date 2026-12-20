@@ -153,4 +153,4 @@ Este documento não traz prazo, porque nada foi medido ainda. Os passos 1 e 2 d�
 
 ### Se for preciso cortar
 
-Nesta ordem, do que menos faz falta ao que mais faz: contratos, segundo tipo de montaria, metade dos acessórios e das comidas, uma das três classes (o Mateiro), duas das cinco vilas. A candeia, a mudança das vilas, a luta com a Mula e a cena da manhã seguinte não se cortam, porque são o que diferencia o jogo.
+Nesta ordem, do que menos faz falta ao que mais faz: contratos, a montaria, metade dos acessórios e das comidas, uma das três classes (o Mateiro), duas das cinco vilas. A candeia, a mudança das vilas, a luta com a Mula e a cena da manhã seguinte não se cortam, porque são o que diferencia o jogo.

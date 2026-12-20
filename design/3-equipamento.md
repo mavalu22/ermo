@@ -98,7 +98,7 @@ O golpe mais lento e mais pesado do jogo. Dois golpes pesados abrem um forte. É
 | Toco de Ipê | De Mestre | 28 | Fina | 160 | Sem metal: pesa 3 kg e o golpe leve sai 15% mais rápido. | Loja em Clareira Grande. | Não |
 | Poita de Jangada | De Mestre | 32 | De Lei | 187 | O golpe pesado deixa o alvo Preso por 2 s. | Baú em ruína do Areal das Mil Lagoas. | Não |
 | Marreta de Britar | De Ouro Frio | 36 | Fina | 198 | Derruba parede rachada de mina, o que abre atalhos e salas fechadas em cavernas. | Loja em Ouro Frio. | Não |
-| Veio Aberto | De Ouro Frio | 40 | Relíquia | 238 | O pesado carregado estoura em clarão: Ofusca todos a até 6 m, e cada criatura do Breu ofuscada deixa cair 1 minério da região. | Receita, com o resto da Mãe-do-Ouro. | Não |
+| Veio Aberto | De Ouro Frio | 40 | Relíquia | 238 | O pesado carregado estoura em clarão: Ofusca todos a até 6 m, e cada criatura do Breu ofuscada deixa cair 1 minério da região, uma vez por criatura. | Receita, com o resto da Mãe-do-Ouro. | Não |
 
 **Veio Aberto:** Aurora Lage achou o primeiro veio da serra; a pepita dela foi fundida na cabeça deste malho.
 
@@ -318,9 +318,28 @@ O cordão costuma mexer com luz, Breu e magia; o anel, com o combate; a fivela, 
 | Cinto de Corda Salgada | Fivela | De Mestre | Fina | Alimentado dura 30 minutos em vez de 20. | Receita em Porto das Dunas. | Não |
 | Fivela de Galeria | Fivela | De Ouro Frio | Fina | Dentro de caverna e ruína, o fôlego volta 20% mais rápido. | Loja em Ouro Frio. | Não |
 | Cinturão de Tropa Grande | Fivela | De Ouro Frio | De Lei | O alforje leva 30 kg a mais, e a montaria anda 1 m/s mais rápido em estrada. | Os Tropeiros, fama De Casa. | Não |
-| Fivela Fria | Fivela | De Ouro Frio | De Lei | Aparar devolve 2 medidas de óleo ao reservatório. | Receita em Ouro Frio. | Não |
+| Fivela Fria | Fivela | De Ouro Frio | De Lei | Aparar devolve 1 medida de óleo ao reservatório, no máximo 10 por luta. | Receita em Ouro Frio. | Não |
 
 **Leitoa de Latão:** Estava na barriga da Porca, e ninguém lembra de que mãe era. **Acalanto:** O fio da cantiga que a Cuca usava para fazer dormir. **Aliança Sem Par:** A de Custódia Vaz; o par ficou com quem ela esqueceu.
+
+### Selas e aljavas
+
+Ficam em espaço próprio e não entram na conta dos 48 acessórios. A sela vai na montaria; a aljava acompanha o Arco. Sem aljava, o jogador leva 20 flechas à mão.
+
+| Peça | Faixa | Raridade | Efeito | Onde se consegue | v1 |
+|---|---|---|---|---|---|
+| Cangalha Simples | De Roça | Simples | O alforje leva 20 kg a mais. | Seleiro em Candelária, 70 vinténs. | Sim |
+| Sela de Pouso | De Tropa | Boa | A montaria anda 1 m/s mais rápido fora da estrada. | Seleiro em Pinhal Alto. | Não |
+| Sela de Vaquejada | De Ofício | Fina | O golpe dado montado causa 10% a mais, e o Laço montado alcança 3 m a mais. | Missão Pega de Boi, no Sertão de Osso. | Não |
+| Sela de Vazante | De Ofício | Boa | Atravessar água pela barriga não deixa Molhado. | Seleiro em Carnaubal. | Não |
+| Sela de Comitiva | De Mestre | De Lei | A montaria que fugiu volta em 60 s, em vez de no próximo fogo. | Seleiro em Porto das Dunas. | Não |
+| Aljava de Palha | De Roça | Simples | Leva 40 flechas. | Seleiro em Candelária, 60 vinténs. | Sim |
+| Aljava de Tropa | De Tropa | Boa | Leva 60 flechas e troca de munição sem baixar o arco. | Seleiro em Pinhal Alto. | Não |
+| Aljava Encerada | De Mestre | Fina | Leva 80 flechas, e a chuva não corta o alcance. | Seleiro em Clareira Grande. | Não |
+
+### Preços
+
+O preço de uma arma ou foco é o da faixa vezes o da raridade. Simples custa 120 De Roça, 600 De Tropa, 1.500 De Ofício, 2.800 De Mestre e 4.000 De Ouro Frio; Boa custa 1,5 vez isso, Fina 2,5 e De Lei 4. Peça de armadura, acessório, sela e aljava custam 60% do preço da arma equivalente, salvo quando a tabela diz outro valor. Relíquia não se vende.
 
 ## 5. Lascas
 

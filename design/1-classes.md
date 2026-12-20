@@ -6,7 +6,7 @@ A classe é escolhida uma vez, na criação, e traz três coisas: uma mecânica 
 
 São 39 pontos de ofício para 45 graus possíveis só entre tronco e caminho, e o segundo ofício disputa os mesmos pontos. Para escolher: compre o grau 1 de tudo que muda o que você faz, e só depois leve ao grau 3 as duas ou três habilidades em que a montagem se apoia.
 
-Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exige" marca as poucas habilidades de tronco que dependem da mecânica própria e por isso não servem a quem pegou a classe como segundo ofício. Zonas e armadilhas feitas por habilidade somem quando o jogador se afasta 60 m. Na v1 o nível máximo é 6, e por isso só entram as seis primeiras habilidades de cada tronco.
+Nas tabelas, **100% é um golpe leve de referência**. Se o gesto é "golpe da arma", é o golpe leve da arma em uso. Nos outros gestos, é o poder do foco ou da arma sem o multiplicador da família, com o maior dos dois atributos da classe; assim, gritar com um Malho na mão não rende mais do que gritar com uma Faca. "Exige" marca as poucas habilidades de tronco que dependem da mecânica própria e por isso não servem a quem pegou a classe como segundo ofício. Zonas e armadilhas feitas por habilidade somem quando o jogador se afasta 60 m. As armas e roupas iniciais são versões de partida, de nível 1, Simples, sem efeito e sem valor de venda (Cacete Velho, Machadinha, Faca Cega, Cuia de Cabaça, Gibão Surrado), e não contam nas listas de Equipamento. Na v1 o nível máximo é 6, e por isso só entram as seis primeiras habilidades de cada tronco.
 
 ## Vaqueiro / Vaqueira
 
@@ -14,7 +14,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Lança De Roça Simples e escudo de couro; conjunto de armadura Média De Roça; 2 refeições simples e 1 frasco de Óleo de Mamona. Ações equipadas: Clarão e Lâmina Acesa.
 
-**Lacuna.** Não tem dano à distância e quase não tem magia. Contra bicho que voa ou atirador, depende do Laço para trazer o alvo e do Clarão para atravessar o campo.
+**Ponto fraco.** Não tem dano à distância e quase não tem magia. Contra bicho que voa ou atirador, depende do Laço para trazer o alvo e do Clarão para atravessar o campo.
 
 ### Tronco
 
@@ -45,11 +45,11 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 | Habilidade | Tipo | Nível | Gesto | Custo | Efeito (graus 1 / 2 / 3) | v1 |
 |---|---|---:|---|---|---|---|
-| Carreira | Ativa | 10 | golpe da arma | 30 fôlego; recarga 15 s | Investida montada de 15 m: 250% / 300% / 350% no primeiro alvo e derruba os comuns do caminho. Precisa de 8 m livres para pegar embalo. | Não |
+| Carreira | Ativa | 10 | golpe da arma | 30 fôlego; recarga 15 s | Investida montada de 15 m: 250% / 300% / 350% no primeiro alvo e derruba os comuns do caminho. Precisa de 8 m livres para pegar embalo. A pé, corre metade da distância. | Não |
 | Derriba | Passiva | 12 | — | — | Arrastar um alvo laçado causa 30% / 45% / 60% por segundo. Comum ou forte arrastado por 3 s fica Aberto. | Não |
 | Sela Funda | Passiva | 14 | — | — | O golpe que derrubaria da sela só tira 15 de fôlego, 1 / 2 / 3 vezes por luta. | Não |
 | Laço Dobrado | Ativa | 16 | lançar | 20 Brasa; usa a recarga do Laço | Laça dois alvos a até 6 m um do outro e bate um no outro: 120% / 150% / 180% de Impacto em cada, e os dois ficam Presos por 1,5 s. | Não |
-| Espora no Calcanhar | Passiva | 20 | — | — | Onde a montaria não entra, o Laço recarrega 2 / 3 / 4 s antes e a Carreira pode ser feita a pé, com metade da distância. | Não |
+| Espora no Calcanhar | Passiva | 20 | — | — | Onde a montaria não entra, o Laço recarrega 2 / 3 / 4 s antes e a Carreira a pé alcança 10 / 12 / 15 m. | Não |
 | Lampião Alto | Passiva | 24 | — | — | Montado, a luz alcança 2 / 4 / 6 m a mais, e criatura do Breu atropelada dentro dela fica Ofuscada. | Não |
 | Estouro de Boiada | Ativa | 30 | cantar ou gritar | 50 Brasa; recarga 90 s | A montaria dispara por uma faixa de 25 m: 300% / 350% / 400% em todos; comuns e fortes ficam Abertos. O jogador termina a pé e a montaria some por 20 s. | Não |
 
@@ -66,7 +66,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Arco De Roça Simples e Facão De Roça Simples no segundo conjunto; conjunto de armadura Leve De Roça; 30 flechas, 1 refeição simples, 1 frasco de Óleo de Mamona. Ações equipadas: Clarão e Revelar.
 
-**Lacuna.** Cercada, aguenta pouco, e chefe não se deixa emboscar. Com a candeia abafada perde os 20% de dano que a luz dá contra criaturas do Breu. Resolve com terreno preparado e distância.
+**Ponto fraco.** Cercada, aguenta pouco, e chefe não se deixa emboscar. Com a candeia abafada perde os 20% de dano que a luz dá contra criaturas do Breu. Resolve com terreno preparado e distância.
 
 ### Tronco
 
@@ -78,7 +78,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 | Arapuca | Ativa | 4 | fincar no chão | 15 Brasa; até 2 armadas | Quem pisa fica Preso por 3 s (elite, 1,5 s) e recebe 100% / 140% / 180%. Leva 2 s para armar. | Sim |
 | Tampa Rápida | Passiva | 5 | — | — | Exige Candeia Abafada. Cobrir a candeia logo depois de matar sem ser visto faz quem está a mais de 10 / 8 / 6 m perder o rastro do jogador. | Sim |
 | Isca de Luz | Ativa | 6 | lançar | 3 medidas de óleo; recarga 20 s | Joga a até 15 m uma brasa que faz 4 m de luz por 8 / 11 / 14 s. Esquecidos e Assombros comuns e fortes vão primeiro até ela. | Sim |
-| Flecha Catada | Passiva | 8 | — | — | 40% / 60% / 80% das flechas voltam ao revistar o corpo; a Faca arremessada volta sempre. | Não |
+| Flecha Catada | Passiva | 8 | — | — | 80% / 90% / 100% das flechas voltam ao revistar o corpo, inclusive as especiais; a Faca arremessada volta sempre. | Não |
 | Olho Acostumado | Passiva | 10 | — | — | Com a luz em 3 m ou menos, vê o contorno das criaturas a 15 / 20 / 25 m e o Esquecimento sobe 20% / 30% / 40% mais devagar. | Não |
 
 ### Caminho: Rastreador / Rastreadora
@@ -118,7 +118,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Porrete De Roça Simples e escudo de tábua; conjunto de armadura Média De Roça, com tronco Pesado; 2 refeições simples, 1 frasco de Óleo de Mamona. Ações equipadas: Clarão e Golpe de Forja.
 
-**Lacuna.** É lento, gasta muito fôlego e não alcança longe; chuva e água esfriam o Rubro em dobro. Resolve com o Bacamarte no segundo conjunto e escolhendo lutar perto de fogo.
+**Ponto fraco.** É lento, gasta muito fôlego e não alcança longe; chuva e água esfriam o Rubro em dobro. Resolve com o Bacamarte no segundo conjunto e escolhendo lutar perto de fogo.
 
 ### Tronco
 
@@ -149,7 +149,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 | Habilidade | Tipo | Nível | Gesto | Custo | Efeito (graus 1 / 2 / 3) | v1 |
 |---|---|---:|---|---|---|---|
-| Fincar Pé | Ativa | 10 | bater no chão | 6 fôlego por segundo | Enquanto sustenta, não anda, bloqueia com 20% a mais de estabilidade e devolve 60% / 80% / 100% a cada golpe bloqueado. | Não |
+| Fincar Pé | Ativa | 10 | bater no chão | 6 fôlego por segundo | Enquanto sustenta, não anda, não bloqueia nem esquiva: a armadura absorve 40% / 50% / 60% de cada golpe, e cada golpe recebido soma 15 de Rubro. | Não |
 | Chapa Dobrada | Passiva | 12 | — | — | A armadura vestida pesa 30% / 40% / 50% menos na conta da carga. | Não |
 | Rebite | Passiva | 16 | — | — | Cada golpe recebido sem ter esquivado nos últimos 5 s dá 10 de Rubro e 3% / 5% / 7% ao próximo golpe pesado, até 5 vezes. | Não |
 | Casco Rubro | Ativa | 20 | bater no chão | 35 Brasa; recarga 45 s | Por 10 s, quem bate de perto no jogador recebe 80% / 110% / 140% de Fogo e fica Queimando. Ele não esquiva e não fica Gelado. | Não |
@@ -162,7 +162,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 | Montagem | Caminho | Atributos no nível 40 | Arma | Escola | Segundo ofício | Numa luta |
 |---|---|---|---|---|---|---|
 | Malho de Sino | Malhador | Força 30, Fibra 30, Vigor 25, Chama 17, Destreza 5, Tino 5 | Malho; Bacamarte no segundo conjunto | Têmpera | Vaqueiro (Fôlego de Vaquejada) | Caldeia o chão para o Rubro não cair, quebra a postura do alvo e descarrega a Marretada com ele Aberto. Cada postura zerada paga o fôlego da seguinte. |
-| Tacho Quente | Couraceiro | Vigor 30, Fibra 30, Força 25, Chama 17, Destreza 5, Tino 5 | Porrete e escudo | Têmpera | Raizeiro (Emplastro) | Não esquiva. Finca o pé, deixa baterem, soma Rebites e devolve tudo com o Casco Rubro e a Conta Cobrada. |
+| Tacho Quente | Couraceiro | Vigor 30, Fibra 30, Força 25, Chama 17, Destreza 5, Tino 5 | Malho | Têmpera | Raizeiro (Emplastro) | Não esquiva. Finca o pé, deixa baterem, soma Rebites e devolve tudo com o Casco Rubro e a Conta Cobrada. |
 
 ## Acendedor / Acendedora
 
@@ -170,14 +170,14 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Vara De Roça Simples; conjunto de armadura Leve De Roça; 3 frascos de Óleo de Mamona e 1 refeição simples. Ações equipadas: Clarão e Tição.
 
-**Lacuna.** Pego de surpresa ou em movimento, é a classe mais frágil. Gasta em luta o óleo da viagem, e a chuva tira um quarto do dano de Fogo. Resolve preparando o chão antes e levando mais frascos.
+**Ponto fraco.** Pego de surpresa ou em movimento, é a classe mais frágil. Gasta em luta o óleo da viagem, e a chuva tira um quarto do dano de Fogo. Resolve preparando o chão antes e levando mais frascos.
 
 ### Tronco
 
 | Habilidade | Tipo | Nível | Gesto | Custo | Efeito (graus 1 / 2 / 3) | v1 |
 |---|---|---:|---|---|---|---|
 | Estocada de Acender | Ativa | 2 | golpe da arma | 10 Brasa; recarga 5 s | Ponta acesa a até 5 m: 160% / 190% / 220% de Fogo e Queimando. Acende de longe lampião e fogueira de acampamento. | Sim |
-| Mão Econômica | Passiva | 2 | — | — | Avivar leva 1 s em vez de 2 e rende 30 / 35 / 40 de Brasa pelas mesmas 5 medidas. | Sim |
+| Mão Econômica | Passiva | 2 | — | — | Avivar leva 1 s em vez de 2, pode ser feito andando e rende 30 / 35 / 40 de Brasa pelas mesmas 5 medidas. | Sim |
 | Ver o Fogo Longe | Passiva | 3 | — | — | Fora de combate, Revelar feito de um ponto alto marca no mapa Lumes menores e fogos de praça apagados a 400 / 700 / 1.000 m. | Sim |
 | Puxar a Chama | Ativa | 4 | erguer a candeia | 15 Brasa; recarga 15 s | Apaga uma luz a até 20 m (pavio, cordão, chão em chamas, fogueira, tocha de inimigo) e a faz estourar: 200% / 250% / 300% de Fogo em 4 m. | Sim |
 | Torcida Longa | Passiva | 5 | — | — | Exige Pavios. Cada pavio dura 20 / 40 / 60 s a mais, e recolher um antes do fim devolve 3 medidas. | Sim |
@@ -222,18 +222,18 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Machado De Roça Simples; Faca e Cuia no segundo conjunto; conjunto de armadura Leve De Roça; 2 preparos de cura e 2 de veneno no Embornal, 1 frasco de Óleo de Mamona. Ações equipadas: Clarão e Chá de Arnica.
 
-**Lacuna.** Dano imediato baixo, e em chefes os efeitos duram a metade e valem um quarto. Depende de colher. Resolve com o Machado para o dano bruto e chegando ao chefe de Embornal cheio.
+**Ponto fraco.** Dano imediato baixo, e em chefes os efeitos duram a metade e valem um quarto. Depende de colher. Resolve com o Machado para o dano bruto e chegando ao chefe de Embornal cheio.
 
 ### Tronco
 
 | Habilidade | Tipo | Nível | Gesto | Custo | Efeito (graus 1 / 2 / 3) | v1 |
 |---|---|---:|---|---|---|---|
-| Garrafada | Ativa | 2 | lançar | 12 Brasa; recarga 6 s | Garrafa a até 15 m, com 3 m de área: 120% / 140% / 160% de Peçonha e Envenenado por 6 / 9 / 12 s. | Não |
+| Vidro Amargo | Ativa | 2 | lançar | 12 Brasa; recarga 6 s | Garrafa a até 15 m, com 3 m de área: 120% / 140% / 160% de Peçonha e Envenenado por 6 / 9 / 12 s. | Não |
 | Mão de Colher | Passiva | 2 | — | — | Fora de combate, plantas aparecem no mapa a 30 m, e colher rende uma a mais em 30% / 50% / 70% das vezes. | Não |
 | Dose Certa | Passiva | 3 | — | — | Preparo de cura tomado com mais de metade da vida guarda 30% / 45% / 60% do efeito e o solta quando a vida cair abaixo de 30%. | Não |
-| Emplastro | Ativa | 4 | beber | 15 Brasa; recarga 20 s | Cura 15% / 20% / 25% da vida ao longo de 6 s e fecha Sangrando e Queimando. Levar dano corta o que faltava. | Não |
+| Emplastro | Ativa | 4 | beber | 15 Brasa; recarga 20 s | Cura 15% / 20% / 25% da vida ao longo de 6 s, mesmo levando dano, e tira Sangrando, Queimando e Envenenado. | Não |
 | Sangue Amargo | Passiva | 5 | — | — | Bicho que morde ou ferroa o jogador fica Envenenado por 4 / 6 / 8 s. | Não |
-| Defumar | Ativa | 6 | erguer a candeia | 10 Brasa e 3 medidas de óleo; recarga 30 s | Fumaça de 6 m por 8 / 10 / 12 s: Bichos de fora não entram, os comuns de dentro fogem. A luz da candeia perde 2 m enquanto dura. | Não |
+| Defumar | Ativa | 6 | erguer a candeia | 10 Brasa e 3 medidas de óleo; recarga 30 s | Fumaça de 6 m por 8 / 10 / 12 s: Bichos e Esquecidos comuns não entram, e os que estavam dentro saem. A luz da candeia perde 2 m enquanto dura. | Não |
 | Borra | Passiva | 8 | — | — | Beber um gole da cabaça deixa Envenenados por 4 / 6 / 8 s os inimigos a 3 m. | Não |
 | Chá Forte | Passiva | 10 | — | — | Alimentado, o Esquecimento sobe 15% / 25% / 35% mais devagar. Uma vez por descanso, a barra que encheria volta a 50. | Não |
 
@@ -245,7 +245,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 | Troco de Cura | Passiva | 12 | — | — | Cada estado ruim limpo, por qualquer meio, devolve 8 / 12 / 16 de Brasa. | Não |
 | Sereno | Passiva | 15 | — | — | A luz da candeia do jogador não deixa Gelado se instalar e, fora de combate, cura 0,3% / 0,5% / 0,7% da vida por segundo, mesmo no Breu. | Não |
 | Fumaça Mansa | Ativa | 18 | erguer a candeia | 30 Brasa e 5 medidas de óleo; recarga 45 s | Nuvem de 6 m por 8 / 10 / 12 s. Dentro, o jogador fica Guardado e quem está fora não o enxerga. Atacar de dentro desfaz a nuvem. | Não |
-| Horta de Bolso | Passiva | 20 | — | — | A cada descanso num fogo, o Embornal repõe 1 / 2 / 3 doses de preparos já feitos, sem gastar planta. | Não |
+| Horta de Bolso | Passiva | 20 | — | — | Uma vez por dia de jogo, ao descansar num fogo, o Embornal repõe 1 / 2 / 3 doses de preparos já feitos, sem gastar planta. | Não |
 | Couro Curado | Passiva | 26 | — | — | O mesmo estado ruim não pega no jogador duas vezes em 20 / 30 / 40 s. | Não |
 | Última Dose | Ativa | 30 | beber | 60 Brasa; recarga 180 s | Tomada antes: por 60 s, se a vida chegar a zero, o jogador se levanta com 30% / 40% / 50% dela e cada preparo do Embornal ganha 1 dose. | Não |
 
@@ -258,7 +258,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 | Língua Dormente | Passiva | 15 | — | — | Inimigo Envenenado perde 4 / 6 / 8 de postura a cada golpe que ele mesmo dá. | Não |
 | Peçonha Madura | Ativa | 18 | lançar | 25 Brasa; recarga 20 s | Gasta o Envenenado de um alvo e causa de uma vez 1,5 / 2 / 2,5 vezes o dano que faltava, até 30% da vida dele. O veneno passa a quem está a 4 m. | Não |
 | Bicho Conhecido | Passiva | 20 | — | — | Cobra, lacraia, escorpião e aranha não atacam primeiro. Vencidos, rendem o material deles em dobro em 30% / 60% / 100% das vezes. | Não |
-| Chama Verde | Passiva | 24 | — | — | Envenenado em criatura dentro da luz da candeia não acaba enquanto ela ficar ali e causa 20% / 35% / 50% a mais. | Não |
+| Chama Verde | Passiva | 24 | — | — | Envenenado em criatura dentro da luz da candeia dura o dobro e causa 20% / 35% / 50% a mais. | Não |
 | Febre Terçã | Ativa | 32 | lançar | 55 Brasa; recarga 90 s | Num alvo Envenenado, por 10 / 12 / 14 s: recebe 25% a mais de dano, não se cura e, se morrer, vira uma nuvem de 6 m que envenena. | Não |
 
 ### Montagens de exemplo
@@ -274,7 +274,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 **Equipamento inicial.** Facão De Roça Simples e Viola; conjunto de armadura Leve De Roça; 2 refeições simples, 1 frasco de Óleo de Mamona. Ações equipadas: Clarão e Tangida.
 
-**Lacuna.** Aguenta pouco e, no Breu, vive de Brasa ganha no golpe. Fora do tempo, é só um Facão fraco. Resolve com mobilidade e com a toada sustentada, que segura o Esquecimento sem óleo.
+**Ponto fraco.** Aguenta pouco e, no Breu, vive de Brasa ganha no golpe. Fora do tempo, é só um Facão fraco. Resolve com mobilidade e com a toada sustentada, que segura o Esquecimento sem óleo.
 
 ### Tronco
 
@@ -296,7 +296,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 | Desafio | Ativa | 10 | cantar ou gritar | 20 Brasa; recarga 30 s | Por 12 s, o jogador e um alvo causam 20% / 30% / 40% a mais de dano um ao outro. Os comuns em volta assistem por 4 s sem atacar. | Não |
 | Deixa | Passiva | 12 | — | — | Depois de uma esquiva por um triz, a próxima janela do Compasso dura 0,4 / 0,5 / 0,6 s. | Não |
 | Língua Afiada | Passiva | 15 | — | — | Crítico em alvo Assombrado renova o estado e tira 10 / 15 / 20 de postura. | Não |
-| Resposta | Ativa | 18 | golpe da arma | 20 fôlego; recarga 6 s | Nos 0,5 s depois de um golpe inimigo, contragolpe de 220% / 260% / 300%. Se o golpe tinha sido aparado, soma 2 Versos. | Não |
+| Resposta | Ativa | 18 | golpe da arma | 20 fôlego; recarga 6 s | Nos 0,5 s depois de uma esquiva por um triz, contragolpe de 220% / 260% / 300% que soma 2 Versos. | Não |
 | Plateia | Passiva | 22 | — | — | Durante um Desafio, cada inimigo a 10 m que não ataca dá 1 / 1,5 / 2 de Brasa por segundo. | Não |
 | Nome na Ponta da Língua | Passiva | 26 | — | — | Cada Estrofe fechada contra um chefe desafiado tira 20 / 30 / 40 de postura dele. | Não |
 | Peleja | Ativa | 32 | cantar ou gritar | 50 Brasa; recarga 90 s | Seis trocas com o alvo desafiado. Cada golpe dele aparado ou esquivado rende uma resposta de 80% / 100% / 120%, e 20% a mais a cada troca seguida. Errar encerra e deixa o jogador Assombrado. | Não |
@@ -324,7 +324,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 | Classe | Segundo ofício | Por quê |
 |---|---|---|
-| Vaqueiro | Cantador | A Voz que Alumia dá luz sem óleo a quem sustenta uma toada, o que estica qualquer viagem montada no Breu. |
+| Vaqueiro | Cantador | A Voz que Alumia dá luz a quem sustenta uma toada, mesmo sem óleo: serve para sair de um aperto quando a candeia encolhe. |
 | Mateiro | Vaqueiro | A Derrubada deixa Aberto qualquer alvo Preso, e a arapuca prende sem precisar de Laço. |
 | Mateiro | Acendedor | O Puxar a Chama estoura a própria Isca de Luz, com o grupo reunido em volta dela. |
 | Ferreiro | Vaqueiro | Fôlego de Vaquejada devolve fôlego a cada postura zerada, que é o que o Ferreiro mais faz e mais gasta. |
@@ -335,7 +335,7 @@ Nas tabelas, **100% é o dano de um golpe leve** da arma ou do foco em uso. "Exi
 
 ## Lembranças
 
-Cada Grande Lume aceso oferece três Lembranças e o jogador fica com uma. São pedaços da vida que a candeia ainda não queimou, e cada uma muda uma regra do jogo. Do quarto Lume em diante, quem escolhe ser o próprio pavio queima uma das que já tem: o efeito some na hora, junto com o que dependia dele (o espaço de ação, os goles, os pontos gastos), e o nome fica riscado na ficha até o fim.
+Cada Grande Lume aceso oferece três Lembranças e o jogador fica com uma. São pedaços da vida que a candeia ainda não queimou, e cada uma muda uma regra do jogo. Do quarto Lume em diante, quem escolhe ser o próprio pavio queima uma das que já tem, e aquele Lume não oferece outra: o efeito some na hora, junto com o que dependia dele (o espaço de ação, os goles, os pontos gastos), e o nome fica riscado na ficha até o fim.
 
 | Lembrança | Grande Lume | Efeito | Combina com | v1 |
 |---|---|---|---|---|

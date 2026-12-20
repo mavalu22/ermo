@@ -60,7 +60,7 @@ Refeição simples custa 10, boa custa 40 e de festa custa 150, como no document
 | Garrafada de Barbatimão | Cura 45% da vida em 3 s e tira Sangrando. | Na hora | 0,2 | 90 | 2 | Não |
 | Garrafada de Carqueja | Cura 60% da vida em 3 s e tira Envenenado. | Na hora | 0,2 | 250 | 3 | Não |
 | Contrapeçonha | Tira Envenenado e dá Resistência a Peçonha +50%. | 3 min | 0,2 | 30 | 1 | Sim |
-| Pinga de Centelha | Devolve 40 de Brasa, mesmo no Breu. | Na hora | 0,2 | 30 | 1 | Sim |
+| Pinga de Centelha | Devolve 80 de Brasa, mesmo no Breu. | Na hora | 0,2 | 30 | 1 | Sim |
 | Emplastro de Aroeira | Tira Queimando e dá Resistência a Fogo +40%. | 3 min | 0,2 | 60 | 2 | Não |
 | Tintura de Sempre-Viva | Baixa o Esquecimento em 40 pontos de uma vez. | Na hora | 0,2 | 90 | 2 | Não |
 | Banha de Sucuri | A esquiva fica longa com carga até 80% e normal até 100%. | 3 min | 0,2 | 90 | 2 | Não |
@@ -79,7 +79,7 @@ As três garrafadas são a escada de remédios por fase (30, 90 e 250). A arma l
 
 | Item | Efeito | Duração | Peso | Preço | Fase | v1 |
 |---|---|---|---:|---:|---:|---|
-| Flecha de Caça | A flecha comum do Arco: cada tiro gasta uma. | Um tiro | 0,05 | 1 | 1 | Sim |
+| Flecha de Caça | A flecha comum do Arco. De cada 3 que acertam, 2 voltam ao revistar o corpo. | Um tiro | 0,05 | 1 | 1 | Sim |
 | Flecha de Estopa | Soma Fogo, deixa Queimando e acende de longe o que pega fogo. | Um tiro | 0,05 | 6 | 1 | Sim |
 | Flecha de Assobio | Onde cai, atrai por 8 s as criaturas que ainda não viram o jogador. | 8 s | 0,05 | 6 | 1 | Não |
 | Flecha de Centelha | Estoura em luz: Ofusca criaturas em 4 m e tira 20 de postura das do Breu. | Um tiro | 0,05 | 12 | 2 | Não |
@@ -96,11 +96,11 @@ As três garrafadas são a escada de remédios por fase (30, 90 e 250). A arma l
 | Pelota | Bote de couro para uma travessia de água funda, sem ficar Molhado. | Uma travessia | 4 | 70 | 2 | Não |
 | Trempe | Fogueira com 5 m de Luz (grau 0); serve de Fogão a Lenha. | 3 min | 1,5 | 55 | 1 | Não |
 
-O Arco gasta uma Flecha de Caça por tiro; as outras três flechas são munição especial, escolhida na hora do tiro. A Pólvora é o material do registro e também a carga do Bacamarte. As lascas usam os nomes de [Equipamento](3-equipamento.md). Corda de Buriti, Pelota e Trempe são as ferramentas de travessia: cada uma encurta um caminho que também existe pelo jeito comprido.
+O Arco gasta uma Flecha de Caça por tiro; as outras três flechas são munição especial, escolhida na hora do tiro. A Pólvora serve de material e de munição. Corda de Buriti, Pelota e Trempe são as ferramentas de travessia: cada uma encurta um caminho que também existe pelo jeito comprido.
 
 ## 3. Receitas
 
-Cada receita pede a estação indicada e os materiais, e não custa vinténs. As receitas de fase 1 já vêm sabidas; as outras se aprendem em folheto, com mestre ou na venda da região de origem. Um preparo feito pelo Raizeiro rende 3 doses em vez de 1.
+Cada receita pede a estação indicada e os materiais, e não custa vinténs. As receitas de fase 1 já vêm sabidas, menos a da Tora Suspensa, vendida em Pinhal Alto; as outras se aprendem em folheto, com mestre ou na venda da região de origem. Um preparo feito pelo Raizeiro rende 3 doses em vez de 1, e elas ficam no Embornal: não se vendem nem vão para a arca.
 
 | Receita | Estação | Materiais | Rende | v1 |
 |---|---|---|---:|---|
@@ -173,7 +173,7 @@ Cada receita pede a estação indicada e os materiais, e não custa vinténs. As
 | Lasca de Raio | Bancada | 2 Vidro de Duna, 1 Sal Grosso | 1 | Não |
 | Lasca de Prata | Bancada | 2 Prata Velha, 1 Ouro Frio | 1 | Não |
 
-Nas 68 receitas, o custo dos materiais a preço de compra fica entre 40% e 70% do preço do que a receita rende, com média de 55%. Como a loja paga 40% do preço em qualquer venda, fabricar também rende mais do que vender o material cru. Três itens que a v1 vende prontos ficam sem receita nela: a Flecha de Estopa (pede Pena, que não existe na v1), a Pinga de Centelha (ensinada por mestre dos Pinheirais) e a Lasca Clara (a v1 não tem arma com encaixe, e o cristal é vendido ou guardado).
+Nas 68 receitas, o custo dos materiais a preço de compra fica entre 40% e 70% do preço do que a receita rende, com média de 55%. A loja paga pelo que o jogador fabricou 40% do preço dos materiais, o mesmo que pagaria pelo material cru: fabricar serve para usar, e não para revender. Três itens que a v1 vende prontos ficam sem receita nela: a Flecha de Estopa (pede Pena, que não existe na v1), a Pinga de Centelha (ensinada por mestre dos Pinheirais) e a Lasca Clara (a v1 não tem arma com encaixe, e o cristal é vendido ou guardado).
 
 ## 4. Uso dos materiais
 
@@ -202,7 +202,7 @@ Preço é o de compra em loja; a venda rende 40%. Os restos de Grande Assombro s
 | Ferro Pardo | 8 | As 3 cavernas dos Campos | Ronqueira, Tora Suspensa, Lasca Clara, Facão de Roçado, Guiada de Vaqueiro e mais 5 receitas; melhoria de equipamento |
 | Cristal de Rocha | 60 | Fundo das cavernas dos Campos | Lasca Clara, Sete Léguas, Conta de Cristal |
 | Ferradura da Mula | Não se vende | Mula sem Cabeça | Sete Léguas |
-| Pena de Gralha | 10 | Pinhais em volta de Gralha Azul | Só o Preciso |
+| Pena de Gralha | 10 | Pinhais em volta de Gralha Azul | O arco Só o Preciso |
 | Couro de Leão-Baio | 25 | Acampamentos tomados dos Pinheirais | Faca Campeira, Argola de Serrador, Cinto de Lenhador; melhoria de equipamento |
 | Chifre de Boi-Vaquim | 70 | Ruínas dos Pinheirais, à noite | Sétimo Filho, Arco de Chifre; melhoria de equipamento |
 | Pinhão | 3 | Araucárias perto da vila de Pinhão | Pinhão na Chapa, Entrevero de Pinhão |
@@ -213,7 +213,7 @@ Preço é o de compra em loja; a venda rende 40%. Os restos de Grande Assombro s
 | Pelo do Lobisomem | Não se vende | Lobisomem | Sétimo Filho |
 | Couro de Teiú | 14 | Lajes quentes das Chapadas, de dia | Jaleco de Barro |
 | Ferrão de Escorpião | 18 | Cavernas perto de Veredinha | Unto de Ferrão, Macete de Oleiro; melhoria de equipamento |
-| Dente de Gorjala | 100 | Cavernas grandes das Chapadas | Só o Preciso; melhoria de equipamento |
+| Dente de Gorjala | 100 | Cavernas grandes das Chapadas | O arco Só o Preciso; melhoria de equipamento |
 | Buriti | 3 | Veredas ao redor de Veredinha | Doce de Buriti, Vinho de Buriti, Corda de Buriti, Jaleco de Barro |
 | Barbatimão | 20 | Encostas de Morro Vermelho | Garrafada de Barbatimão |
 | Sempre-Viva | 22 | Alto das chapadas, acima de Paredão | Tintura de Sempre-Viva |
@@ -268,7 +268,7 @@ Preço é o de compra em loja; a venda rende 40%. Os restos de Grande Assombro s
 
 ## 5. Lojas
 
-Toda loja compra qualquer coisa por 40% do preço. O estoque de consumíveis acompanha a fase da região, e as regras de preço do documento principal (mascate 50% mais caro, desconto por vila habitada) valem sobre as tabelas acima.
+Toda loja compra qualquer coisa por 40% do preço; o que o jogador fabricou vale 40% dos materiais. Cada uma tem 5 unidades de cada material por dia de jogo. O estoque de consumíveis acompanha a fase da região, e as regras de preço do documento principal (mascate 50% mais caro, desconto por vila habitada) valem sobre as tabelas acima.
 
 | Loja | Onde fica | O que vende |
 |---|---|---|
@@ -279,7 +279,7 @@ Toda loja compra qualquer coisa por 40% do preço. O estoque de consumíveis aco
 | Boticário | Cidades | Todos os preparos da fase, as essências, as plantas de remédio de qualquer região acesa e folhetos de receita do Pilão. |
 | Armazém de cidade | Cidades | Todos os óleos até a fase da região, Pólvora, Pote de Sebo, Busca-Pé, Ronqueira, Trempe e os materiais de todo o Ermo. |
 | Feira | Cidade com o Grande Lume aceso | Comidas boas e de festa, e plantas e comidas de toda região cujo Grande Lume já esteja aceso. Cada Lume aceso aumenta a banca. |
-| O Saci | Encruzilhadas no Breu, à noite | Consumíveis da fase seguinte, Rojão de Vigia, achados de outras regiões e folhetos, pelo dobro do preço. Quem pechincha paga o preço normal; quem não pechincha perde um consumível barato da mochila. |
+| O Saci | Encruzilhadas no Breu, à noite | Consumíveis da fase seguinte, Rojão de Vigia, achados de outras regiões e folhetos, pelo dobro do preço, e as três magias de Breu do círculo 1. Pechinchar é uma opção da conversa com ele: quem a usa paga o preço normal; quem paga o dobro sem reclamar ainda sente falta, depois, de um consumível barato. |
 
 | Cidade | O que só se acha ali |
 |---|---|
@@ -302,7 +302,7 @@ Tudo o que sai de criatura ou de baú é equipamento, consumível, folheto, vint
 | Ruína | Equipamento, folheto em 1 de cada 6, Osso, e, no Sertão, Osso Antigo. | 2 | 25 / 100 / 330 |
 | Acampamento | Vinténs, óleo da fase, comida pronta, flechas, Pólvora e Trapo. | 1 | 20 / 80 / 260 |
 | Casa abandonada | Comida simples, Cera de Abelha, Trapo, Lenha e, em 1 de cada 20, um folheto de receita do Fogão a Lenha. | 1 | 5 / 20 / 65 |
-| Fundo de lagoa | Ferro de Brejo, Pérola de Água Doce no Alagado e um baú afundado com equipamento. Alcança-se a nado, com mergulho de 20 s. | 1 | 25 / 100 / 330 |
+| Ilhota de lagoa | Ferro de Brejo, Pérola de Água Doce no Alagado e um baú afundado com equipamento. Fica numa ilhota ou em água rasa, e se alcança a nado. | 1 | 25 / 100 / 330 |
 
 Uma hora média abre uma caverna, uma ruína, um acampamento e duas casas, o que dá 85, 340 e 1.120 vinténs por fase. O que falta para os 40% do ganho que o documento principal atribui a achados (120, 480 e 1.600) vem dos materiais das cerca de 35 criaturas vencidas na hora.
 

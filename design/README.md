@@ -187,7 +187,7 @@ Do quarto Lume em diante, o jogador sabe o preço e precisa escolher quem susten
 |---|---|---|
 | O antigo Vigia | Depois de nomeado, ele volta ao fogo. Alguns querem, outros não | A pessoa que você acabou de devolver a si mesma é esquecida de novo |
 | Um voluntário | O personagem com nome que ajudou o jogador naquela região assume o posto. O antigo Vigia fica livre e passa a morar na cidade, onde ensina algo único | Ninguém além do jogador lembra do voluntário. As falas da cidade mudam |
-| Você | O jogador queima uma Lembrança sua (seção 4) no fogo, e o Lume arde sem Vigia. Para as regras, vale como aceso até o fim do jogo | Perde de vez uma Lembrança já escolhida. O Avesso fica mais forte, e o epílogo conta o que foi perdido |
+| Você | O jogador queima uma Lembrança sua (seção 4) no fogo, e o Lume arde sem Vigia. Para as regras, vale como aceso até o fim do jogo | Perde de vez uma Lembrança já escolhida, e este Lume não oferece outra. O Avesso fica mais forte, e o epílogo conta o que foi perdido |
 
 A escolha muda quem mora na cidade, um punhado de falas e a recompensa. O Lume aceso funciona igual nos três casos, para que nenhuma opção seja "a errada" em termos de jogo.
 
@@ -266,12 +266,12 @@ Com cerca de 2 horas do ato final, o jogo completo fica em torno de 52 horas par
 |---|---|---|
 | Vida | 60 + 10 × Vigor + 5 × nível | Cabaça de Mezinha, comida, descanso |
 | Fôlego | 60 + 4 × Fibra | 30 por segundo, depois de 0,8 s sem gastar |
-| Brasa | 50 + 2,5 × (Chama + Tino) | Na luz (intensidade 0): 3 por segundo fora de combate e 1 em combate. No Breu não volta sozinha: +2 por golpe leve acertado, +5 por golpe pesado, ou "avivar" (2 s parado, troca 5 medidas de óleo por 25 de Brasa) |
+| Brasa | 50 + 2,5 × (Chama + Tino) | Na luz (intensidade 0): 3 por segundo fora de combate e 1 em combate. No Breu não volta sozinha: +2 por golpe leve acertado e +5 por golpe pesado, vezes o multiplicador de dano da família da arma, ou "avivar" (2 s parado, troca 5 medidas de óleo por 25 de Brasa) |
 | Óleo | Reservatório da candeia: 100 medidas no começo, até 200 | Frascos, Lumes acesos (enchem de graça), fogos de praça (enchem até a metade) |
 | Esquecimento | Barra de 0 a 100 | Desce 10 por segundo na luz |
 | Carga | 40 + 3 × Força, em kg | |
 
-Gastos de fôlego: golpe leve 12, golpe pesado 25, esquiva 20, correr em combate 8 por segundo. Correr fora de combate não gasta.
+Gastos de fôlego: golpe leve conforme a família (tabela da seção 7), golpe pesado 25, ou 35 com Machado e Malho, esquiva 20, correr em combate 8 por segundo. Correr fora de combate não gasta.
 
 A **Cabaça de Mezinha** é a cura que se recarrega: começa com 3 goles, chega a 8, cada gole cura 40% da vida em 1,5 s. Enche em qualquer Lume aceso ou fogo de praça.
 
@@ -285,14 +285,14 @@ A **Brasa** paga magias e habilidades de classe. Ela existe separada do óleo pa
 | Ponto de ofício | 1 por nível a partir do 2 (39 no total) | Habilidades da classe (seção 5) |
 | Fagulha | 1 por Lume menor aceso (49 no total) | Melhorar a candeia e a cabaça (tabela abaixo) |
 | Lembrança | 1 por Grande Lume aceso (8 no total) | Vantagem grande, escolhida entre 3 oferecidas. O jogo completo tem 24 |
-| Prática | Uso de cada família de arma, de 0 a 5 | +2% de dano por grau com a família; os graus 1, 3 e 5 abrem uma técnica de arma cada |
+| Prática | Golpes acertados com cada família de arma, de 0 a 5. Os graus pedem 100, 300, 700, 1.300 e 2.000 golpes no total | +2% de dano por grau com a família; os graus 1, 3 e 5 abrem uma técnica de arma cada. Com a família da classe cada golpe conta em dobro, e quem usa uma arma só chega ao grau 5 perto do fim da v1 |
 
 | Melhoria da candeia | Degraus | Custo em Fagulhas |
 |---|---|---|
 | Reservatório | 100, 125, 150, 175, 200 medidas | 1, 2, 3, 4 |
 | Alcance da luz | 12, 14, 16, 18, 20 m | 1, 2, 3, 4 |
 | Goles da cabaça | 3, 4, 5, 6, 7, 8 | 1, 2, 3, 4, 5 |
-| Força do Clarão | 4 degraus de +25% | 1, 2, 3, 4 |
+| Força do Clarão | 4 degraus; cada um dá 1 m a mais de raio e 0,25 s a mais de Ofuscado | 1, 2, 3, 4 |
 
 Tudo custa 45 Fagulhas; há 49.
 
@@ -305,6 +305,8 @@ Tudo custa 45 Fagulhas; há 49.
 - Magia usa a mesma conta, com o poder do foco no lugar do dano da arma (seção 6).
 - Resistência do alvo por tipo de dano: fraco 1,5; normal 1,0; resistente 0,5; imune 0. Criaturas não têm defesa geral, só resistências por tipo. Isso deixa a conta do jogador simples.
 - Criaturas do Breu (naturezas Esquecido e Assombro) recebem +20% de dano dentro do alcance da candeia.
+
+**Como os bônus se juntam.** Porcentagens do mesmo tipo se somam antes de entrar na conta: dois bônus de +20% de dano dão +40%, e não +44%. Um único golpe nunca tira mais do que 3 vezes a postura do golpe pesado da arma. Reduções de gasto de óleo também se somam, até o teto de 60%.
 
 ### Defesa do jogador
 
@@ -334,15 +336,15 @@ Em chefes, as durações caem pela metade e os valores em porcentagem da vida ca
 | Efeito | Valor | Duração | Observação |
 |---|---|---|---|
 | Queimando | Por segundo, 20% do dano do golpe que o aplicou | 5 s | Água e Molhado apagam |
-| Envenenado | 1% da vida máxima por segundo; cura recebida pela metade | 12 s | |
-| Sangrando | Acumula a cada golpe de Corte; ao encher, tira 12% da vida máxima de uma vez | Acúmulo some em 10 s | |
+| Envenenado | 1% da vida máxima por segundo; cura recebida pela metade | 12 s | Somando tudo, nunca passa de 2% por segundo em elite e 0,4% em chefe |
+| Sangrando | Enche com 8 golpes leves de Facão ou 5 de Machado; ao encher, tira 12% da vida máxima de uma vez | Acúmulo some em 10 s | |
 | Gelado | −25% de velocidade de movimento e de ataque; fôlego volta pela metade | 8 s | Fogo por perto remove |
 | Molhado | Dano de Fogo recebido −50%, de Frio +50% | 20 s depois de sair da água ou da chuva | |
 | Ofuscado | Criatura: não age por 2 s. Jogador: tela clara e sem trava de mira por 3 s | 2 s ou 3 s | |
 | Aberto | Não age; o próximo golpe recebido é crítico com multiplicador 2,5 | 3 s (comum e forte), 2 s (elite), 1,5 s (chefe e jogador) | Resultado de postura zerada |
 | Preso | Não se move; ainda ataca e bloqueia | 3 s | Laço, cipó, lama, rede |
 | Assombrado | Dano causado −20% | 10 s | Criatura comum foge em vez disso, por 4 s |
-| Esquecido | Mapa e bússola somem, não ganha experiência, vida máxima −25% | Até 10 s depois de entrar na luz | Só o jogador. Barra de Esquecimento cheia. Se encher de novo já Esquecido, o jogador morre |
+| Sumindo | Mapa e bússola somem, não ganha experiência, vida máxima −25% | Até 10 s depois de entrar na luz | Só o jogador. Barra de Esquecimento cheia. Se encher de novo já Sumindo, o jogador morre |
 | Abrigado | Brasa volta normalmente; Esquecimento desce | Enquanto estiver em intensidade 0 | |
 | Alimentado | Bônus da comida (um por vez) | 20 minutos | |
 | Descansado | +10% de experiência | 20 minutos | Dormir em vila habitada ou cidade |
@@ -365,7 +367,7 @@ Cada criatura tem um valor de postura que não muda com o nível. Golpes tiram p
 | Chefe menor | 250 |
 | Grande Assombro | 400 |
 
-O Clarão da candeia tira 40 de postura de criaturas do Breu. O jogador não tem barra de postura: o fôlego faz esse papel.
+O Clarão da candeia tira 25 de postura de criaturas do Breu. O jogador não tem barra de postura: o fôlego faz esse papel.
 
 ### Morte
 
@@ -404,7 +406,7 @@ Criaturas, para o nível N:
 
 O golpe rápido de qualquer criatura causa 60% do golpe forte. Os dois chefes de história usam a linha de Grande Assombro no nível 40.
 
-O que isso produz, com criatura do mesmo nível do jogador. Cada célula traz: vida da criatura / dano do golpe forte / golpes leves do jogador para vencer / golpes fortes que o jogador aguenta sem se curar.
+O que isso produz, com criatura do mesmo nível do jogador. Os golpes são arredondados para o inteiro mais próximo. Cada célula traz: vida da criatura / dano do golpe forte / golpes leves do jogador para vencer / golpes fortes que o jogador aguenta sem se curar.
 
 | Nível | Comum | Forte | Elite | Chefe menor | Grande Assombro |
 |---:|---|---|---|---|---|
@@ -444,7 +446,7 @@ São seis. A classe é escolhida na criação do personagem e define os atributo
 - **Caminho:** abre no **nível 10**, num Grande Lume aceso. Escolhe-se um. Trocar de caminho custa 100 vinténs por nível do personagem e devolve os pontos gastos nele.
 - **Redistribuir:** em qualquer Grande Lume aceso, por 50 vinténs por nível, o jogador redistribui atributos e pontos de ofício.
 - **Trocar de classe:** não há. Quem quer outra classe cria outro personagem.
-- **Segundo ofício:** no **nível 20** o jogador escolhe uma segunda classe. Ganha as proficiências dela, o acesso às escolas de magia dela até o círculo 2 e pode comprar as 8 habilidades do tronco dela. Não ganha a mecânica própria nem os caminhos.
+- **Segundo ofício:** no **nível 20** o jogador escolhe uma segunda classe. Ganha as proficiências dela, o acesso às escolas de magia dela até o círculo 2 e pode comprar as 8 habilidades do tronco dela. Não ganha a mecânica própria, os caminhos nem a relação com a luz, com uma exceção: as essências do Raizeiro funcionam também para quem o tem como segundo ofício.
 - **Mecânica própria:** tem botão só dela e não ocupa espaço de ação.
 - **Espaços de ação:** magias, habilidades ativas de classe e técnicas de arma ocupam os mesmos espaços: 4 no nível 1, 5 no nível 15, 6 no nível 30. Troca-se em qualquer fogo aceso.
 
@@ -457,8 +459,8 @@ São seis. A classe é escolhida na criação do personagem e define os atributo
 | Atributos | Vigor, Força | Destreza, Fibra | Força, Fibra |
 | Armas | Lança, Facão, Porrete, escudo | Arco, Faca, Facão, Lança | Malho, Machado, Porrete, Bacamarte, escudo |
 | Armaduras | Média, Leve | Leve, Média | Pesada, Média |
-| Mecânica própria | **Laço**: laça um alvo a até 12 m, recarga de 8 s. Comum fica Preso 3 s e cai; forte e elite ficam Presos 1,5 s; chefe perde 30 de postura. Montado, arrasta o alvo | **Candeia Abafada**: todos podem cobrir a candeia, mas só ele corre e luta com ela coberta. Os bichos também passam a percebê-lo a um terço da distância, e o primeiro golpe dado assim é crítico | **Rubro**: medidor de 0 a 100. Golpe leve acertado +8, pesado +20; cai 5 por segundo depois de 4 s sem acertar (o dobro se Molhado). Acima de 50: +15% de dano e os golpes somam Fogo. Em 100: o próximo pesado causa o dobro de dano de postura e zera o medidor |
-| Relação com a luz | O lampião de sela não aumenta o gasto de óleo, e a montaria dele não refuga no Breu Grosso | Com a candeia coberta o óleo gasta pela metade | Usa qualquer fogo aceso como Forja: melhora e conserta no campo, a 10 medidas de óleo por serviço |
+| Mecânica própria | **Laço**: laça um alvo a até 12 m, recarga de 8 s. Comum fica Preso 3 s e cai; forte e elite ficam Presos 1,5 s; chefe perde 30 de postura. Montado, arrasta o alvo | **Candeia Abafada**: todos podem cobrir a candeia, mas só ele corre e luta com ela coberta. Os bichos também passam a percebê-lo a um terço da distância, e o primeiro golpe dado assim é crítico | **Rubro**: medidor de 0 a 100. Golpe leve acertado +8 e pesado +20, vezes o multiplicador de dano da arma; cai 5 por segundo depois de 4 s sem acertar (o dobro se Molhado). Acima de 50: +15% de dano e os golpes somam Fogo. Em 100: o próximo pesado causa o dobro de dano de postura e zera o medidor |
+| Relação com a luz | O lampião de sela não aumenta o gasto de óleo, e a montaria dele não refuga no Breu Grosso | Com a candeia coberta o óleo gasta pela metade | Usa qualquer fogo aceso como Forja: melhora equipamento no campo, a 10 medidas de óleo por serviço |
 | Caminho 1 | **Encourado / Encourada**: gibão e escudo, aparar, contragolpe, aguentar | **Rastreador / Rastreadora**: arco, pontos fracos, seguir rastro, crítico | **Malhador / Malhadora**: arma de duas mãos, fogo, quebrar postura |
 | Caminho 2 | **Campeador / Campeadora**: luta montado, investida de lança, laço em dois alvos | **Armadilheiro / Armadilheira**: arapucas, peçonha, preparar o terreno antes da luta | **Couraceiro / Couraceira**: armadura pesada, não recua, devolve dano |
 
@@ -469,8 +471,8 @@ São seis. A classe é escolhida na criação do personagem e define os atributo
 | Atributos | Chama, Tino | Tino, Vigor | Tino, Destreza |
 | Armas | Vara, Faca | Machado, Vara, Faca | Faca, Facão, Bacamarte; foco Viola |
 | Armaduras | Leve | Leve, Média | Leve |
-| Mecânica própria | **Pavios**: finca até 3 pavios acesos no chão (5 medidas de óleo cada, 60 s, 6 m de luz de intensidade 0). Magia de Candeia lançada de dentro de um pavio custa 30% menos Brasa e pode saltar para os outros | **Embornal**: 4 espaços a mais de consumível, só para preparos. Prepara no campo, em 3 s e sem estação, e cada preparo feito por ele rende 3 doses | **Compasso**: marcador de 4 tempos. Golpe ou toada dentro do tempo (janela de 0,25 s) soma um Verso. Quatro Versos fecham uma Estrofe: a próxima toada sai sem custo e com efeito dobrado |
-| Relação com a luz | Reservatório 50% maior, mas pavios e magias fortes gastam óleo | Pinga uma essência na candeia e muda a chama por 60 s: a luz passa a curar, a envenenar ou a espantar quem estiver dentro dela | Enquanto sustenta uma toada (3 de Brasa por segundo), o Esquecimento não sobe e o Breu ao redor conta um grau a menos, sem gastar óleo |
+| Mecânica própria | **Pavios**: finca até 3 pavios acesos no chão (5 medidas de óleo cada, 60 s, 6 m de luz de intensidade 0). Magia de Candeia lançada de dentro de um pavio custa 30% menos Brasa e pode saltar para os outros | **Embornal**: 4 espaços a mais de consumível, só para preparos. Prepara no campo, em 3 s e sem estação, e cada preparo feito por ele rende 3 doses. Essas doses ficam no Embornal: não se vendem nem vão para a arca | **Compasso**: marcador de 4 tempos, de 0,6 s cada. Golpe ou toada dentro do tempo (janela de 0,25 s) soma um Verso. Quatro Versos fecham uma Estrofe: a próxima toada sai sem custo e com efeito dobrado |
+| Relação com a luz | Reservatório 50% maior, mas pavios e magias fortes gastam óleo | Pinga uma essência na candeia e muda a chama por 60 s: a luz passa a curar, a envenenar ou a espantar quem estiver dentro dela | Cantarolando ou sustentando uma toada, o Esquecimento não sobe e o Breu ao redor conta um grau a menos, até o mínimo de Breu Ralo. Cantarolar não gasta Brasa, mas só funciona fora de combate e se ouve a 30 m |
 | Caminho 1 | **Faroleiro / Faroleira**: feixe concentrado, longo alcance, um alvo | **Curador / Curadora**: cura, limpar estados, fumaças que protegem | **Repentista**: duelo contra um alvo, desafio, resposta, contragolpe |
 | Caminho 2 | **Guarda-Fogo**: zonas de luz, proteção, cura dentro da claridade | **Peçonheiro / Peçonheira**: venenos, nuvens, enfraquecer | **Puxador / Puxadora de Toada**: efeitos em área, eco, medo em grupo |
 
@@ -494,7 +496,7 @@ Toda magia do Ermo é lembrança posta para trabalhar. O fogo da Primeira Brasa 
 - **Círculos:** abrem nos níveis 1, 8, 16 e 26.
 - **Equipar:** nos espaços de ação (seção 5). Uma magia sustentada por vez.
 - **Tempo:** lançar leva 0,6 s; erguer a candeia e bater no chão, 0,8 s; fincar e cantar, 1 s; beber, 1,2 s. Não há recarga, salvo quando a magia diz.
-- **Poder:** poder do foco × (1 + 0,03 × atributo da escola) × multiplicador da magia. O foco tem poder 10 + 2 × nível do item, como uma arma. Sem o foco certo, vale 60% do dano base da arma em uso.
+- **Poder:** poder do foco × (1 + 0,03 × atributo da escola) × multiplicador da magia. O foco tem poder 10 + 2 × nível do item, como uma arma. A candeia em punho tem poder 10 + 2 × nível do personagem. Sem o foco certo, vale 60% do dano base da arma em uso.
 - **Qualquer um pode cobrir a candeia.** O alcance cai para 3 m, e Gente, Esquecidos e Assombros só percebem o jogador a um terço da distância. Coberta, não dá para correr, golpear nem lançar magia: ela se descobre sozinha. O gasto de óleo não muda. O Mateiro é quem tira vantagem disso.
 - **Três magias de Candeia são de todos** desde o começo: **Clarão** (ofusca e tira postura), **Lâmina Acesa** (soma Fogo à arma) e **Revelar** (mostra o que o Breu escondeu).
 
@@ -522,7 +524,7 @@ Círculo máximo por classe. Zero quer dizer sem acesso.
 | Raizeiro / Raizeira | 1 | 0 | 4 | 2 | 2 |
 | Cantador / Cantadora | 2 | 0 | 0 | 4 | 2 |
 
-A escola Breu só é ensinada pelos Apagados: círculos 1 e 2 com fama Amigo, 3 e 4 com fama De Casa. O dano de Breu conta como resistido por Esquecidos e Assombros. O segundo ofício eleva a 2 as escolas da segunda classe que estiverem abaixo disso.
+A escola Breu só é ensinada pelos Apagados: círculos 1 e 2 com fama Amigo, 3 e 4 com fama De Casa. O Saci ensina as três magias do círculo 1 a quem tem acesso à escola, por 300 vinténs cada, sem pedir fama. O dano de Breu conta como resistido por Esquecidos e Assombros. Dentro da intensidade 0 a magia de Breu sai com metade do dano e da duração, e o Esquecimento que ela encheu só começa a descer 5 s depois do último lançamento. O segundo ofício eleva a 2 as escolas da segunda classe que estiverem abaixo disso.
 
 ## 7. Armas e equipamento
 
@@ -532,19 +534,19 @@ As 100 armas e focos, as técnicas, as armaduras e os acessórios estão em [Equ
 
 Cada família é um conjunto de movimento: as animações de golpe leve, pesado, carregado e 3 técnicas. Todas as armas da mesma família se jogam igual e mudam em número, tipo de dano e propriedade. A coluna "dano" multiplica o dano base (10 + 2 × nível do item).
 
-| Família | Mãos | Tipo | Alcance | Golpes leves por segundo | Dano (leve) | Postura (leve / pesado) | Exemplos |
-|---|---|---|---:|---:|---:|---|---|
-| Faca | 1 | Perfuração | 1,2 m | 2,4 | 0,6 | 5 / 12 | Faca de ponta, punhal. +10% de chance de crítico |
-| Facão | 1 | Corte | 1,8 m | 1,5 | 1,0 | 10 / 22 | Facão de mato, espada curta |
-| Porrete | 1 | Impacto | 1,6 m | 1,3 | 1,1 | 16 / 32 | Porrete, martelo de ferreiro |
-| Machado | 2 | Corte | 2,2 m | 0,9 | 1,7 | 22 / 45 | Machado de lenhador, foice roçadeira |
-| Malho | 2 | Impacto | 2,2 m | 0,65 | 2,2 | 35 / 70 | Marreta, malho, mão de pilão |
-| Lança | 2, ou 1 com escudo | Perfuração | 3,0 m | 1,2 | 1,2 | 12 / 26 | Guiada de vaqueiro, zagaia, arpão |
-| Vara | 2 | Impacto | 2,6 m | 1,4 | 0,9 | 14 / 28 | Vara de acender, bordão. Foco da escola Candeia |
-| Arco | 2 | Perfuração | 40 m | 0,8 | 1,3 (carregado 2,2) | 8 / 20 | Arco de caça, arco longo |
-| Bacamarte | 2 | Perfuração | 12 m, em leque | 0,25 (recarga de 4 s) | 3,5 | 45 | Bacamarte, garrucha. Gasta Pólvora |
+| Família | Mãos | Tipo | Alcance | Golpes leves por segundo | Dano (leve) | Fôlego (leve) | Postura (leve / pesado) | Exemplos |
+|---|---|---|---:|---:|---:|---:|---|---|
+| Faca | 1 | Perfuração | 1,2 m | 2,4 | 0,6 | 7 | 5 / 12 | Faca de ponta, punhal. +10% de chance de crítico |
+| Facão | 1 | Corte | 1,8 m | 1,5 | 1,0 | 12 | 10 / 22 | Facão de mato, espada curta |
+| Porrete | 1 | Impacto | 1,6 m | 1,3 | 1,1 | 13 | 16 / 32 | Porrete, martelo de ferreiro |
+| Machado | 2 | Corte | 2,2 m | 0,9 | 1,7 | 20 | 22 / 45 | Machado de lenhador, foice roçadeira |
+| Malho | 2 | Impacto | 2,2 m | 0,65 | 2,2 | 26 | 35 / 70 | Marreta, malho, mão de pilão |
+| Lança | 2, ou 1 com escudo | Perfuração | 3,0 m | 1,2 | 1,2 | 14 | 12 / 26 | Guiada de vaqueiro, zagaia, arpão |
+| Vara | 2 | Impacto | 2,6 m | 1,4 | 0,9 | 11 | 14 / 28 | Vara de acender, bordão. Foco da escola Candeia |
+| Arco | 2 | Perfuração | 40 m | 0,8 | 1,3 (carregado 2,2) | 10 | 8 / 20 | Arco de caça, arco longo |
+| Bacamarte | 2 | Perfuração | 12 m, em leque | 0,25 (recarga de 4 s) | 3,5 | 10 | 45 | Bacamarte, garrucha. Gasta Pólvora |
 
-O produto de dano por golpes por segundo fica entre 1,4 e 1,5 nas armas de perto. Vara, Arco e Bacamarte ficam abaixo (1,26, 1,04 e 0,88) porque trazem magia, distância e postura.
+O produto de dano por golpes por segundo fica entre 1,43 e 1,53 nas armas de perto. Vara, Arco e Bacamarte ficam abaixo (1,26, 1,04 e 0,88) porque trazem magia, distância e postura.
 
 **Mão secundária:** escudo (bloqueio de 60% a 80%), segunda Faca, um foco (Viola, Cuia ou Abafador) ou a **candeia em punho**. A candeia fica presa à cintura por padrão; em punho, o alcance da luz cresce 50% e ela serve de foco da escola Candeia, mas a mão fica ocupada.
 
@@ -642,6 +644,8 @@ Os 60 consumíveis, as receitas, as lojas e a conta da carteira estão em [Itens
 | Óleo de Andiroba | 100 | 70 | Do Sertão em diante; feito com Andiroba | Mesmo peso, o dobro de medidas |
 | Óleo de Candeia | 150 | 180 | Mata, Areal e Serra; feito com Pau-Candeia | Alcance da luz +2 m |
 
+O jogador leva no máximo 3 frascos de óleo na mochila e mais 3 no alforje, sem contar os de contrato. É o que mantém a travessia longa como decisão: o óleo melhor vale a pena porque cabe mais luz no mesmo espaço.
+
 ### Moeda e preços
 
 A moeda é o **vintém** (plural vinténs). Há três fases: fase 1 nos níveis 1 a 10 (Campos e Pinheirais), fase 2 nos níveis 10 a 24 (Chapadas, Sertão e Alagado), fase 3 nos níveis 24 a 40 (Mata, Areal e Serra).
@@ -662,7 +666,7 @@ A moeda é o **vintém** (plural vinténs). Há três fases: fase 1 nos níveis 
 
 Somando as horas da seção 4, o jogador ganha cerca de 3 mil vinténs na fase 1, 22 mil na fase 2 e 86 mil na fase 3. O ganho vem em partes parecidas de venda do que achou (40%), recompensa de missão (40%) e contratos (20%). A arma boa de cada fase custa de meia hora a 4 horas de jogo. Na v1 o Burro é comprado por volta da segunda hora.
 
-Vender rende 40% do preço de compra. Mascates em vilas só acesas cobram 50% a mais. Cada vila habitada baixa em 2% os preços da região, até 10%.
+Vender rende 40% do preço de compra. O que o próprio jogador fabricou rende 40% do preço dos materiais que gastou, para que fazer e revender não vire mina de dinheiro. Cada loja tem 5 unidades de cada material por dia de jogo. O jogador começa com 30 vinténs. Mascates em vilas só acesas cobram 50% a mais. Cada vila habitada baixa em 2% os preços da região, até 10%.
 
 ## 9. Mundo que reage
 
@@ -693,6 +697,8 @@ Onde vale cada grau:
 Conta de viagem: correndo a 6 m/s no Breu Fechado, o jogador gasta 11 medidas de óleo por quilômetro. Atravessar uma região apagada (cerca de 4,5 km) de dia custa perto de 50 medidas, metade do reservatório inicial. À noite custa o dobro.
 
 A **maré de Breu** é um evento das regiões apagadas: o vento muda, e por 5 minutos todos os graus sobem 1 (até o limite de 4). É anunciada 30 segundos antes, para dar tempo de procurar abrigo.
+
+**O que a luz barra.** A luz de um Lume ou de um fogo de praça barra todas as criaturas do Breu. A que o jogador faz (pavio, zona, Trempe, magia) é mais fraca: barra só as comuns, as fortes entram e ficam Ofuscadas por 1 s, e elites e chefes entram como se não houvesse nada. Uma habilidade pode dizer outra coisa, e então vale o que ela diz. Só a intensidade 0 abriga; qualquer outra claridade mostra o lugar, mas não protege.
 
 ### Lume menor aceso
 
@@ -756,7 +762,7 @@ Um dia dura 60 minutos de jogo: 40 de dia e 20 de noite. À noite os graus do Br
 | Boi de Sela | 8 m/s | 150 kg | Não refuga no Breu Grosso; atravessa água pela barriga | 3.000 |
 | Cavalo de Tropa | 14 m/s | 80 kg | Não refuga no Breu Grosso | 9.000 |
 
-Montado, a candeia vai num lampião de sela, que gasta 50% mais óleo. Mesmo assim andar montado sai mais barato por quilômetro: 7 medidas no Breu Fechado a 14 m/s, contra 11 a pé. Nenhuma montaria entra no Breu Cego nem em caverna. Montaria não morre: se a vida dela acaba, ela foge e volta no próximo fogo aceso. A v1 tem o Burro e o Cavalo Campeiro.
+Montado, a candeia vai num lampião de sela, que gasta 50% mais óleo. Mesmo assim andar montado sai mais barato por quilômetro: 7 medidas no Breu Fechado a 14 m/s, contra 11 a pé. Nenhuma montaria entra no Breu Cego nem em caverna. Montaria não morre: se a vida dela acaba, ela foge e volta no próximo fogo aceso. Refugar é parar na borda e não entrar: o jogador precisa descer. A v1 tem só o Burro.
 
 ### Água, canoa e subida
 
@@ -779,7 +785,7 @@ O comportamento e os golpes de cada uma estão em [Criaturas e chefes](5-criatur
 |---|---|---|
 | Bicho | Animal do Ermo, mais bravo por causa do Breu | Não |
 | Gente | Pessoa viva: bandoleiros, capangas, Apagados hostis | Não |
-| Esquecido | Pessoa que ninguém mais lembra. Não tem maldade; ataca a luz porque quer ser vista | Sim: +20% de dano recebido na luz da candeia e não entra em intensidade 0 |
+| Esquecido | Pessoa que ninguém mais lembra. Não tem maldade; ataca a luz porque quer ser vista | Sim: +20% de dano recebido na luz da candeia e não entra na luz de Lume e de fogo de praça |
 | Assombro | História do povo que ganhou corpo | Sim, igual ao Esquecido |
 
 ### Faixas
@@ -849,7 +855,7 @@ As criaturas e os chefes, um por um, estão em [Criaturas e chefes](5-criaturas.
 | Esqueletos de criatura | 6 | 9 | |
 | Criaturas (comuns, fortes, elites) | 9 | 48 | 8 de todo o Ermo, mais 5 por região |
 | Chefes | 2 | 18 | 8 menores, 8 Grandes Assombros, 2 de história |
-| Montarias | 2 | 4 | |
+| Montarias | 1 | 4 | |
 | Missões principais | 8 | 72 | 8 por região nas cinco primeiras, 9 nas três últimas, 5 no ato final |
 | Missões secundárias escritas | 12 | 104 | Incluem as 40 missões de retorno de vila |
 | Moldes de contrato (tarefa repetível) | 3 | 6 | Geradas por regra: caçar, escoltar, entregar óleo |
