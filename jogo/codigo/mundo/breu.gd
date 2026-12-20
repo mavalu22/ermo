@@ -13,6 +13,7 @@ var jog: Jogador
 var mundo: Mundo
 var estado: Estado
 var grau := 0
+var parado := false                         ## conversando ou num menu: nao gasta
 var forcado := -1                           ## grau de um lugar fechado, ou -1
 var alcance := 12.0
 var luz := OmniLight3D.new()
@@ -46,7 +47,7 @@ func passo(dt: float) -> void:
 	var abriga := Zonas.abrigo(jog.global_position)
 	jog.na_luz = grau == 0 or abriga
 	var antes_do_oleo := f.oleo
-	if not abriga and forcado < 0:
+	if not abriga and forcado < 0 and not parado:
 		Graus.cobrar(f, grau, dt * gasto, _economia(), jog.acoes.em_punho)
 	f.fumaca = maxf(0.0, f.fumaca - (antes_do_oleo - f.oleo))
 	if f.oleo <= 0.0 and grau > 0 and not _acabou:

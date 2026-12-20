@@ -35,10 +35,12 @@ func segue() -> bool:
 
 func passo(dt: float) -> void:
 	var alvo := destino if destino != Vector3.INF else jogo.jog.global_position
+	if destino == Vector3.INF and not pela_luz:   # ao lado, para nao tampar a camera
+		alvo += jogo.camera.direita() * -2.3 - jogo.camera.frente() * 0.4
 	var d := alvo - global_position
 	d.y = 0
 	var quer := 0.0
-	if destino != Vector3.INF and d.length() > 0.6 or destino == Vector3.INF and segue() and d.length() > perto:
+	if destino != Vector3.INF and d.length() > 0.6 or destino == Vector3.INF and segue() and d.length() > (perto if pela_luz else 0.8):
 		quer = minf(vel, maxf(1.2, (d.length() - perto * 0.6) * 1.6))
 		var dir := d.normalized() + d.normalized().cross(Vector3.UP) * _lado * clampf(d.length() * 0.05, 0.0, 0.35)
 		_rumo = lerp_angle(_rumo, atan2(-dir.x, -dir.z), 1.0 - exp(-dt * 5.0))

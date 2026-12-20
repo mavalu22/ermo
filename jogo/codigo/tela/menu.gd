@@ -35,7 +35,9 @@ func abrir(qual: String, extra := "") -> void:
 	if aba == "Papel" and extra == "teclas":
 		papel_titulo = "Teclas"
 		papel_texto = Telas.TECLAS
-	jogo.pausar(true)
+	jogo.pausar(aba not in ["Conversa", "Espelho"])
+	if aba == "Conversa" and not jogo.moradores.com_nome.get(extra, null) == null:
+		jogo.camera.olhar_para(jogo.moradores.com_nome[extra].global_position)
 	jogo.som.tocar("clique", -8.0)
 	_montar()
 
@@ -75,13 +77,13 @@ func _montar() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
-	var fundo := ColorRect.new()
-	fundo.color = Color(0, 0, 0, .55)
-	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(fundo)
 	if aba == "Conversa":
 		_conversa()
 		return
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, .55 if aba != "Espelho" else 0.0)
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(fundo)
 	if Telas.tem(aba):
 		Telas.montar(self)
 		return
@@ -109,7 +111,7 @@ func _montar() -> void:
 	var meio := Control.new()
 	meio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(meio)
-	topo.add_child(Estilo.nota("%d vinténs" % jogo.jog.ficha.vintens, Estilo.OURO, 21))
+	topo.add_child(Estilo.etiqueta("%d vinténs" % jogo.jog.ficha.vintens, Estilo.OURO, 21))
 	topo.add_child(Estilo.botao("Fechar", fechar))
 	_corpo = HBoxContainer.new()
 	_corpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -192,7 +194,7 @@ func _mochila() -> void:
 	var f := jogo.jog.ficha
 	var e := _coluna()
 	var carga := m.peso()
-	e.add_child(Estilo.nota("Peso %.1f de %.0f kg, %s" % [carga, f.carga_max(), ["esquiva longa", "esquiva normal", "esquiva curta", "carregado demais para correr"][m.faixa_de_carga()]], Estilo.OURO))
+	e.add_child(Estilo.nota("Peso %s de %.0f kg, %s" % [Estilo.num(carga), f.carga_max(), ["esquiva longa", "esquiva normal", "esquiva curta", "carregado demais para correr"][m.faixa_de_carga()]], Estilo.OURO))
 	for g: Array in [["Óleos", "oleo"], ["Comida", "comida"], ["Preparos", "preparo"], ["Munição e engenhos", "engenho"], ["Materiais", "material"]]:
 		var nomes := m.itens.keys().filter(func(n: String) -> bool: return Tabelas.item(n).tipo == g[1])
 		if nomes.is_empty():
@@ -221,7 +223,7 @@ func _mochila() -> void:
 		v.add_child(Estilo.nota("%s  %s" % [{"cabeca": "Cabeça:", "tronco": "Tronco:", "maos": "Mãos:", "pes": "Pés:"}[p], a.get("nome", "roupa de partida") if not a.is_empty() else "nada"], Estilo.CREME))
 	for a: String in ["cordao", "anel", "fivela"]:
 		v.add_child(Estilo.nota("%s  %s" % [{"cordao": "Cordão:", "anel": "Anel:", "fivela": "Fivela:"}[a], f.acessorios.get({"cordao": "cordão"}.get(a, a), "nada")], Estilo.CREME))
-	v.add_child(Estilo.nota("Dano do golpe leve %d\nDefesa %d, reduz %d%%\nBloqueio %d%%\nCrítico %.1f%%" % [roundi(f.dano(1.0)), roundi(f.defesa()), roundi(100.0 - Ficha.reduzir(100.0, f.defesa())), roundi(f.estabilidade() * 100), f.chance_critica() * 100], Estilo.APAGADO))
+	v.add_child(Estilo.nota("Dano do golpe leve %d\nDefesa %d, reduz %d%%\nBloqueio %d%%\nCrítico %s%%" % [roundi(f.dano(1.0)), roundi(f.defesa()), roundi(100.0 - Ficha.reduzir(100.0, f.defesa())), roundi(f.estabilidade() * 100), Estilo.num(f.chance_critica() * 100)], Estilo.APAGADO))
 
 func _nome_da_arma(a: Dictionary) -> String:
 	if a.is_empty():
@@ -242,7 +244,7 @@ func _detalhe_do_item(d: VBoxContainer, n: String) -> void:
 	if i.get("onde", ""):
 		d.add_child(Estilo.nota("Onde se junta mais: " + i.onde))
 		d.add_child(Estilo.nota("Serve para: " + i.usado))
-	d.add_child(Estilo.nota("Pesa %.2f kg. Vale %d vinténs." % [i.peso, i.preco]))
+	d.add_child(Estilo.nota("Pesa %s kg. Vale %d vinténs." % [Estilo.num(i.peso, 2), i.preco]))
 	if i.tipo in ["oleo", "comida", "preparo", "engenho"]:
 		var porque := Consumo.da_para(n, jogo.jog)
 		d.add_child(Estilo.botao("Usar" if not porque else porque, func() -> void:
@@ -319,7 +321,7 @@ func _oficio() -> void:
 		p.add_child(Estilo.nota("%s: grau %d, %d golpes" % [Armas.FAMILIAS[fam].nome, f.grau_de_pratica(fam), f.pratica.get(fam, 0)], Estilo.CREME))
 	p.add_child(Estilo.titulo("Candeia", 24))
 	p.add_child(Estilo.nota("%d Fagulhas" % f.fagulhas, Estilo.OURO))
-	for m: Array in [["reservatorio", "Reservatório", "%d medidas" % f.reservatorio(), 4], ["alcance", "Alcance da luz", "%.1f m" % f.alcance_da_luz(), 4], ["goles", "Goles da cabaça", "%d" % f.goles_max(), 5], ["clarao", "Força do Clarão", "degrau %d" % f.melhorias.clarao, 4]]:
+	for m: Array in [["reservatorio", "Reservatório", "%d medidas" % f.reservatorio(), 4], ["alcance", "Alcance da luz", Estilo.num(f.alcance_da_luz()) + " m", 4], ["goles", "Goles da cabaça", "%d" % f.goles_max(), 5], ["clarao", "Força do Clarão", "degrau %d" % f.melhorias.clarao, 4]]:
 		var g := int(f.melhorias[m[0]])
 		_linha(p, m[1], m[2] + ("" if g >= m[3] else "  (%d)" % (g + 1)), func() -> void:
 			f.fagulhas -= g + 1
@@ -604,6 +606,6 @@ func _fogo() -> void:
 		b.add_child(Estilo.nota("Nenhum outro Lume aceso ainda."))
 	else:
 		for f: Fogos.Fogo in lista:
-			b.add_child(Estilo.botao("%s, a %.1f km" % [jogo.nome_do_fogo(f), f.onde.distance_to(jogo.jog.global_position) / 1000.0], func() -> void:
+			b.add_child(Estilo.botao("%s, a %s" % [jogo.nome_do_fogo(f), Estilo.distancia(f.onde.distance_to(jogo.jog.global_position))], func() -> void:
 				fechar()
 				jogo.viajar(f)))

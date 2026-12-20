@@ -29,17 +29,28 @@ func _limpa() -> void:
 ## A chama da candeia, desenhada e viva, ao fundo.
 class Brasa extends Control:
 	var t := 0.0
+	var luz := GradientTexture2D.new()
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var g := Gradient.new()
+		g.set_color(0, Color(1.0, .58, .18, .50))
+		g.add_point(.28, Color(.95, .42, .12, .22))
+		g.add_point(.62, Color(.70, .24, .08, .06))
+		g.set_color(g.get_point_count() - 1, Color(.4, .1, .05, 0))
+		luz.gradient = g
+		luz.width = 512
+		luz.height = 512
+		luz.fill = GradientTexture2D.FILL_RADIAL
+		luz.fill_from = Vector2(.5, .5)
+		luz.fill_to = Vector2(1, .5)
 	func _process(dt: float) -> void:
 		t += dt
 		queue_redraw()
 	func _draw() -> void:
 		var c := Vector2(size.x * .72, size.y * .56)
 		var s := 1.0 + .05 * sin(t * 7.0) + .04 * sin(t * 11.3)
-		for i in 26:
-			var k := 1.0 - i / 26.0
-			draw_circle(c + Vector2(0, -40), size.y * .62 * k * s, Color(1.0, .50 + .20 * (1 - k), .16, .018))
+		var r := size.y * .78 * s
+		draw_texture_rect(luz, Rect2(c + Vector2(-r, -r - 60), Vector2(r, r) * 2), false)
 		for par in [[1.0, Color(1.0, .45, .10, .80)], [.66, Color(1.0, .70, .25, .90)], [.34, Color(1.0, .95, .78)]]:
 			var h: float = 170.0 * par[0] * s
 			var w: float = 46.0 * par[0]
@@ -61,8 +72,8 @@ class Brasa extends Control:
 func inicio() -> void:
 	_limpa()
 	_v = VBoxContainer.new()
-	_v.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	_v.position = Vector2(150, size.y * .26 if size.y > 0 else 280)
+	_v.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_v.position = Vector2(150, get_viewport_rect().size.y * .17)
 	_v.custom_minimum_size.x = 460
 	_v.add_theme_constant_override("separation", 10)
 	add_child(_v)
@@ -104,6 +115,5 @@ func _teclas() -> void:
 func carregando() -> void:
 	_limpa()
 	var l := Estilo.titulo("Acendendo a candeia...", 34)
-	l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	l.position = Vector2(150, size.y - 160)
+	l.position = Vector2(150, get_viewport_rect().size.y - 160)
 	add_child(l)

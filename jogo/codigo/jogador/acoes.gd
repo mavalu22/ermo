@@ -779,8 +779,8 @@ static func _fogo(tam: float) -> GPUParticles3D:
 		_chama = ParticleProcessMaterial.new()
 		_chama.direction = Vector3.UP
 		_chama.spread = 14.0
-		_chama.initial_velocity_min = 3.0
-		_chama.initial_velocity_max = 6.0
+		_chama.initial_velocity_min = 4.5
+		_chama.initial_velocity_max = 8.5
 		_chama.gravity = Vector3(0, 3.0, 0)
 		_chama.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 		_chama.emission_sphere_radius = 0.7
@@ -792,15 +792,15 @@ static func _fogo(tam: float) -> GPUParticles3D:
 		ct.curve = c
 		_chama.scale_curve = ct
 		var g := Gradient.new()
-		g.set_color(0, Color(5.0, 3.0, 1.0, .9))
-		g.add_point(.45, Color(3.4, 1.0, .15, .7))
+		g.set_color(0, Color(1.7, .78, .18, .26))
+		g.add_point(.40, Color(1.5, .36, .05, .24))
 		g.set_color(g.get_point_count() - 1, Color(.5, .08, .02, 0))
 		var gt := GradientTexture1D.new()
 		gt.gradient = g
 		gt.use_hdr = true
 		_chama.color_ramp = gt
 		var q := QuadMesh.new()
-		q.size = Vector2(2.6, 2.6)
+		q.size = Vector2(1.55, 1.9)
 		var mt := StandardMaterial3D.new()
 		mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

@@ -13,6 +13,8 @@ var inverter := false
 var forca_do_tremor := 1.0
 var _longe := 3.9
 var _tremor := 0.0
+var _fala := Vector3.INF
+var espelho := false                        ## de frente para o rosto, na agua da cripta
 var _raio := PhysicsRayQueryParameters3D.new()
 
 func _ready() -> void:
@@ -40,11 +42,23 @@ func direita() -> Vector3:
 func seguir(dt: float) -> void:
 	if quem == null:
 		return
+	if espelho:
+		var r: float = quem.boneco.rotation.y
+		var f := Vector3(-sin(r), 0, -cos(r))
+		var de := quem.global_position + f * 1.75 + Vector3.UP * 1.50 + f.cross(Vector3.UP) * 0.46
+		camera.global_position = de
+		camera.look_at(quem.global_position + Vector3.UP * 1.42 + f.cross(Vector3.UP) * 0.46)
+		return
 	if InputMap.has_action("olhar_direita"):
 		giro -= Input.get_axis("olhar_esquerda", "olhar_direita") * dt * 2.8
 		altura = clampf(altura - Input.get_axis("olhar_cima", "olhar_baixo") * dt * 2.0, -1.25, 0.95)
 	var foco := quem.global_position + Vector3.UP * 1.55
 	var quer := distancia
+	if _fala != Vector3.INF:
+		var f := _fala - quem.global_position
+		quer = 3.0
+		giro = lerp_angle(giro, atan2(-f.x, -f.z) + 0.30, 1.0 - exp(-dt * 5.0))
+		altura = lerpf(altura, -0.06, 1.0 - exp(-dt * 5.0))
 	if is_instance_valid(alvo):
 		var d := alvo.global_position + Vector3.UP * 1.0 - foco
 		var plano := Vector2(d.x, d.z).length()
@@ -66,6 +80,10 @@ func seguir(dt: float) -> void:
 	_tremor = maxf(0.0, _tremor - dt * 2.4)
 	var t := Vector3(randf() - .5, randf() - .5, 0) * _tremor * _tremor * 0.35
 	camera.transform = Transform3D(b, ombro * (_longe / quer) + b.z * _longe + b * t)
+
+## Vira devagar para quem esta falando.
+func olhar_para(p: Vector3) -> void:
+	_fala = p
 
 ## Chamado uma vez ao comecar ou depois de teleporte.
 func assentar(olhando: float) -> void:

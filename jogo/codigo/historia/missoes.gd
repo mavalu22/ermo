@@ -56,13 +56,13 @@ func ir(id: String, passo: int) -> void:
 	limpar(id)
 	var m: Dictionary = de(id).lista()[id]
 	if passo >= FEITA:
-		jogo.hud.avisar(m.nome, "Concluída", 4.5)
+		jogo.hud.avisar(m.nome, "Concluída", 4.5, id)
 		jogo.som.tocar("missao")
 	elif nova:
-		jogo.hud.avisar(m.nome, m.passos.get(passo, ""), 5.0)
+		jogo.hud.avisar(m.nome, m.passos.get(passo, ""), 5.0, id)
 		jogo.som.tocar("anotar")
 	else:
-		jogo.hud.avisar(m.passos.get(passo, ""), m.nome, 4.2)
+		jogo.hud.avisar(m.passos.get(passo, ""), m.nome, 4.2, id)
 	if passo < FEITA:
 		de(id).preparar(id, passo)
 	else:

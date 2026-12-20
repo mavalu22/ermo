@@ -15,6 +15,8 @@ var _rastro := 0.0
 var _fogo: GPUParticles3D
 var _luz := OmniLight3D.new()
 var _relincho_azul := 0.0
+var _volta := Vector3.INF                   ## para onde galopa antes de investir de novo
+var _volta_ha := 0.0
 
 func _ready() -> void:
 	super()
@@ -23,8 +25,8 @@ func _ready() -> void:
 	var a := BoneAttachment3D.new()
 	a.bone_name = "pescoco"
 	b.esqueleto.add_child(a)
-	_fogo = Acoes._fogo(0.42)
-	_fogo.amount = 46
+	_fogo = Acoes._fogo(0.30)
+	_fogo.amount = 30
 	_fogo.position = Vector3(0, 0.44, 0.36)
 	a.add_child(_fogo)
 	_luz.light_color = Color("#ff8a3a")
@@ -41,17 +43,46 @@ func _serve(g: Dictionary) -> bool:
 	match g.nome:
 		"Galope Aceso":
 			return fase < 3
-		"Coice de Ferradura":               # so quem esta atras
-			var f := Vector3(-sin(boneco.rotation.y), 0, -cos(boneco.rotation.y))
-			return f.dot((_jog.global_position - global_position).normalized()) < -0.35
+		"Coice de Ferradura":
+			return fase < 3 or _atras()
 		"Relincho sem Boca":
 			return vida < vida_max * 0.9
 	return g.get("fase", 1) <= fase
+
+func _atras() -> bool:
+	var f := Vector3(-sin(boneco.rotation.y), 0, -cos(boneco.rotation.y))
+	return f.dot((_jog.global_position - global_position).normalized()) < -0.35
 
 func _escolher_golpe(longe: float) -> Dictionary:
 	if fase == 1 and _lampiao_aceso() >= 0 and _esperas.get("Galope Aceso", 0.0) <= 1.5:
 		return dados.golpes[0]
 	return super(longe)
+
+## Nas duas primeiras fases ela nao para na frente de ninguem: galopa em volta, abre distancia e volta correndo.
+func _aproximar(d: Vector3, longe: float) -> void:
+	if fase >= 3:
+		super(d, longe)
+		return
+	if _volta == Vector3.INF and longe < 9.0 and _esperas.get("Galope Aceso", 0.0) <= 0.3:
+		var a := atan2(-d.z, -d.x) + _sorte.randf_range(-1.1, 1.1)
+		_volta = casa.lerp(_jog.global_position, 0.7) + Vector3(cos(a), 0, sin(a)) * _sorte.randf_range(11.0, 15.0)
+		_volta_ha = 0.0
+	if _volta != Vector3.INF:
+		var v := _volta - global_position
+		v.y = 0
+		_volta_ha += get_physics_process_delta_time()
+		var g := _escolher_golpe(longe)
+		if g.get("nome", "") == "Coice de Ferradura" and _atras() and _pedir_vez():
+			_comecar(g)                     # quem corre atras leva o coice
+			return
+		if v.length() < 2.0 or _volta_ha > 2.2 or longe > 12.0:
+			_volta = Vector3.INF
+			_esperas["Galope Aceso"] = minf(_esperas.get("Galope Aceso", 0.0), 0.25)
+			return
+		_encarar(v)
+		_anda = v.normalized() * dados.corrida
+		return
+	super(d, longe)
 
 ## Indice do lampiao aceso mais proximo, ou -1.
 func _lampiao_aceso() -> int:
@@ -77,6 +108,9 @@ func _golpeando(d: Vector3, longe: float) -> void:
 			return
 		var t := boneco.tempos("coice")
 		var k := boneco.momento()
+		if k < t[1] * 0.7:                  # vira as ancas para quem esta perto: e esse o aviso
+			_rumo = atan2(d.x, d.z)
+			boneco.rotation.y = lerp_angle(boneco.rotation.y, _rumo, 0.12)
 		if k >= t[1] and k <= t[2] and not _bateu and longe < _golpe.alcance + raio and Vector3(-sin(boneco.rotation.y), 0, -cos(boneco.rotation.y)).dot(d.normalized()) < -0.2:
 			_bateu = true
 			_bater()
@@ -85,7 +119,16 @@ func _golpeando(d: Vector3, longe: float) -> void:
 		_relincho_azul = 1.0 if boneco.momento() < 0.6 else 0.0
 	super(d, longe)
 
+## Contra o jogador, passa dele uns metros e para; contra um lampiao, vai ate bater.
+func _investir(d: Vector3) -> void:
+	super(d)
+	if _alvo_da_corrida != Vector3.INF:
+		_investida.resta = d.length() + 3.0
+	else:
+		_investida.resta = minf(_golpe.investe, d.length() + 6.0)
+
 func _investindo(d: Vector3, longe: float, dt: float) -> void:
+	_volta = Vector3.INF
 	super(d, longe, dt)
 	_rastro -= dt
 	if fase == 2 and _rastro <= 0.0:
@@ -104,6 +147,7 @@ func _investindo(d: Vector3, longe: float, dt: float) -> void:
 				bateu_no_lampiao.emit(i)
 				_fim_da_corrida(false)
 				abrir(3.0)
+				efeitos.aplicar("Caido", 0.0, 5.0)
 				return
 
 func _tempo_passa(dt: float) -> void:

@@ -26,7 +26,7 @@ func aplicar(nome: String, valor := 0.0, duracao := -1.0) -> void:
 	var d: float = duracao if duracao > 0 else DURACAO[nome]
 	if nome == "Aberto" and duracao <= 0:
 		d = ABERTO[faixa]
-	elif faixa == "chefe" and nome not in ["Aberto", "Molhado"]:
+	elif faixa == "chefe" and nome not in ["Aberto", "Molhado", "Caido"]:    # cair no chao nao e efeito de estado
 		d *= 0.5
 	var novo := not tem(nome)
 	var antes: Dictionary = ativos.get(nome, {resta = 0.0, valor = 0.0})

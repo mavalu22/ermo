@@ -68,7 +68,8 @@ static func _classe(m: Menu) -> void:
 	v.add_child(Estilo.botao("Deixar onde está", m.fechar))
 
 static func _espelho(m: Menu) -> void:
-	var v := _cartao(m, 720)
+	var v := _cartao(m, 620)
+	(v.get_parent().get_parent() as Control).offset_left = -900   # o rosto fica a direita
 	var f := m.jogo.jog.ficha
 	v.add_child(Estilo.titulo("Na água parada", 36))
 	v.add_child(Estilo.nota("Corpo"))
@@ -76,6 +77,8 @@ static func _espelho(m: Menu) -> void:
 	v.add_child(l)
 	var refaz := func() -> void:
 		m.jogo._por_jogador(f, m.jogo.jog.mochila)
+		m.jogo.jog.maos_vazias = m.jogo.missoes.em("batismo") == 1
+		m.jogo.jog.vestir_arma()
 		m.refazer()
 	for i in 2:
 		l.add_child(_escolha("Primeiro" if i == 0 else "Segundo", int(f.feminino) == i, func() -> void:

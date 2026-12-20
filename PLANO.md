@@ -209,7 +209,19 @@ Cada etapa termina em algo jogável e em uma decisão de seguir ou ajustar.
 
 A meta é 16,7 ms, e nenhum quadro passou dela. O jogo usou 1,5 GB de memória e 1,3 GB de vídeo, com o mapa inteiro carregado a 2 m por ponto. Falta medir em placa mais fraca.
 
-Com personagem, criaturas, colisões e tela (`--medir_jogo`), o quadro típico foi de 5,0 ms correndo em Candelária, 3,5 ms na estrada dentro do Breu e 4,0 ms numa luta com seis. O pior quadro levou 16,5 ms.
+Com o jogo completo da primeira região rodando (`--medir_jogo`), o quadro típico foi de 4,6 ms correndo em Candelária, 3,1 ms na estrada dentro do Breu e 3,2 ms numa luta com seis. O pior quadro levou 12,1 ms.
+
+**Etapas 1 a 3 construídas em 20/12/2026.** A região dos Campos se joga da cripta ao fim. O critério da etapa 3 é gente, e não teste: falta alguém de fora jogar 1 hora sem ajuda.
+
+| O que os testes medem | Resultado |
+|---|---|
+| História completa, jogada por um roteiro automático | 8 principais, 12 secundárias, contrato e 6 encontros de estrada sem falha |
+| Grupo comum de 3 ou 4 | 3 a 30 s, sem mortes |
+| Arranca-Línguas (elite) | cerca de 25 a 50 s |
+| Porca, com 4 leitões presos | cerca de 40 a 70 s; derruba o Acendedor que luta só de perto |
+| Mula sem Cabeça | derruba sempre um jogador automático que erra um em cada quatro avisos e não usa comida, garrafada nem técnica |
+
+A Mula é o número que mais precisa de gente: se ficar dura demais, os ajustes estão em `jogo/codigo/criaturas/especies.gd`.
 
 A etapa 3 já é um jogo pequeno e completo. Se o projeto parar ali, ainda existe algo para mostrar.
 

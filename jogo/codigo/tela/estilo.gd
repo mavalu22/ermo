@@ -46,11 +46,26 @@ static func tema() -> Theme:
 	_tema = t
 	return t
 
+static var _letra: Font
+
+## Com algarismos alinhados: nos antigos desta fonte, 110 parece IIO.
 static func fonte_de_titulo() -> Font:
-	var f := SystemFont.new()
-	f.font_names = PackedStringArray(["Constantia", "Georgia", "serif"])
-	f.font_weight = 600
-	return f
+	if _letra == null:
+		var f := SystemFont.new()
+		f.font_names = PackedStringArray(["Constantia", "Georgia", "serif"])
+		f.font_weight = 600
+		var v := FontVariation.new()
+		v.base_font = f
+		v.opentype_features = {TextServerManager.get_primary_interface().name_to_tag("lnum"): 1}
+		_letra = v
+	return _letra
+
+## Numero com virgula.
+static func num(v: float, casas := 1) -> String:
+	return String.num(v, casas).replace(".", ",")
+
+static func distancia(m: float) -> String:
+	return "%d m" % roundi(m) if m < 1000.0 else num(m / 1000.0) + " km"
 
 static func titulo(texto: String, tam := 34) -> Label:
 	var l := Label.new()
@@ -66,6 +81,13 @@ static func nota(texto: String, cor := APAGADO, tam := 17) -> Label:
 	l.add_theme_font_size_override("font_size", tam)
 	l.add_theme_color_override("font_color", cor)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+## Uma linha so, que nao quebra.
+static func etiqueta(texto: String, cor := APAGADO, tam := 17) -> Label:
+	var l := nota(texto, cor, tam)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return l
 
 static func botao(texto: String, quando: Callable, ligado := true) -> Button:

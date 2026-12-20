@@ -291,4 +291,9 @@ func _mula() -> void:
 	certo("no fim ela para, e não cai", parou[0] and not u.morta and u.estado == Criatura.CENA)
 	certo("parada, não leva dano", u.receber({de = jog, tipo = "luz", dano = 99999.0}).dano == 0.0)
 	u.levantar()
+	var antes := jog.ficha.vida
+	u._golpe = u.dados.golpes[2]
+	jog.efeitos.limpar()
+	u._bater()
+	certo("o Relincho assombra e não fere", jog.efeitos.tem("Assombrado") and jog.ficha.vida == antes)
 	certo("sem o nome, levanta com 30%", absf(u.vida / u.vida_max - 0.30) < 0.001 and u.estado == Criatura.PERSEGUE)

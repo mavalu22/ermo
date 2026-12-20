@@ -37,6 +37,7 @@ var _fogo_perto: Fogos.Fogo
 var _sorte := RandomNumberGenerator.new()
 var _salvar_em := 300.0
 var _chocalhou_em := 0.0
+var _trouxa: Node3D
 var _estoque := {}                          ## loja|item -> [dia, quantos ja saiu]
 var _era_noite := false
 var _mare_em := 900.0
@@ -106,6 +107,7 @@ func _por_jogador(ficha: Ficha, m: Mochila = null) -> void:
 	if antes:
 		jog.global_position = antes.global_position
 		jog._rumo = antes._rumo
+		jog.boneco.rotation.y = antes._rumo
 		antes.queue_free()
 		moradores.jog = jog
 		achados.jog = jog
@@ -238,6 +240,7 @@ func _physics_process(dt: float) -> void:
 			_onde_estou()
 		_alforje()
 		_anel_de_chocalho()
+		_mostrar_trouxa()
 	if jog.comando.quer("montaria"):
 		_chamar_montaria(60.0)
 	if not jog.montado() and jog.estado == Jogador.LIVRE and jog.comando.quer("interagir"):
@@ -295,6 +298,12 @@ func pausar(sim: bool) -> void:
 	if is_inside_tree():
 		get_tree().paused = sim
 	jog.manda = conduz and not menu.visible
+	jog.conversando = menu.visible and menu.aba == "Conversa"
+	breu.parado = menu.visible
+	hud.visible = not menu.visible
+	camera.espelho = menu.visible and menu.aba == "Espelho"
+	if not menu.visible:
+		camera.olhar_para(Vector3.INF)
 	if menu.visible:
 		jog.comando.largar()
 
@@ -305,6 +314,8 @@ func convite() -> String:
 	var c := _rendido()
 	if c:
 		return "Poupar"
+	if _junto_da_trouxa():                  # vem antes de tudo: nada pode tampar o que se perdeu
+		return "Pegar a trouxa"
 	var p := pontos.mais_perto(jog.global_position)
 	if p:
 		return p.convite
@@ -316,8 +327,6 @@ func convite() -> String:
 	var a := achados.mais_perto(jog.global_position)
 	if a:
 		return achados.convite(a)
-	if not estado.trouxa.is_empty() and _da_trouxa().distance_to(jog.global_position) < 2.4:
-		return "Pegar a trouxa"
 	if montaria and montaria.visible and montaria.global_position.distance_to(jog.global_position) < 2.8:
 		return "Montar"
 	return _convite_do_fogo()
@@ -328,6 +337,12 @@ func _interagir() -> void:
 		c.poupar()
 		jog.ficha.vintens += 2 * c.nivel
 		hud.ganhou("vinténs", 2 * c.nivel)
+		return
+	if _junto_da_trouxa():
+		jog.ficha.vintens += int(estado.trouxa.vintens)
+		hud.ganhou("vinténs", int(estado.trouxa.vintens))
+		som.tocar("pegar")
+		estado.trouxa = {}
 		return
 	var p := pontos.mais_perto(jog.global_position)
 	if p:
@@ -344,14 +359,33 @@ func _interagir() -> void:
 	var a := achados.mais_perto(jog.global_position)
 	if a:
 		achados.pegar(a)
-	elif not estado.trouxa.is_empty() and _da_trouxa().distance_to(jog.global_position) < 2.4:
-		jog.ficha.vintens += int(estado.trouxa.vintens)
-		hud.ganhou("vinténs", int(estado.trouxa.vintens))
-		estado.trouxa = {}
 	elif montaria and montaria.visible and montaria.global_position.distance_to(jog.global_position) < 2.8:
 		jog.montar(montaria)
 	elif _fogo_perto:
 		_usar_fogo(_fogo_perto)
+
+## O pano amarrado que fica no lugar da morte, com uma brasa fraca para se achar no escuro.
+func _mostrar_trouxa() -> void:
+	if estado.trouxa.is_empty():
+		if _trouxa:
+			_trouxa.queue_free()
+			_trouxa = null
+		return
+	if _trouxa == null:
+		var o := Obra.new()
+		o.torno(Vector3.ZERO, [[.0, 0], [.20, .02], [.27, .14], [.22, .27], [.07, .35], [.05, .40], [.12, .50], [.0, .49]], 12, "pano", "c1")
+		_trouxa = o.erguer(Color("#a6663d"))
+		var l := OmniLight3D.new()
+		l.light_color = Color("#ffb45c")
+		l.omni_range = 4.0
+		l.light_energy = 1.2
+		l.position.y = 0.8
+		_trouxa.add_child(l)
+		add_child(_trouxa)
+	_trouxa.global_position = _da_trouxa()
+
+func _junto_da_trouxa() -> bool:
+	return not fechado and not estado.trouxa.is_empty() and _da_trouxa().distance_to(jog.global_position) < 2.4
 
 func _da_trouxa() -> Vector3:
 	return Vector3(estado.trouxa.onde[0], estado.trouxa.onde[1], estado.trouxa.onde[2])

@@ -10,7 +10,7 @@ const FOLEGO := Color("#86a844")
 const BRASA := Color("#e98a34")
 
 var jogo: Jogo
-var titulo := SystemFont.new()
+var titulo: Font = Estilo.fonte_de_titulo()
 var texto := SystemFont.new()
 var forte := SystemFont.new()
 var _atraso_vida := 1.0
@@ -34,14 +34,17 @@ var _vint := {v = -1, t = 99.0}
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	titulo.font_names = PackedStringArray(["Constantia", "Georgia", "serif"])
-	titulo.font_weight = 600
 	texto.font_names = PackedStringArray(["Segoe UI", "Noto Sans", "sans-serif"])
 	forte.font_names = texto.font_names
 	forte.font_weight = 650
 
-func avisar(t: String, menor := "", dura := 3.6) -> void:
-	_avisos.append({texto = t, menor = menor, t = 0.0, dura = dura})
+## `tema`: um aviso novo do mesmo assunto toma o lugar do que ainda esperava na fila.
+func avisar(t: String, menor := "", dura := 3.6, tema := "") -> void:
+	if tema:
+		_avisos = _avisos.filter(func(a: Dictionary) -> bool: return a.tema != tema)
+	while _avisos.size() > 2:
+		_avisos.remove_at(1)
+	_avisos.append({texto = t, menor = menor, t = 0.0, dura = dura, tema = tema})
 
 func ganhou(nome: String, q: int) -> void:
 	_ganhos.append({texto = nome + ("  +%d" % q if q > 0 else ""), t = 0.0})
@@ -91,7 +94,6 @@ func _process(dt: float) -> void:
 	if jogo and jogo.jog and jogo.jog.ficha.vintens != _vint.v:
 		_vint = {v = jogo.jog.ficha.vintens, t = 0.0}
 	_ganhos = _ganhos.filter(func(g: Dictionary) -> bool: return g.t < 4.0)
-	visible = jogo == null or not jogo.menu.visible or jogo.menu.aba == "Conversa"
 	for l in [_avisos, _numeros, _ganhos]:
 		for a: Dictionary in l:
 			a.t += dt
@@ -220,7 +222,7 @@ func _acoes(t: Vector2) -> void:
 	draw_arc(c, 33, 0, TAU, 40, Color(OURO, .85), 2.0, true)
 	_icone(c + Vector2(0, 3), {"vaqueiro": "Laço", "mateiro": "Abafar", "acendedor": "Pavio"}.get(f.classe, ""), 1.0 if ac.recargas.get("Laço", 0.0) <= 0.0 else 0.38)
 	_recarga(c, ac.recargas.get("Laço", 0.0), 8.0, 30.0)
-	_escreve(forte, c + Vector2(-27, -20), "F", 15, OURO)
+	_escreve(forte, c + Vector2(0, -39), "F", 15, OURO, HORIZONTAL_ALIGNMENT_CENTER, 30)
 	if f.classe == "acendedor":
 		_escreve(forte, c + Vector2(26, 26), "%d/3" % Zonas.de("pavio").size(), 14, CREME, HORIZONTAL_ALIGNMENT_RIGHT, 40)
 	var r := Vector2(x + (n + 1) * 74 + 30, y)
@@ -431,7 +433,10 @@ func _bussola(t: Vector2) -> void:
 	var pos := jogo.jog.global_position
 	for par in [["N", 0.0], ["O", PI / 2], ["S", PI], ["L", -PI / 2]]:
 		_marca(meio, w, y, g, par[1], par[0], 20 if par[0] == "N" else 16, Color(CREME, .95 if par[0] == "N" else .7))
-	for m: Dictionary in jogo.marcas_da_bussola():
+	var ocupado: Array = []                 # nomes que ja tem lugar: a missao escolhe primeiro
+	var marcas := jogo.marcas_da_bussola()
+	marcas.reverse()
+	for m: Dictionary in marcas:
 		var d: Vector3 = m.onde - pos
 		var q := angle_difference(g, atan2(-d.x, -d.z))
 		if absf(q) > 1.0:
@@ -449,7 +454,10 @@ func _bussola(t: Vector2) -> void:
 		else:
 			draw_polygon([p + Vector2(-8, 6), p + Vector2(-8, -2), p + Vector2(0, -9), p + Vector2(8, -2), p + Vector2(8, 6)], [Color(CREME, a)])
 		var l := Vector2(d.x, d.z).length()
-		_escreve(forte, p + Vector2(0, 32), m.nome + ("  %d m" % roundi(l) if l < 1000 else "  %.1f km" % (l / 1000.0)), 14, Color(CREME, a * .92), HORIZONTAL_ALIGNMENT_CENTER, 260)
+		if ocupado.any(func(o: float) -> bool: return absf(o - p.x) < 150.0):
+			continue
+		ocupado.append(p.x)
+		_escreve(forte, p + Vector2(0, 32), m.nome + "  " + Estilo.distancia(l), 14, Color(CREME, a * .92), HORIZONTAL_ALIGNMENT_CENTER, 260)
 
 func _marca(meio: float, w: float, y: float, giro: float, para: float, s: String, tam: int, cor: Color) -> void:
 	var q := angle_difference(giro, para)
@@ -475,7 +483,7 @@ func _alvo(t: Vector2) -> void:
 	var a := jogo.jog.alvo
 	if is_instance_valid(o_chefe) and not o_chefe.morta:
 		var w := 760.0
-		var y := t.y - 190.0
+		var y := t.y - 232.0
 		_escreve(titulo, Vector2(t.x * .5, y - 12), o_chefe.dados.nome, 28, CREME, HORIZONTAL_ALIGNMENT_CENTER, 800)
 		_barra(Vector2((t.x - w) * .5, y), Vector2(w, 14), o_chefe.vida / o_chefe.vida_max, VIDA, 1.0)
 		_barra(Vector2((t.x - w) * .5, y + 20), Vector2(w, 5), o_chefe.postura / o_chefe.postura_max, OURO, 1.0)

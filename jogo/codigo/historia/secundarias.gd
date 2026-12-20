@@ -5,29 +5,29 @@ extends Caderno
 const CAMPO_DE_ROSALVO := 228
 const CAVERNA_DO_ARRANCA := 38
 const LISTA := {
-	"bigorna": {nome = "Bigorna Fria", tipo = "retorno", vila = "Pouso do Tropeiro", passos = {
+	"bigorna": {fim = "A bigorna voltou para Zefa, e o Pouso vai ter ferreira.", nome = "Bigorna Fria", tipo = "retorno", vila = "Pouso do Tropeiro", passos = {
 		1: "A bigorna de Pouso do Tropeiro está no acampamento de Rosalvo Trinca.", 2: "Leve a bigorna a Zefa Mourão."}},
-	"gado": {nome = "Gado na Luz", tipo = "retorno", vila = "Curral Velho", passos = {
+	"gado": {fim = "Os cinco bois estão no curral da beira de Curral Velho.", nome = "Gado na Luz", tipo = "retorno", vila = "Curral Velho", passos = {
 		1: "Ache o gado estourado e leve-o até o curral, na beira de Curral Velho. Ele segue a luz da candeia.", 2: "Conte a Nhô Quim que o gado voltou."}},
-	"roca": {nome = "De Quem É a Roça", tipo = "retorno", vila = "Três Porteiras", passos = {
+	"roca": {fim = "As divisas de Três Porteiras estão decididas.", nome = "De Quem É a Roça", tipo = "retorno", vila = "Três Porteiras", passos = {
 		1: "Ache, com Revelar, os marcos de divisa em volta de Três Porteiras.", 2: "Decida com Maria Preá de quem é a roça."}},
-	"panela": {nome = "Primeira Panela", tipo = "retorno", vila = "Arraial do Pequi", passos = {
+	"panela": {fim = "O cheiro de pequi abriu as portas de Arraial.", nome = "Primeira Panela", tipo = "retorno", vila = "Arraial do Pequi", passos = {
 		1: "Acenda o fogo de praça de Arraial do Pequi e junte 3 Pequi.", 2: "Cozinhe no fogo da praça e tire a panela na hora certa.", 3: "Conte a Dita Carmo."}},
-	"mesa": {nome = "Mesa Posta", tipo = "retorno", vila = "Boa Esperança", passos = {
+	"mesa": {fim = "O guardanapo de Tereza está com Belinha.", nome = "Mesa Posta", tipo = "retorno", vila = "Boa Esperança", passos = {
 		1: "Procure, em Boa Esperança, a casa da mãe de Belinha. A mesa ficou posta.", 2: "Vá ao poço de Boa Esperança.", 3: "Conte a Belinha."}},
-	"hora": {nome = "Hora Errada", tipo = "mistério", passos = {
+	"hora": {fim = "O relógio da câmara tem explicação.", nome = "Hora Errada", tipo = "mistério", passos = {
 		1: "Suba à torre do relógio de noite.", 2: "Resolva o que fazer com o fogo do sino.", 3: "Conte a Tibúrcio."}},
-	"azeite": {nome = "Azeite de Primeira", tipo = "ofício", passos = {
+	"azeite": {fim = "Você sabe prensar óleo de mamona.", nome = "Azeite de Primeira", tipo = "ofício", passos = {
 		1: "Colha 3 Mamona à beira da estrada.", 2: "Prense um frasco na Prensa de Ambrósio.", 3: "Mostre o frasco a Ambrósio."}},
-	"cancela": {nome = "Cancela", tipo = "facção", passos = {
+	"cancela": {fim = "A cancela da Estrada Real está resolvida, e alguém não gostou.", nome = "Cancela", tipo = "facção", passos = {
 		1: "Ponha a cancela na saída da Estrada Real. Quina quer uma palavra antes.", 2: "Conte a Quitéria."}},
-	"lampioes": {nome = "Rua dos Lampiões", tipo = "classe", passos = {
+	"lampioes": {fim = "Os doze lampiões arderam, e a maré passou por fora.", nome = "Rua dos Lampiões", tipo = "classe", passos = {
 		1: "Acenda os doze lampiões da rua da matriz antes da maré.", 2: "Fale com Irmão Malaquias."}},
-	"sanfona": {nome = "Oito Baixos", tipo = "gente", passos = {
+	"sanfona": {fim = "A sanfona de oito baixos voltou para casa.", nome = "Oito Baixos", tipo = "gente", passos = {
 		1: "Procure em Curral Velho a sanfona do marido de Lica.", 2: "Leve a sanfona a Lica."}},
-	"lingua": {nome = "Língua de Boi", tipo = "mistério", passos = {
+	"lingua": {fim = "O gado amanhece inteiro outra vez.", nome = "Língua de Boi", tipo = "mistério", passos = {
 		1: "Peça a Dita Carmo um boi de pano.", 2: "De noite, deixe a isca na boca da caverna perto de Três Porteiras.", 3: "Vença o Arranca-Línguas.", 4: "Conte a Nhô Quim."}},
-	"trinca": {nome = "Trinca de Paus", tipo = "gente", passos = {
+	"trinca": {fim = "Quitéria respondeu ao pedido de Rosalvo.", nome = "Trinca de Paus", tipo = "gente", passos = {
 		1: "Leve a Quitéria Lobo o pedido de Rosalvo.", 2: "Leve a resposta a Rosalvo, no acampamento."}},
 }
 
@@ -123,9 +123,7 @@ func _erguer_curral() -> void:
 	m.pontos.por("mundo.curral", c, "", Callable(), o.erguer())
 
 func _saida_da_cidade() -> Vector3:
-	var c := vila("Candelária")
-	var l := lugar(Principais.CAPELINHA)
-	return no_chao(c.lerp(l, 0.40))
+	return no_chao(Trilha.a_metros(Trilha.caminho(vila("Candelária"), lugar(Principais.CAPELINHA)), 340.0))
 
 ## Depois de feita, a missao de retorno ainda lembra o que falta para a vila encher.
 func depois_de_feita(id: String) -> String:
@@ -187,7 +185,8 @@ func preparar(id: String, passo: int) -> void:
 
 # ---------------------------------------------------------------- Bigorna Fria e Trinca de Paus
 func _chega_no_campo() -> void:
-	var p := no_chao(lugar(CAMPO_DE_ROSALVO) + Vector3(3, 0, 2))
+	var d := lugar(CAMPO_DE_ROSALVO) - jog().global_position
+	var p := no_chao(jog().global_position + Vector3(d.x, 0, d.z).normalized() * 4.5)
 	m.ator("Rosalvo Trinca", p, atan2(p.x - jog().global_position.x, p.z - jog().global_position.z))
 	m.dizer("Rosalvo Trinca", ["Alto lá. Candeia bonita. Dá para ver de longe, sabia?", "Se veio pela bigorna, ela tem preço. Se veio por outra coisa, também."], Callable(), [
 		["Pago o resgate: 60 vinténs.", _pagar_rosalvo, true], ["Vou levar sem pagar.", _lutar_rosalvo, true], ["Volto depois.", func() -> void:
@@ -453,7 +452,11 @@ func _erguer_cancela() -> void:
 		o.caixa(Vector3(x, -.2, 0), Vector3(.28, 1.7, .28), "tabua", "madeira")
 	o.caixa(Vector3(1.3, 1.0, 0), Vector3(4.2, .14, .14), "tabua", "vermelho", false, .0)
 	o.caixa(Vector3(-3.4, 1.5, .3), Vector3(.9, .5, .06), "tabua", "creme", false)
-	m.pontos.por("mundo.cancela", _saida_da_cidade(), "", Callable(), o.erguer())
+	var rota := Trilha.caminho(vila("Candelária"), lugar(Principais.CAPELINHA))
+	var d := Trilha.a_metros(rota, 345.0) - Trilha.a_metros(rota, 335.0)
+	var no := o.erguer()
+	no.rotation.y = atan2(-d.z, d.x) + PI / 2   # atravessada na estrada
+	m.pontos.por("mundo.cancela", _saida_da_cidade(), "", Callable(), no)
 
 # ---------------------------------------------------------------- tempo e acontecimentos
 func passar(dt: float) -> void:

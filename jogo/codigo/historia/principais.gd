@@ -73,7 +73,7 @@ func _abrir_investigacao() -> void:
 func onde(id: String, passo: int) -> Vector3:
 	match id:
 		"legua":
-			return [Vector3.INF, gente("Anselmo Brandão"), gente("Ambrósio Tosta") if not e().marcas.has("ganhou_oleo") else gente("Lica Prates"), lume().onde, lume().onde, gente("Anselmo Brandão")][passo]
+			return [Vector3.INF, gente("Anselmo Brandão"), gente("Ambrósio Tosta") if not e().marcas.has("ganhou_oleo") else gente("Lica Prates"), Trilha.adiante(Trilha.caminho(vila("Candelária"), lume().onde), jog().global_position), lume().onde, gente("Anselmo Brandão")][passo]
 		"linha":
 			return gente("Quina Barreto") if passo < 3 else vila("Pouso do Tropeiro")
 		"cangalha":
@@ -140,6 +140,8 @@ func _batismo(passo: int) -> void:
 	match passo:
 		1:
 			jogo().entrar_em(_interior.entrada, 0.0)
+			jog().maos_vazias = true
+			jog().vestir_arma()
 			for i in 6:
 				var n: Array = Interior.NICHOS[i]
 				if i < 3:
@@ -196,11 +198,12 @@ func _legua(passo: int) -> void:
 			_chamar_belinha()
 			var c := vila("Candelária")
 			var l := lume().onde
-			var saida := c.lerp(l, 0.46)
-			m.gatilho("legua.portao", saida, 70.0, func() -> void:
+			var rota := Trilha.caminho(c, l)
+			var total := Trilha.comprimento(rota)
+			m.gatilho("legua.portao", Trilha.a_metros(rota, 400.0), 60.0, func() -> void:
 				jogo().hud.fala("Belinha Souto", "Daqui para a frente não tem mais lampião. Se o óleo chiar, use o frasco.")
-				jogo().nascer("vulto", no_chao(c.lerp(l, 0.56)), 2, 5.0))
-			m.gatilho("legua.some", c.lerp(l, 0.72), 70.0, func() -> void:
+				jogo().nascer("vulto", no_chao(Trilha.a_metros(rota, 470.0)), 2, 5.0))
+			m.gatilho("legua.some", Trilha.a_metros(rota, total * 0.62), 60.0, func() -> void:
 				jogo().hud.fala("Belinha Souto", "Cadê a estrada? Estava aqui. Estava aqui agora mesmo. Para que lado fica a cidade?")
 				jogo().hud.lembrar("Revelar mostra as pedras da estrada debaixo do capim."))
 			m.gatilho("legua.perto", l, 75.0, func() -> void: m.ir("legua", 4))
@@ -552,7 +555,9 @@ func _perguntar(nome: String) -> void:
 
 func _mulher_de_capuz() -> void:
 	var c := _marco()
-	m.ator("Uma mulher de capuz", no_chao(c + Vector3(2.2, 0, 1.4)), atan2(2.2, 1.4))
+	var d := jog().global_position - c
+	d.y = 0
+	m.ator("Uma mulher de capuz", no_chao(c + d.normalized().rotated(Vector3.UP, 0.45) * 5.2), 0.0)
 	m.dizer("Uma mulher de capuz", ["Inácia."], func() -> void:
 		jogo().hud.avisar("Ela disse o nome", "E foi embora antes que você chegasse perto", 5.0)
 		m.acoes_depois(1.2, func() -> void: m.sai("Uma mulher de capuz")))

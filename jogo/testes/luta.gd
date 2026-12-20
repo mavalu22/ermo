@@ -102,6 +102,7 @@ func _pesado_abre() -> void:
 	var v := c.vida
 	jog.comando.pedir("leve")
 	await _quadros(45)
+	certo("o golpe que aproveita a abertura nao abre outra", not c.efeitos.tem("Aberto") and c.postura > 30.0, "postura %.0f" % c.postura)
 	certo("golpe em alvo aberto vale 2,5", absf((v - c.vida) - jog.ficha.dano(1.0) * 2.5) < 1.0, "%.1f" % (v - c.vida))
 
 func _carregado() -> void:

@@ -32,6 +32,17 @@ func _ready() -> void:
 		set_process(false)
 		add_child(_camada)
 		_titulo()
+		if args.has("foto_titulo"):
+			for i in 40:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(args.foto_titulo, .9)
+			get_tree().quit()
+		if args.has("teclado"):
+			var k := Teclado.new()
+			k.process_mode = Node.PROCESS_MODE_ALWAYS
+			add_child(k)
+			k.comecar(self)
 		return
 	mundo = Mundo.new()
 	add_child(mundo)

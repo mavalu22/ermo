@@ -7,7 +7,7 @@ static var vida_mult := 1.0                 ## muda com a dificuldade
 
 ## golpes: gesto, distancia em que comeca, alcance, arco em graus, forte ou rapido, tipo, agarrao, quanto avanca, espera ate repetir.
 ## `investe` e `vel`: depois do gesto, corre essa distancia em linha. `minimo`: mais perto que isso, nao usa.
-## O alcance conta a partir da beirada do corpo.
+## O alcance conta a partir da beirada do corpo. `so_efeito`: nao tira vida, so deixa o efeito.
 const LISTA := {
 	"sem_nome": {nome = "Sem-Nome", faixa = "comum", natureza = "esquecido", modelo = "sem_nome", cores = ["#8f8d88", "#6d6b66"], passo = 1.35, corrida = 2.1, raio = 0.35,
 		fraco = ["luz", "fogo"], resiste = ["breu", "frio"], guarda = "nada", arma = "",
@@ -71,9 +71,9 @@ const LISTA := {
 	"mula": {nome = "Mula sem Cabeça", faixa = "grande", natureza = "assombro", modelo = "mula", cores = ["#3b2b22", "#241b17", "#3b2b22"], passo = 2.4, corrida = 8.0, raio = 0.6, altura = 1.9, jeito = "mula", para = 2.4,
 		fraco = ["luz", "frio"], resiste = ["fogo", "breu"], guarda = "nada", arma = "",
 		golpes = [
-			{nome = "Galope Aceso", gesto = "raspar", perto = 40.0, minimo = 4.0, alcance = 1.0, arco = 360, forte = true, tipo = "impacto", avanco = 0.0, espera = 5.0, investe = 34.0, vel = 14.0, recupera = 1.0},
-			{nome = "Coice de Ferradura", gesto = "coice", perto = 2.6, alcance = 2.0, arco = 360, forte = true, tipo = "impacto", avanco = 0.0, espera = 4.0},
-			{nome = "Relincho sem Boca", gesto = "relinchar", perto = 8.0, alcance = 7.4, arco = 360, forte = false, tipo = "breu", avanco = 0.0, espera = 14.0, deixa = ["Assombrado"]},
+			{nome = "Galope Aceso", gesto = "raspar", perto = 40.0, minimo = 4.0, alcance = 1.0, arco = 360, forte = true, tipo = "impacto", avanco = 0.0, espera = 9.0, investe = 17.0, vel = 14.0, recupera = 2.8},
+			{nome = "Coice de Ferradura", gesto = "coice", perto = 2.6, alcance = 1.8, arco = 360, forte = true, tipo = "impacto", avanco = 0.0, espera = 12.0},
+			{nome = "Relincho sem Boca", gesto = "relinchar", perto = 8.0, alcance = 7.4, arco = 360, forte = false, tipo = "breu", avanco = 0.0, espera = 14.0, deixa = ["Assombrado"], so_efeito = true},
 			{nome = "Empinar e Cair", gesto = "empinar", perto = 4.6, alcance = 5.4, arco = 360, forte = true, tipo = "impacto", avanco = 1.6, espera = 4.5, fase = 3}]},
 }
 

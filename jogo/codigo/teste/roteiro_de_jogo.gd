@@ -62,7 +62,7 @@ func medir(j: Jogo, saida: String) -> void:
 	jog.comando.correr = false
 	jogo._limpar_criaturas()
 	jogo.nascer("sem_nome", jog.global_position, 6, 5.0)
-	jog.ficha.vida = 1e6
+	Jogador.dano_da_vida = 0.0
 	r.append(await _cronometrar("Luta com seis, no Breu", 12.0, func(_t: float) -> void: if jog.ficha.folego > 30.0: jog.comando.pedir("leve")))
 	var f := FileAccess.open(saida, FileAccess.WRITE)
 	f.store_string(JSON.stringify(r))

@@ -431,6 +431,12 @@ func _alcanca(d: Vector3, longe: float) -> bool:
 	return longe <= _golpe.alcance + raio and (_golpe.arco >= 360 or absf(rad_to_deg(f.angle_to(Vector2(d.x, d.z)))) <= _golpe.arco * 0.5)
 
 func _bater() -> String:
+	if _golpe.get("so_efeito", false):
+		if _jog.estado == Jogador.ESQUIVA:
+			return "esquivou"
+		for e: String in _golpe.deixa:
+			_jog.efeitos.aplicar(e)
+		return "efeito"
 	var r := _jog.receber({de = self, dano = dano_do_golpe(_golpe), tipo = _golpe.tipo, forte = _golpe.forte, agarrao = _golpe.get("agarrao", false), nome = _golpe.nome})
 	if r == "acertou":
 		for e: String in _golpe.get("deixa", []):
@@ -494,7 +500,8 @@ func receber(g: Dictionary) -> Dictionary:
 		if estado != ABERTA:
 			boneco.tocar("aparar")
 		return {dano = 0.0, critico = false, bloqueou = true}
-	if efeitos.tem("Aberto"):
+	var aproveitou := efeitos.tem("Aberto")
+	if aproveitou:
 		mult *= 2.5
 		critico = true
 		efeitos.tirar("Aberto")
@@ -518,7 +525,10 @@ func receber(g: Dictionary) -> Dictionary:
 	if vida <= 0.0:
 		_vida_acabou()
 		return {dano = d, critico = critico}
-	perder_postura(g.get("postura", 0.0), de)
+	if aproveitou:                          # o golpe que aproveita a abertura nao abre outra
+		postura = postura_max
+	else:
+		perder_postura(g.get("postura", 0.0), de)
 	acordar()
 	_reagir(g, de)
 	_quer_fugir()

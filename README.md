@@ -4,9 +4,13 @@ RPG de mundo aberto em terceira pessoa, para PC, com paisagens, cidades e criatu
 
 Uma escuridão chamada **Breu** cobriu o Ermo, e onde nenhum fogo fica aceso o mundo é esquecido. Você carrega a última candeia que não apaga e sai para reacender os oito Grandes Lumes.
 
-![Praça de Candelária](planejamento/imagens/candelaria-dia.jpg)
+![A Mula sem Cabeça](planejamento/imagens/jogo-mula.jpg)
 
-**Situação:** em construção. O mundo já roda no Godot; personagem, combate e missões vêm a seguir.
+**Situação:** a primeira região, Campos do Lume Velho, está jogável do começo ao fim: 3 classes, 8 missões principais, 12 secundárias, 5 vilas para reerguer, 11 criaturas, 2 chefes, contratos, lojas, ofícios, som e salvamento. As outras sete regiões já existem como paisagem, mas ainda não têm missões, criaturas próprias nem chefes.
+
+| | |
+|---|---|
+| ![A cripta](planejamento/imagens/jogo-cripta.jpg) | ![O mapa](planejamento/imagens/jogo-mapa.jpg) |
 
 ## O que há aqui
 
@@ -21,7 +25,16 @@ Uma escuridão chamada **Breu** cobriu o Ermo, e onde nenhum fogo fica aceso o m
 
 ## Abrir o jogo
 
-Precisa de Godot 4.8, Node 20 e Microsoft Edge. Na primeira vez, rode `GD=/caminho/do/godot ferramentas/gerar.sh` no Git Bash e depois abra a pasta `jogo` no Godot.
+Precisa de Godot 4.8, Node 20 e Microsoft Edge. Na primeira vez, rode `GD=/caminho/do/godot ferramentas/gerar.sh` no Git Bash (cerca de 4 minutos) e depois abra a pasta `jogo` no Godot e aperte F5, ou rode `godot --path jogo`.
+
+As teclas estão no menu **Teclas** da tela de título. Também funciona com controle.
+
+## Testar
+
+| Comando | O que faz |
+|---|---|
+| `ferramentas/testar.sh` | Regras, itens, lutas, ações, criaturas, equilíbrio, caminhos e o começo do jogo só com teclado |
+| `ferramentas/historia.sh` | Joga a história inteira sozinho, da cripta ao dia seguinte, em menos de 1 minuto |
 
 ## Ver a maquete
 

@@ -99,6 +99,11 @@ func _draw() -> void:
 		_nome(p + Vector2(0, -18), m.nome, 17, Estilo.OURO)
 	if e.marcas.has("marca_x"):
 		var m := Vector2(e.marcas.marca_x, e.marcas.marca_z)
+		var rota := PackedVector2Array()
+		for q in _rota(m):
+			rota.append(_tela(q))
+		draw_polyline(rota, Color(0.1, 0.06, 0.04, .7), 6.0, true)
+		draw_polyline(rota, Color("#ff9d6a"), 2.5, true)
 		draw_circle(_tela(m), 6, Color("#e0533a"))
 		_nome(_tela(m) + Vector2(0, -12), _conta_da_ida(m), 16, Color("#ffb59a"))
 	if not e.trouxa.is_empty():
@@ -124,12 +129,21 @@ func _nome(p: Vector2, t: String, tam: int, cor: Color) -> void:
 	draw_string_outline(_titulo, p - Vector2(w * .5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 6, Color("#1b1714"))
 	draw_string(_titulo, p - Vector2(w * .5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, cor)
 
-## Distancia em linha reta e o oleo que a ida pede, passo a passo pelos graus do caminho.
-func _conta_da_ida(m: Vector2) -> String:
+## Pela estrada, se ela nao der volta demais; senao, direto.
+func _rota(m: Vector2) -> PackedVector2Array:
 	var de := Vector2(jogo.jog.global_position.x, jogo.jog.global_position.z)
-	var d := de.distance_to(m)
+	var l := Trilha.caminho(Vector3(de.x, 0, de.y), Vector3(m.x, 0, m.y))
+	return l if Trilha.comprimento(l) < de.distance_to(m) * 1.8 + 250.0 else PackedVector2Array([de, m])
+
+## O comprimento da ida e o oleo que ela pede, passo a passo pelos graus do caminho.
+func _conta_da_ida(m: Vector2) -> String:
+	var l := _rota(m)
+	var d := Trilha.comprimento(l)
 	var oleo := 0.0
 	var n := clampi(int(d / 60.0), 1, 200)
 	for i in n:
-		oleo += Graus.OLEO_POR_MINUTO[Graus.em(de.lerp(m, (i + .5) / n), jogo.estado)] / 60.0 * (d / n / Jogador.CORRER)
-	return "%.1f km, %d medidas de óleo" % [d / 1000.0, ceili(oleo)]
+		oleo += Graus.OLEO_POR_MINUTO[Graus.em(_plano(Trilha.a_metros(l, d * (i + .5) / n)), jogo.estado)] / 60.0 * (d / n / Jogador.CORRER)
+	return "%s, %d medidas de óleo" % [Estilo.distancia(d), ceili(oleo)]
+
+static func _plano(p: Vector3) -> Vector2:
+	return Vector2(p.x, p.z)

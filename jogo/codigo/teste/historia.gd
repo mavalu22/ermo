@@ -59,7 +59,9 @@ func _ate(cond: Callable, seg: float) -> bool:
 func _foto(nome: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	for i in 20:
+	if not is_instance_valid(jog().alvo) and not jogo.menu.visible:
+		jogo.camera.altura = -0.12
+	for i in 40:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [pasta, nome], .9)
@@ -172,7 +174,7 @@ func _luta(seg: float, ajuda := 1.0) -> bool:
 			g.comando.pedir("leve")
 		if g.ficha.vida < g.ficha.vida_max() * .45 and g.ficha.goles > 0:
 			g.comando.pedir("cabaca")
-		if ajuda > 1.0 and g.ficha.vida < g.ficha.vida_max() * .4:
+		if ajuda > 1.0 and g.ficha.vida < g.ficha.vida_max() * (.4 if ajuda < 3.0 else .75):
 			g.ficha.vida = g.ficha.vida_max()
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
@@ -205,16 +207,21 @@ func _acende_lume(i: int) -> void:
 			return
 
 func _acende(f: Fogos.Fogo) -> void:
-	jog().ficha.oleo = jog().ficha.reservatorio()
-	jogo.por_em(f.onde.x + 3.5, f.onde.z, PI / 2)
-	await _q(60)
-	await _luta(70.0, 2.0)
-	jog().ficha.oleo = jog().ficha.reservatorio()
-	jogo.por_em(f.onde.x + 2.0, f.onde.z, PI / 2)
-	await _q(40)
-	certo("convite para acender %s" % str(f.id), jogo.convite().begins_with("Acender"), jogo.convite())
-	jog().comando.pedir("interagir")
-	await _q(20)
+	for vez in 5:                           # pode vir mais gente do escuro: limpa e tenta de novo
+		jog().ficha.oleo = jog().ficha.reservatorio()
+		jogo.por_em(f.onde.x + 3.5, f.onde.z, PI / 2)
+		await _q(60)
+		await _luta(70.0, 2.0)
+		jog().ficha.oleo = jog().ficha.reservatorio()
+		jogo.por_em(f.onde.x + 2.0, f.onde.z, PI / 2)
+		await _ate(func() -> bool: return jogo.convite().begins_with("Acender"), 3.0)
+		if not jogo.convite().begins_with("Acender"):
+			print("     %s ainda não: '%s', estado %d" % [str(f.id), jogo.convite(), jog().estado])
+			continue
+		jog().comando.pedir("interagir")
+		await _q(20)
+		if f.aceso:
+			break
 	certo("acendeu %s" % str(f.id), f.aceso)
 	await _responde([])
 
@@ -264,6 +271,7 @@ func _ja_fez(cap: int) -> void:
 		jogo.estado.marcas["anistia"] = true
 		_cresce(6)
 	await _q(20)
+	jogo.hud._avisos.clear()
 
 # ---------------------------------------------------------------- 1 e 2
 func _abertura() -> void:
@@ -313,13 +321,17 @@ func _legua() -> void:
 	var l := (m().cadernos[0] as Principais).lume().onde
 	var c := Caderno.vila("Candelária")
 	jog().ficha.oleo = 80
-	var meio := c.lerp(l, 0.46)
-	jogo.por_em(meio.x, meio.z, atan2(-(l.x - c.x), -(l.z - c.z)))
+	var rota := Trilha.caminho(c, l)
+	print("     a primeira legua tem %.0f m" % Trilha.comprimento(rota))
+	var meio := Trilha.a_metros(rota, 400.0)
+	var adiante := Trilha.a_metros(rota, 440.0)
+	var rumo := atan2(-(adiante.x - meio.x), -(adiante.z - meio.z))
+	jogo.por_em(meio.x, meio.z, rumo)
 	await _q(40)
 	certo("está no Breu", jogo.breu.grau > 0, jogo.breu.grau)
 	var perto: bool = await _ate(func() -> bool: return get_tree().get_nodes_in_group("criaturas").any(func(x: Criatura) -> bool: return x.especie == "vulto"), 4.0)
 	certo("dois Vultos na saída", perto)
-	jogo.camera.giro = atan2(-(l.x - c.x), -(l.z - c.z))
+	jogo.camera.giro = rumo
 	await _foto("08-breu-com-belinha")
 	await _luta(60.0, 2.0)
 	_cresce(2)
@@ -391,7 +403,7 @@ func _vilas() -> void:
 	await _fala("Zefa Mourão", ["a sua forja"])
 	jog().ficha.vintens = 300
 	var c := Caderno.lugar(Secundarias.CAMPO_DE_ROSALVO)
-	jogo.por_em(c.x + 8, c.z, PI / 2)
+	jogo.por_em(c.x + 22, c.z, PI / 2)
 	await _q(40)
 	certo("Rosalvo fala", jogo.menu.visible and jogo.menu._modo == "Rosalvo Trinca")
 	await _foto("13-rosalvo")
@@ -569,14 +581,38 @@ func _galope() -> void:
 	jogo.por_em(c.x + 6, c.z, PI / 2)
 	await _q(60)
 	certo("a Mula veio", is_instance_valid(p._mula) and m().em("galope") == 2)
+	p._mula.set_physics_process(false)
+	p._mula.global_position = no(jog().global_position + Vector3(-6.5, 0, 1.5))
+	p._mula.boneco.rotation.y = -PI / 2 - 0.5
+	jogo.camera.giro = atan2(6.5, -1.5)
 	await _foto("20-mula")
+	p._mula.set_physics_process(true)
 	jog().ficha.oleo = 100
 	await _usa("galope.lampiao0")
 	var bateu: bool = await _ate(func() -> bool:
 		jog().ficha.vida = jog().ficha.vida_max()
 		return p._mula.lampioes[0].gasto, 25.0)
 	certo("ela bate no lampião aceso", bateu)
-	await _luta(420.0, 2.0)
+	# cai uma vez de proposito: quem perde para um chefe tem de conseguir voltar e tentar de novo
+	jog().ficha.vintens = 200
+	jog()._ferir(1e6)
+	await _q(280)
+	certo("morreu, e acordou no último fogo", jog().estado == Jogador.LIVRE and jog().ficha.vida == jog().ficha.vida_max() and jog().global_position.distance_to(c) > 60.0, [jog().estado, jog().ficha.vida])
+	certo("metade dos vinténs ficou na trouxa", jog().ficha.vintens == 100 and int(jogo.estado.trouxa.get("vintens", 0)) == 100, [jog().ficha.vintens, jogo.estado.trouxa])
+	certo("a Mula foi embora e a missão espera", not is_instance_valid(p._mula) and m().em("galope") == 1, m().em("galope"))
+	_noite()
+	jogo.por_em(jogo.estado.trouxa.onde[0] + 1.0, jogo.estado.trouxa.onde[2], PI / 2)
+	await _q(30)
+	certo("a Mula volta quando você volta", is_instance_valid(p._mula) and m().em("galope") == 2, m().em("galope"))
+	var pegou: bool = await _ate(func() -> bool:
+		jog().ficha.vida = jog().ficha.vida_max()
+		if not jogo.estado.trouxa.is_empty() and jogo._da_trouxa().distance_to(jog().global_position) > 2.0 and jog().estado == Jogador.LIVRE:
+			jog().global_position = jogo._da_trouxa() + Vector3(.8, .1, 0)
+		if jogo.convite() == "Pegar a trouxa":
+			jog().comando.pedir("interagir")
+		return jogo.estado.trouxa.is_empty(), 12.0)
+	certo("pegou a trouxa de volta", pegou and jog().ficha.vintens >= 200, jog().ficha.vintens)
+	await _luta(420.0, 3.0)
 	var parou: bool = await _ate(func() -> bool: return jogo.pontos.tem("galope.nome"), 4.0)
 	certo("ela parou e espera o nome", parou, [p._mula.estado if is_instance_valid(p._mula) else "sumiu", m().em("galope")])
 	await _foto("21-ela-para")
@@ -596,7 +632,7 @@ func _galope() -> void:
 	await _q(10)
 	certo("aprendeu Rastilho", "Rastilho" in jog().ficha.magias)
 	var g := p.grande().onde
-	jogo.por_em(g.x + 70, g.z + 60, atan2(70, 60))
+	jogo.por_em(g.x - 62, g.z + 78, atan2(-62, 78))
 	jogo.camera.altura = 0.28
 	await _q(150)
 	await _foto("24-lume-velho")
@@ -637,9 +673,14 @@ func _dia_seguinte() -> void:
 
 func _guardar_e_abrir() -> void:
 	print("-- menus e salvamento")
+	jogo.estado.marcas["marca_x"] = Caderno.vila("Arraial do Pequi").x
+	jogo.estado.marcas["marca_z"] = Caderno.vila("Arraial do Pequi").z
 	for a: String in Menu.ABAS + ["Pausa", "Opções"]:
 		jogo.menu.abrir(a)
 		await _q(3)
+		var tela := jogo.menu.get_viewport_rect()
+		var fora := jogo.menu.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return not b.get_global_rect().position.x >= tela.position.x or b.get_global_rect().end.x > tela.end.x + 1.0)
+		certo("botões de %s cabem na tela" % a, fora.is_empty(), fora.map(func(b: Button) -> String: return b.text))
 		await _foto("30-" + a.to_lower().replace("ç", "c").replace("õ", "o").replace("í", "i"))
 		jogo.menu.fechar()
 	for l: String in Gente.LOJAS:

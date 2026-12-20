@@ -44,6 +44,8 @@ var montaria: Montaria                      ## vazio quando esta a pe
 var municao := "Flecha de Caça"
 var rapido := 0                             ## qual dos espacos de acesso rapido esta em uso
 var na_agua := false
+var conversando := false                    ## ninguem apanha no meio de uma conversa
+var maos_vazias := false                    ## na cripta, antes de pegar o objeto da classe
 var _combo := 0
 var _combo_vale := 0.0
 var _golpe := {}
@@ -126,6 +128,11 @@ func vestir_arma() -> void:
 		boneco.segurar("mao_d", {"faca": "faca", "facao": "facao", "lanca": "lanca", "vara": "vara"}.get(a.familia, "facao"))
 	if esc and not acoes.em_punho:
 		boneco.segurar("mao_e", "escudo", Vector3(.06, -.02, .01), Vector3(0, 0, -90))
+	if maos_vazias:
+		boneco.guarda = "nada"
+		boneco.duas_maos = false
+		boneco.segurar("mao_d", "")
+		boneco.segurar("mao_e", "")
 
 ## O efeito proprio do modelo de arma em uso.
 func feitio(nome: String) -> bool:
@@ -214,7 +221,7 @@ func _carga() -> int:
 
 # ---------------------------------------------------------------- estados
 func _livre(quero: Vector3, dt: float) -> Vector3:
-	var guardado := comando.bloquear and ficha.folego > 0.0
+	var guardado := comando.bloquear and ficha.folego > 0.0 and not maos_vazias
 	if guardado and not _bloqueava:
 		_desde_bloqueio = 0.0 if _desde_soltar > 0.35 else 1.0     # levantar e baixar sem parar nao renova o aparo
 		boneco.tocar("bloquear", true)
@@ -265,7 +272,7 @@ func _livre(quero: Vector3, dt: float) -> Vector3:
 			conjurar(ficha.acoes[i])
 			if estado != LIVRE:
 				return Vector3.ZERO
-	if ficha.folego > 0.0:
+	if ficha.folego > 0.0 and not maos_vazias:
 		var pesado := comando.quer("pesado")
 		if pesado or comando.quer("leve"):
 			if ficha.arma().familia == "arco":
@@ -856,7 +863,7 @@ func descansou() -> void:
 # ---------------------------------------------------------------- apanhar
 ## Devolve o que aconteceu: esquivou, triz, aparou, bloqueou, quebrou ou acertou.
 func receber(g: Dictionary) -> String:
-	if estado in [MORTO, CENA]:
+	if estado in [MORTO, CENA] or conversando:
 		return "nada"
 	em_combate = 6.0
 	if estado == ESQUIVA and _desde_esquiva <= janela_esquiva:

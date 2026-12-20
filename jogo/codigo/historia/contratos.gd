@@ -112,7 +112,7 @@ func _comecar_escolta(p: Vector3) -> void:
 	s.vel = 5.2
 	m.seguindo = s
 	var de := jog().global_position
-	m.gatilho("contrato.meio", de.lerp(p, 0.55), 60.0, func() -> void:
+	m.gatilho("contrato.meio", Trilha.em(de, p, 0.5), 55.0, func() -> void:
 		jogo().hud.fala("O viajante", "Tem gente no escuro. Está ouvindo?")
 		for c in jogo().nascer("sem_nome" if randf() < .5 else "bandoleiro", jog().global_position + jog().frente() * 24.0, 3, 4.0):
 			c.acordar())
