@@ -3,6 +3,7 @@ extends RefCounted
 ## O que se carrega, se usa, se fabrica, se compra e se vende (design/4-itens.md).
 
 signal mudou
+signal fabricou(nome: String)
 
 const OLEOS_MAX := 3
 const VENDA := 0.40
@@ -22,11 +23,13 @@ var pecas: Array[Dictionary] = []           ## equipamento guardado: {nome, part
 var receitas := {}                          ## receitas aprendidas
 var rapidos := ["Garrafada de Arnica", "", "", ""]
 var ficha: Ficha
+var alforje_livre := 0.0                   ## kg que o burro leva quando esta por perto
+var oleos_max := OLEOS_MAX                 ## 3 na mochila e mais 3 no alforje
 
 func _init(f: Ficha = null) -> void:
 	ficha = f
 	for r: Dictionary in Tabelas.t().receitas:
-		if not r.equipamento and r.nome != "Tora Suspensa" and int(Tabelas.item(r.nome).get("fase", 9)) == 1:
+		if not r.equipamento and r.nome != "Tora Suspensa" and int(Tabelas.item(r.nome).get("fase", 9)) == 1 and r.nome != "Óleo de Mamona":
 			receitas[r.nome] = true
 
 func quantos(nome: String) -> int:
@@ -35,7 +38,7 @@ func quantos(nome: String) -> int:
 ## Poe na mochila e devolve quantos couberam. So o oleo tem limite de frascos.
 func por(nome: String, q := 1, feita := false) -> int:
 	if Tabelas.item(nome).get("tipo", "") == "oleo":
-		q = mini(q, OLEOS_MAX - _frascos())
+		q = mini(q, oleos_max - _frascos())
 	if q <= 0:
 		return 0
 	itens[nome] = quantos(nome) + q
@@ -75,6 +78,7 @@ func peso() -> float:
 		p += Tabelas.peso(i) * itens[i]
 	for q in pecas:
 		p += Tabelas.peso(q.nome, q.parte)
+	p -= minf(alforje_livre, p)               # o que vai no alforje nao pesa nas costas
 	if ficha:
 		for c in ficha.armas:
 			if c.has("mao") and not c.mao.is_empty():
@@ -129,6 +133,10 @@ func vestir(i: int, conjunto := 0) -> void:
 			if ficha.acessorios.get(e, ""):
 				por_peca(ficha.acessorios[e])
 			ficha.acessorios[e] = q.nome
+			rapidos.resize(5 if ficha.usa("Leitoa de Latão") else 4)
+			for i2 in rapidos.size():
+				if rapidos[i2] == null:
+					rapidos[i2] = ""
 	mudou.emit()
 
 func _soltar_secundaria(conjunto: int) -> void:
@@ -147,7 +155,7 @@ func falta_para(r: Dictionary) -> Dictionary:
 	return f
 
 func pode_fazer(r: Dictionary) -> bool:
-	return receitas.has(r.nome) and falta_para(r).is_empty() and ficha.vintens >= r.vintens and (Tabelas.item(r.nome).get("tipo", "") != "oleo" or _frascos() < OLEOS_MAX)
+	return receitas.has(r.nome) and falta_para(r).is_empty() and ficha.vintens >= r.vintens and (Tabelas.item(r.nome).get("tipo", "") != "oleo" or _frascos() < oleos_max)
 
 func fazer(r: Dictionary) -> bool:
 	if not pode_fazer(r):
@@ -155,6 +163,7 @@ func fazer(r: Dictionary) -> bool:
 	for m: String in r.materiais:
 		tirar(m, r.materiais[m])
 	ficha.vintens -= int(r.vintens)
+	fabricou.emit(r.nome)
 	if r.equipamento:
 		if Tabelas.grupo(r.nome) == "armaduras":
 			for p: String in Ficha.PARTES:

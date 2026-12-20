@@ -10,10 +10,13 @@ var pesado_segura := false
 var pedidos := {}                           ## acao -> segundos que ainda vale: um toque adiantado nao se perde
 
 const GUARDA := 0.28
+const SEGURA := 0.38                        ## tempo de segurar um botao que tem duas funcoes
+const DUAS := {"candeia": "abafar", "consumivel": "proximo"}   ## toque -> o que faz quem segura
+var _ha := {}
 const TECLAS := {
 	frente = [KEY_W], tras = [KEY_S], esquerda = [KEY_A], direita = [KEY_D],
 	esquivar = [KEY_SPACE], pular = [KEY_CTRL], abaixar = [KEY_X], interagir = [KEY_E], classe = [KEY_F],
-	cabaca = [KEY_R], consumivel = [KEY_Q], candeia = [KEY_C], montaria = [KEY_H], mapa = [KEY_M], mochila = [KEY_I], caderno = [KEY_J],
+	cabaca = [KEY_R], consumivel = [KEY_Q], avivar = [KEY_V], candeia = [KEY_C], montaria = [KEY_H], mapa = [KEY_M], mochila = [KEY_I], caderno = [KEY_J],
 	acao1 = [KEY_1], acao2 = [KEY_2], acao3 = [KEY_3], acao4 = [KEY_4], acao5 = [KEY_5], acao6 = [KEY_6], menu = [KEY_ESCAPE],
 }
 const BOTOES := {
@@ -67,10 +70,31 @@ func ler(dt: float) -> void:
 		pedir("pesado" if shift else "leve")
 	if Input.is_action_just_pressed("pesado"):
 		pedir("pesado")
-	for a: String in ["esquivar", "cabaca", "interagir", "travar", "trocar", "pular", "candeia", "classe", "consumivel", "montaria", "acao1", "acao2", "acao3", "acao4", "acao5", "acao6"]:
+	for a: String in DUAS:
+		if Input.is_action_just_pressed(a):
+			_ha[a] = 0.0
+		elif _ha.has(a) and Input.is_action_pressed(a):
+			_ha[a] += dt
+			if _ha[a] >= SEGURA:
+				_ha[a] = -0.2 if a == "consumivel" else -INF
+				pedir(DUAS[a])
+		elif _ha.has(a):
+			if _ha[a] >= 0.0 and _ha[a] < SEGURA:
+				pedir(a)
+			_ha.erase(a)
+	for a: String in ["esquivar", "cabaca", "interagir", "travar", "trocar", "pular", "classe", "avivar", "montaria", "acao1", "acao2", "acao3", "acao4", "acao5", "acao6"]:
 		if Input.is_action_just_pressed(a):
 			pedir(a)
 	passar(dt)
+
+## Esquece tudo: um menu abriu.
+func largar() -> void:
+	mover = Vector2.ZERO
+	correr = false
+	bloquear = false
+	pesado_segura = false
+	pedidos.clear()
+	_ha.clear()
 
 func pedir(a: String) -> void:
 	pedidos[a] = GUARDA

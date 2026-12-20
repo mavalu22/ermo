@@ -137,3 +137,9 @@ func _aplicar() -> void:
 
 static func _v(c: Color) -> Vector3:
 	return Vector3(c.r, c.g, c.b)
+
+## 0 sem sombra do sol, 1 perto, 2 ate longe.
+func sombras(q: int) -> void:
+	sol.shadow_enabled = q > 0
+	if q == 1:
+		sol.directional_shadow_max_distance = minf(sol.directional_shadow_max_distance, 90.0)

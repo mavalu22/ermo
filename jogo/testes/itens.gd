@@ -48,7 +48,9 @@ func _receitas() -> void:
 	var m := _pronta()
 	m.ficha.vintens = 1000
 	var r := Tabelas.receita("Óleo de Mamona")
-	certo("receita de fase 1 ja vem sabida", m.receitas.has("Óleo de Mamona"))
+	certo("receita de fase 1 ja vem sabida", m.receitas.has("Óleo de Sebo"))
+	certo("a do óleo de mamona se aprende com Ambrósio", m.receitas.has("Óleo de Mamona"), false)
+	m.receitas["Óleo de Mamona"] = true
 	certo("Tora Suspensa nao", m.receitas.has("Tora Suspensa"), false)
 	certo("sem material nao faz", m.fazer(r), false)
 	m.por("Mamona", 3)
@@ -144,6 +146,9 @@ func _vestir() -> void:
 	m.vestir(m.pecas.size() - 1)
 	certo("acessorio", m.ficha.acessorios.fivela, "Fivela de Arreio")
 	certo("carga 6 kg maior", m.ficha.carga_max(), 67.0)
+	m.por_peca("Leitoa de Latão")
+	m.vestir(m.pecas.size() - 1)
+	certo("a Leitoa abre o quinto espaco rapido", m.rapidos.size(), 5)
 
 func _consumo() -> void:
 	for n: String in Tabelas.t().itens:

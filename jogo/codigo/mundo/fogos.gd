@@ -167,14 +167,21 @@ func mais_perto(p: Vector3, longe := 5.0) -> Fogo:
 			melhor = f
 	return melhor
 
+func da_vila(nome: String) -> Fogo:
+	for f in lista:
+		if f.tipo == "praca" and f.id == nome:
+			return f
+	return null
+
 func custo(f: Fogo) -> float:
 	return CUSTO.get(f.tipo, 0.0)
 
 ## Acende, se puder. Devolve falso quando falta oleo.
-func acender(f: Fogo, ficha: Ficha) -> bool:
-	if f.aceso or ficha.oleo < custo(f):
+func acender(f: Fogo, ficha: Ficha, gasta := -1.0) -> bool:
+	var q := custo(f) if gasta < 0.0 else gasta
+	if f.aceso or ficha.oleo < q:
 		return false
-	ficha.oleo -= custo(f)
+	ficha.oleo -= q
 	f.aceso = true
 	match f.tipo:
 		"lume_menor":

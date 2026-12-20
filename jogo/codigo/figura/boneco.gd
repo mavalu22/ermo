@@ -24,10 +24,12 @@ var _fase := 0.0
 var _pose: PackedFloat32Array
 var _avisado := false
 var _prende := false
+var vel_da_sela := 0.0
 var _respira := randf() * 10.0
 var _maos := {}
 var _guarda: PackedFloat32Array
 var _guarda_nome := ""
+var montado := false                        ## pernas abertas na sela, o resto livre
 var camada := 1                             ## camada de desenho; 2 para quem leva a candeia
 
 static func preparar(objeto: ShaderMaterial) -> void:
@@ -38,14 +40,20 @@ static func preparar(objeto: ShaderMaterial) -> void:
 		material.set_shader_parameter(k, objeto.get_shader_parameter(k))
 
 func _init(modelo := "morador1") -> void:
-	for o: Array in ossos:
+	_erguer(ossos, modelo)
+	_pose = Pose.de(Pose.BASE)
+	_guarda = _pose
+
+## Monta o esqueleto e veste o corpo. `lista`: nome, pai e posicao de cada junta em repouso.
+func _erguer(lista: Array, modelo: String) -> void:
+	for o: Array in lista:
 		esqueleto.add_bone(o[0])
-	for i in ossos.size():
-		var pai := int(ossos[i][1])
-		var p := Vector3(ossos[i][2], ossos[i][3], ossos[i][4])
+	for i in lista.size():
+		var pai := int(lista[i][1])
+		var p := Vector3(lista[i][2], lista[i][3], lista[i][4])
 		if pai >= 0:
 			esqueleto.set_bone_parent(i, pai)
-			p -= Vector3(ossos[pai][2], ossos[pai][3], ossos[pai][4])
+			p -= Vector3(lista[pai][2], lista[pai][3], lista[pai][4])
 		esqueleto.set_bone_rest(i, Transform3D(Basis(), p))
 		esqueleto.set_bone_pose_position(i, p)
 	add_child(esqueleto)
@@ -56,8 +64,6 @@ func _init(modelo := "morador1") -> void:
 	corpo.skin = esqueleto.create_skin_from_rest_transforms()
 	corpo.skeleton = NodePath("..")
 	corpo.custom_aabb = AABB(Vector3(-1.2, -.3, -1.2), Vector3(2.4, 2.6, 2.4))
-	_pose = Pose.de(Pose.BASE)
-	_guarda = _pose
 
 func cores(cor1: Color, cor2: Color, pele := Color(PELES[0])) -> Boneco:
 	for n in _pecas():
@@ -110,6 +116,13 @@ func tocar(nome: String, prende := false, comeco := 0.0) -> void:
 	_avisado = false
 	_prende = prende
 
+## Duracao e janela de acerto de um gesto, para quem luta.
+func tempos(nome: String) -> Array:
+	return Pose.GESTOS[nome]
+
+func tem_gesto(nome: String) -> bool:
+	return Pose.GESTOS.has(nome)
+
 func parar_gesto() -> void:
 	gesto = ""
 
@@ -136,6 +149,11 @@ func avancar(dt: float) -> void:
 	alvo[8] -= olhar.y
 	if gesto:
 		alvo = _gesticular(dt, alvo, v)
+	if montado:
+		for i in 8:
+			alvo[23 + i] = [62.0, 34.0, 76.0, 4.0][i % 4]
+		alvo[0] = sin(_respira * 9.0) * .03 * minf(vel_da_sela / 6.0, 1.0)
+		alvo[2] = 4.0
 	if gesto == "rolar":
 		_pose = alvo
 	else:

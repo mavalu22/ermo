@@ -32,12 +32,79 @@ func montar(pasta: String) -> void:
 	add_child(chao)
 	add_child(cam)
 	cam.make_current()
+	if pasta.ends_with("bichos"):
+		await _bichos(pasta, chao)
+		get_tree().quit()
+		return
 	await _corpos(pasta)
 	chao.visible = false
 	for nome: String in FOLHAS:
 		await _folha(pasta, nome)
 	await _passos(pasta)
 	get_tree().quit()
+
+## cores de cada bicho: principal, segunda, terceira
+const BICHOS := {"guara": ["#8f5638", "#2a211c", "#d8ccb4"], "queixada": ["#5b4f46", "#3a302a", "#cfc4b0"], "porca": ["#6a5346", "#8d6f5e", "#8d6f5e"], "tamandua": ["#8d8172", "#6b6055", "#8d8172"], "burro": ["#8b7b6b", "#57493e", "#cfc4b0"], "mula": ["#3b2b22", "#241b17", "#3b2b22"], "boi": ["#b5a68e", "#8d7a66", "#cfb89a"], "cascavel": ["#a98e62", "#54432f", "#a98e62"], "vulto": ["#26232b", "#15131a", "#26232b"]}
+
+func _bichos(pasta: String, chao: Node3D) -> void:
+	var g := Node3D.new()
+	add_child(g)
+	var x := -8.4
+	for n: String in BICHOS:
+		var b := Bicho.new(n)
+		b.cores(Color(BICHOS[n][0]), Color(BICHOS[n][1]), Color(BICHOS[n][2]))
+		b.enrolada = 1.0 if n == "cascavel" else 0.0
+		b.position = Vector3(x, 0, -1.6 if n in ["porca", "mula", "boi", "burro"] else 0.6)
+		b.rotation.y = PI / 2 + .55
+		x += 1.2 + b.comp * .55
+		g.add_child(b)
+	var a := Boneco.new("arranca")
+	a.cores(Color("#4a3a30"), Color("#6b5648"))
+	a.scale = Vector3.ONE * 1.45
+	a.position = Vector3(x + .4, 0, -1.0)
+	a.rotation.y = PI + .5
+	g.add_child(a)
+	var h := Boneco.new("vaqueiro")
+	h.position = Vector3(-9.6, 0, 0)
+	h.rotation.y = PI
+	g.add_child(h)
+	cam.fov = 30
+	await _foto(Vector3(0, 2.4, 21), Vector3(0, 1.0, 0), pasta + "/todos.jpg")
+	cam.fov = 14
+	await _foto(Vector3(-2, 1.8, 20), Vector3(-6.4, .9, 0), pasta + "/perto1.jpg")
+	await _foto(Vector3(2, 1.8, 20), Vector3(0.2, 1.0, 0), pasta + "/perto2.jpg")
+	await _foto(Vector3(6, 1.8, 20), Vector3(6.6, 1.2, 0), pasta + "/perto3.jpg")
+	g.queue_free()
+	chao.visible = false
+	for folha: Array in [["guara", ["andar", "correr", "bote", "mordida", "cair"]], ["queixada", ["andar", "correr", "raspar", "dentada", "aberto"]], ["tamandua", ["andar", "em_pe", "abraco", "patada", "cair"]], ["mula", ["andar", "correr", "coice", "empinar", "dobrar"]], ["cascavel", ["andar", "avisar", "bote", "mordida", "cair"]], ["vulto", ["andar", "sorvo", "atravessar", "aberto", "cair"]], ["porca", ["andar", "correr", "fucada", "espojar", "aberto"]]]:
+		var q := Node3D.new()
+		add_child(q)
+		var f := Bicho.new(folha[0])
+		var larg := maxf(f.comp * 1.9, f.alto * 1.5) + .3
+		f.free()
+		for l in 5:
+			for c in 6:
+				var b := Bicho.new(folha[0])
+				b.cores(Color(BICHOS[folha[0]][0]), Color(BICHOS[folha[0]][1]), Color(BICHOS[folha[0]][2]))
+				b.position = Vector3((c - 2.5) * larg, (2 - l) * larg * .78, 0)
+				b.rotation.y = PI / 2 + .25
+				q.add_child(b)
+				b.set_process(false)
+				var gesto: String = folha[1][l]
+				b.enrolada = 1.0 if gesto in ["avisar", "bote"] else 0.0
+				b.bravo = b.enrolada
+				if gesto in ["andar", "correr"]:
+					b.vel = Vector3(0, 0, -b.alto * (1.2 if gesto == "andar" else 6.0))
+					for k in 60 + c * 4:
+						b.avancar(.0167 if gesto == "andar" else .006)
+				else:
+					b.ritmo = 0.0
+					b.tocar(gesto, true, c / 5.0)
+					for k in 40:
+						b.avancar(.1)
+		cam.fov = 30
+		await _foto(Vector3(0, larg * .12, larg * 8.6), Vector3(0, larg * .12, 0), "%s/%s.jpg" % [pasta, folha[0]])
+		q.queue_free()
 
 func _corpos(pasta: String) -> void:
 	var grupo := Node3D.new()

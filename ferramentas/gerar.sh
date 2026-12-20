@@ -13,6 +13,7 @@ echo "2/3 casas, plantas, agua e posicoes"                   # precisa do ruido 
 node ferramentas/exportar/pecas.mjs & a=$!
 node ferramentas/exportar/figuras.mjs & b=$!
 junto $a $b
+node ferramentas/exportar/mapa.mjs                        # usa o relevo e as regioes
 echo "3/3 recursos do Godot"
 "$GD" --headless --path jogo --import > $r/importa.txt 2>&1
 ps=(); for e in texturas retratos malhas figuras terreno; do ferramentas/passo.sh $e 420 & ps+=($!); done

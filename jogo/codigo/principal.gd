@@ -7,6 +7,9 @@ var mundo: Mundo
 var jogo: Jogo
 var camera := CameraLivre.new()
 var args := {}
+var opcoes := Opcoes.new()
+var titulo: Titulo
+var _camada := CanvasLayer.new()
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -22,8 +25,13 @@ func _ready() -> void:
 		add_child(v)
 		v.montar(args.vitrine)
 		return
-	if args.has("roteiro_jogo") or not (args.has("fotos") or args.has("medir")):
+	if args.has("roteiro_jogo") or args.has("medir_jogo") or args.has("classe"):
 		_jogar()
+		return
+	if not (args.has("fotos") or args.has("medir")):
+		set_process(false)
+		add_child(_camada)
+		_titulo()
 		return
 	mundo = Mundo.new()
 	add_child(mundo)
@@ -40,17 +48,51 @@ func _ready() -> void:
 	elif args.has("medir"):
 		_medir.call_deferred()
 
+func _titulo() -> void:
+	get_tree().paused = false
+	if jogo:
+		jogo.queue_free()
+		jogo = null
+		await get_tree().process_frame
+	titulo = Titulo.new()
+	titulo.opcoes = opcoes
+	opcoes.aplicar()
+	_camada.add_child(titulo)
+	titulo.novo.connect(_comecar.bind({}))
+	titulo.carregar.connect(func(n: String) -> void: _comecar(Salvo.ler(n)))
+
+## Um jogo novo, se `d` estiver vazio; senao, o que estava guardado.
+func _comecar(d: Dictionary) -> void:
+	titulo.carregando()
+	for i in 3:
+		await get_tree().process_frame
+	jogo = Jogo.new()
+	add_child(jogo)
+	if d.is_empty():
+		var f := Jogo.ficha_de_partida("vaqueiro")
+		f.oleo = 30.0
+		jogo.montar(f, null, Mochila.new(f), opcoes)
+		jogo.comecar_do_zero()
+	else:
+		var f := Ficha.abrir(d.ficha)
+		jogo.montar(f, Estado.abrir(d.estado), Mochila.abrir(d.mochila, f), opcoes)
+		jogo.retomar(d)
+	jogo.voltar_ao_titulo.connect(_titulo)
+	titulo.queue_free()
+	titulo = null
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 func _jogar() -> void:
 	set_process(false)
 	jogo = Jogo.new()
+	jogo.conduz = not (args.has("roteiro_jogo") or args.has("medir_jogo"))
 	add_child(jogo)
-	var f := Ficha.nova(args.get("classe", "vaqueiro"), args.has("ela"))
-	f.armas.assign([{mao = {familia = {"vaqueiro": "lanca", "mateiro": "arco", "acendedor": "vara"}[f.classe], nivel = 1, raridade = "Simples"}}, {mao = {familia = "facao", nivel = 1, raridade = "Simples"}}])
-	for p: String in Ficha.PARTES:
-		f.armadura[p] = {categoria = "media" if f.classe == "vaqueiro" else "leve", nivel = 1}
-	jogo.montar(f)
-	var c := Dados.povoado("Candelária")
-	jogo.por_em(c.praca[0] + 16, c.praca[1] + 14, 0.8)
+	var f := Jogo.ficha_de_partida(args.get("classe", "vaqueiro"), args.has("ela"))
+	jogo.montar(f, null, Jogo.mochila_de_partida(f), opcoes)
+	if args.get("roteiro_jogo", "").ends_with("historia"):
+		jogo.comecar_do_zero()
+	else:
+		jogo.comecar_na_praca()
 	if args.has("medir_jogo"):
 		var r := RoteiroDeJogo.new()
 		add_child(r)
@@ -63,11 +105,14 @@ func _jogar() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(e: InputEvent) -> void:
-	if jogo == null:
+	if jogo == null or jogo.menu.visible:
 		return
-	if e.is_action_pressed("menu"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
-	elif e is InputEventMouseButton and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	for par in [["menu", "Pausa"], ["mapa", "Mapa"], ["mochila", "Mochila"], ["caderno", "Caderno"]]:
+		if e.is_action_pressed(par[0]) and jogo.jog.estado != Jogador.MORTO:
+			get_viewport().set_input_as_handled()
+			jogo.menu.abrir(par[1])
+			return
+	if e is InputEventMouseButton and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _ir(x: float, z: float, acima: float, giro: float, inclina: float) -> void:

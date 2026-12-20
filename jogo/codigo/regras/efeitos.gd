@@ -6,7 +6,7 @@ signal comecou(nome: String)
 signal acabou(nome: String)
 
 ## faixa da criatura: em chefe a duracao cai pela metade e a porcentagem da vida para um quarto
-const DURACAO := {"Queimando": 5.0, "Envenenado": 12.0, "Gelado": 8.0, "Molhado": 20.0, "Ofuscado": 2.0, "Aberto": 3.0, "Preso": 3.0, "Assombrado": 10.0, "Guardado": 10.0, "Animado": 15.0, "Alimentado": 1200.0, "Descansado": 1200.0, "Sumindo": 10.0}
+const DURACAO := {"Queimando": 5.0, "Envenenado": 12.0, "Gelado": 8.0, "Molhado": 20.0, "Ofuscado": 2.0, "Aberto": 3.0, "Preso": 3.0, "Assombrado": 10.0, "Guardado": 10.0, "Animado": 15.0, "Alimentado": 1200.0, "Descansado": 1200.0, "Sumindo": 10.0, "Dormindo": 10.0, "Manso": 6.0, "Caido": 1.1, "Calado": 8.0, "Devagar": 4.0}
 const ABERTO := {"comum": 3.0, "forte": 3.0, "elite": 2.0, "chefe": 1.5, "jogador": 1.5}
 const TETO_VENENO := {"comum": 1.0, "forte": 1.0, "elite": 0.02, "chefe": 0.004, "jogador": 1.0}
 
@@ -75,7 +75,7 @@ func passar(dt: float, vida_max: float) -> float:
 func velocidade() -> float:
 	if tem("Preso") or tem("Aberto"):
 		return 0.0
-	return 0.75 if tem("Gelado") else 1.0
+	return (0.75 if tem("Gelado") else 1.0) * (0.5 if tem("Devagar") else 1.0)
 
 func dano_causado() -> float:
 	return (0.15 if tem("Animado") else 0.0) - (0.20 if tem("Assombrado") else 0.0)

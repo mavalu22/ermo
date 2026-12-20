@@ -9,6 +9,8 @@ var altura := -0.12
 var distancia := 3.9
 var camera := Camera3D.new()
 var sensivel := 0.0026
+var inverter := false
+var forca_do_tremor := 1.0
 var _longe := 3.9
 var _tremor := 0.0
 var _raio := PhysicsRayQueryParameters3D.new()
@@ -24,10 +26,10 @@ func _ready() -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		giro -= e.relative.x * sensivel
-		altura = clampf(altura - e.relative.y * sensivel, -1.25, 0.95)
+		altura = clampf(altura - e.relative.y * sensivel * (-1.0 if inverter else 1.0), -1.25, 0.95)
 
 func tremer(f: float) -> void:
-	_tremor = maxf(_tremor, f)
+	_tremor = maxf(_tremor, f * forca_do_tremor)
 
 func frente() -> Vector3:
 	return Vector3(-sin(giro), 0, -cos(giro))

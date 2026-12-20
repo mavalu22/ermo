@@ -27,7 +27,7 @@ func _initialize() -> void:
 		if g[Mesh.ARRAY_VERTEX].size() != int(d.v) or (d.has("os") and g[Mesh.ARRAY_WEIGHTS].size() != int(d.v) * 4):
 			ruins += 1
 	var f := FileAccess.open("res://gerado/figuras/ossos.json", FileAccess.WRITE)
-	f.store_string(JSON.stringify({ossos = dados.ossos}))
+	f.store_string(JSON.stringify({ossos = dados.ossos, bichos = dados.bichos}))
 	f.close()
 	print("figuras: %d, %d ruins no disco" % [dados.malhas.size(), ruins])
 	if ruins == 0:

@@ -20,6 +20,8 @@ const TETO_ATRIBUTO := 30
 
 var classe := "vaqueiro"
 var feminino := false
+var pele := 0
+var candeeira := false                      # como o povo chama: Candeeiro ou Candeeira
 var nome := "Candeeiro"
 var nivel := 1
 var xp := 0
@@ -32,6 +34,12 @@ var conjunto := 0
 var armadura := {}                          # parte -> {categoria, nivel, raridade, melhoria}
 var acessorios := {}                       # cordao, anel, fivela -> nome
 var comida := {}                           # {nome, resta}: um prato por vez
+var comida2 := {}                          # o segundo prato, de quem guarda o Cheiro de Café Coado
+var ponta_acesa := false                   # Sete Leguas
+var dedal := false                         # o proximo golpe nao fere
+var segurou_na_sela := false
+var sumindo := false                       # a barra de Esquecimento encheu
+var descansado := 0.0                      # segundos com 10% a mais de experiencia
 var unto := {}                             # {efeito, resta}: passado na arma
 var resiste_por := {}                      # {valores, resta}: resistencia de um preparo
 var fumaca := 0.0                          # medidas de oleo de sebo que ainda faltam queimar
@@ -56,6 +64,11 @@ static func nova(c: String, fem := false) -> Ficha:
 	f.feminino = fem
 	for a: String in CLASSES[c].atributos:
 		f.atributos[a] += 2
+	if c == "acendedor":
+		f.magias.append("Tição")
+		f.acoes = ["Clarão", "Tição", "", "", "", ""]
+	elif c == "mateiro":
+		f.acoes = ["Clarão", "Revelar", "", "", "", ""]
 	f.encher()
 	return f
 
@@ -64,7 +77,7 @@ func nome_da_classe() -> String:
 
 # ---------------------------------------------------------------- recursos
 func vida_max() -> float:
-	return 60.0 + 10.0 * atributos.vigor + 5.0 * nivel + comeu("vida")
+	return (60.0 + 10.0 * atributos.vigor + 5.0 * nivel + comeu("vida")) * (0.75 if sumindo else 1.0)
 
 func folego_max() -> float:
 	return 60.0 + 4.0 * atributos.fibra
@@ -90,17 +103,26 @@ func usa(acessorio: String) -> bool:
 
 ## O que a comida da vez acrescenta a um valor.
 func comeu(o_que: String) -> float:
-	return Consumo.COMIDA.get(comida.get("nome", ""), {}).get(o_que, 0.0)
+	return Consumo.COMIDA.get(comida.get("nome", ""), {}).get(o_que, 0.0) + Consumo.COMIDA.get(comida2.get("nome", ""), {}).get(o_que, 0.0)
+
+## Quantas partes do mesmo conjunto de armadura esta vestindo.
+func pecas_do(conjunto_de: String) -> int:
+	return armadura.values().filter(func(p: Dictionary) -> bool: return p.get("nome", "") == conjunto_de).size()
+
+## Veste alguma categoria em que a classe nao e proficiente?
+func armadura_estranha() -> bool:
+	return armadura.values().any(func(p: Dictionary) -> bool: return p.categoria not in CLASSES[classe].armaduras)
 
 ## Resistencia a um tipo de dano, de 0 a 0,75.
 func resistencia(tipo: String) -> float:
-	var r: float = Consumo.COMIDA.get(comida.get("nome", ""), {}).get("resiste", {}).get(tipo, 0.0)
+	var r: float = Consumo.COMIDA.get(comida.get("nome", ""), {}).get("resiste", {}).get(tipo, 0.0) + Consumo.COMIDA.get(comida2.get("nome", ""), {}).get("resiste", {}).get(tipo, 0.0)
 	r += resiste_por.get("valores", {}).get(tipo, 0.0)
 	return minf(r, 0.75)
 
 ## Passa o tempo do que foi comido, passado ou bebido.
 func passar(dt: float) -> void:
-	for c: String in ["comida", "unto", "resiste_por"]:
+	descansado = maxf(0.0, descansado - dt)
+	for c: String in ["comida", "comida2", "unto", "resiste_por"]:
 		var d: Dictionary = get(c)
 		if not d.is_empty():
 			d.resta -= dt
@@ -122,7 +144,7 @@ static func custo_do_nivel(n: int) -> int:
 func ganhar_xp(q: int) -> void:
 	if nivel >= NIVEL_MAX:
 		return
-	xp += q
+	xp += roundi(q * (1.1 if descansado > 0.0 else 1.0)) if not sumindo else 0
 	while nivel < NIVEL_MAX and xp >= custo_do_nivel(nivel):
 		xp -= custo_do_nivel(nivel)
 		nivel += 1
@@ -187,7 +209,7 @@ static func reduzir(dano_bruto: float, def: float) -> float:
 # ---------------------------------------------------------------- guardar
 func salvar() -> Dictionary:
 	var d := {}
-	for c: String in ["classe", "feminino", "nome", "nivel", "xp", "atributos", "pontos_atributo", "pontos_oficio", "pratica", "armas", "conjunto", "armadura", "melhorias", "fagulhas", "vintens", "acessorios", "comida", "unto", "resiste_por", "fumaca", "magias", "habilidades", "acoes", "lembrancas", "vida", "folego", "brasa", "oleo", "esquecimento", "goles"]:
+	for c: String in ["classe", "feminino", "nome", "nivel", "xp", "atributos", "pontos_atributo", "pontos_oficio", "pratica", "armas", "conjunto", "armadura", "melhorias", "fagulhas", "vintens", "acessorios", "comida", "unto", "resiste_por", "fumaca", "comida2", "pele", "candeeira", "sumindo", "descansado", "magias", "habilidades", "acoes", "lembrancas", "vida", "folego", "brasa", "oleo", "esquecimento", "goles"]:
 		d[c] = get(c)
 	return d
 

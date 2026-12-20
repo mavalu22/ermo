@@ -58,15 +58,21 @@ static func lume_perto(p: Vector2, e: Estado, raio := LUME_M) -> bool:
 			return true
 	return false
 
-static func em(p: Vector2, e: Estado) -> int:
+## Luz de Lume, de cidade ou de fogo de praca: abriga de tudo e barra qualquer criatura do Breu.
+static func luz_forte(p: Vector2, e: Estado) -> bool:
 	if lume_perto(p, e):
-		return 0
+		return true
 	for v: Dictionary in Dados.mundo.povoados:
+		if absf(v.x - p.x) > 700.0 or absf(v.z - p.y) > 700.0:
+			continue
 		var d := Vector2(v.x, v.z).distance_to(p)
-		if v.t == "cidade" and d < v.raio * 1.05:
-			return 0
-		if v.t != "cidade" and d < VILA_M and e.vila(v.n) > Estado.ABANDONADA:
-			return 0
+		if v.t == "cidade" and d < v.raio * 1.05 or v.t != "cidade" and d < VILA_M and e.vila(v.n) > Estado.ABANDONADA:
+			return true
+	return false
+
+static func em(p: Vector2, e: Estado) -> int:
+	if luz_forte(p, e):
+		return 0
 	var acesa: bool = e.grandes.has(Dados.regioes[Dados.indice(p.x, p.y)])
 	var col := (2 if acesa else 0) + int(e.noite())
 	var g: int = CAMPO[col]
@@ -85,17 +91,17 @@ static func em(p: Vector2, e: Estado) -> int:
 ## Alcance da candeia em metros.
 static func alcance(ficha: Ficha, grau: int, em_punho: bool, abafada: bool) -> float:
 	if ficha.oleo <= 0.0 and grau > 0:
-		return SEM_OLEO
+		return 6.0 if "A Janela Acesa de Casa" in ficha.lembrancas else SEM_OLEO
 	if abafada:
 		return ABAFADA
 	return ALCANCE[grau] * ficha.alcance_da_luz() / 12.0 * (1.5 if em_punho else 1.0)
 
 ## Passa o tempo no escuro: gasta oleo e, sem ele, enche o Esquecimento.
-static func cobrar(ficha: Ficha, grau: int, dt: float, economia := 0.0) -> void:
+static func cobrar(ficha: Ficha, grau: int, dt: float, economia := 0.0, _em_punho := false) -> void:
 	if grau <= 0:
 		return
 	var gasta: float = OLEO_POR_MINUTO[grau] / 60.0 * dt * (1.0 - minf(economia, 0.60))
 	if ficha.oleo > 0.0:
 		ficha.oleo = maxf(0.0, ficha.oleo - gasta)
 	else:
-		ficha.esquecimento = minf(100.0, ficha.esquecimento + ESQUECE[grau] * dt)
+		ficha.esquecimento = minf(100.0, ficha.esquecimento + ESQUECE[grau] * dt * (0.5 if "A Janela Acesa de Casa" in ficha.lembrancas else 1.0))

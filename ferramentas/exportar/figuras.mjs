@@ -2,6 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { carregarMaquete, SAIDA } from "./comum.mjs";
+import { fazerBichos } from "./bichos.mjs";
 const M = await carregarMaquete(), { MAT, TONS, FL, Malha, limita, suave } = M, mist = (a, b, t) => a + (b - a) * t;
 const R = MAT.reboco, T = MAT.pano, C = MAT.casca, F = MAT.ferro, TB = MAT.tabua, PA = MAT.palha;
 
@@ -109,5 +110,6 @@ function grava(nome, m) {
   ind[nome] = { v: q, f: n / 3, p: guarda(p), n: guarda(no), uv: guarda(pega(m.uv, 2, Float32Array)), c: guarda(pega(m.m, 4, Uint8Array)), ao: guarda(ao), i: guarda(ix) }; if (m.os) { ind[nome].os = guarda(pega(m.os, 4, Int32Array)); ind[nome].pe = guarda(pega(m.pe, 4, Float32Array)); }
 }
 for (const k in MODELOS) grava(k.replace("ç", "c"), corpo(MODELOS[k])); for (const k in ARMAS) { const m = new Figura(); ARMAS[k](m); delete m.os; grava("mao_" + k, m); }
-writeFileSync(join(SAIDA, "figuras.bin"), Buffer.concat(partes)); writeFileSync(join(SAIDA, "figuras.json"), JSON.stringify({ ossos: OSSOS, malhas: ind }));
+const bichos = {}; fazerBichos({ TONS, MAT, FL, Figura, grava, PESO, GENTE: OSSOS, guardaOssos: (n, ossos, mais) => { bichos[n] = { ossos, ...mais }; } });
+writeFileSync(join(SAIDA, "figuras.bin"), Buffer.concat(partes)); writeFileSync(join(SAIDA, "figuras.json"), JSON.stringify({ ossos: OSSOS, bichos, malhas: ind }));
 const g = Object.entries(ind).filter(e => e[1].os).map(e => e[1].f); console.log(`${g.length} corpos (${Math.min(...g)} a ${Math.max(...g)} faces) e ${Object.keys(ARMAS).length} objetos de mao`);

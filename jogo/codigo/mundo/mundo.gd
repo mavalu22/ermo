@@ -217,7 +217,11 @@ func _tem_luz(x: float, z: float, e: Estado) -> bool:
 			return p.t == "cidade" or e.vila(p.n) > Estado.ABANDONADA
 	return e.grandes.has(Dados.regioes[Dados.indice(x, z)]) or Graus.lume_perto(Vector2(x, z), e)
 
-## Nivel da agua no ponto, ou -999. So lagoas e mar; rio e raso.
+## Altura da agua no ponto: mar ou lagoa.
+func nivel_da_agua(x: float, z: float) -> float:
+	return maxf(0.0, Dados.lagos[Dados.indice(x, z)])
+
+## So lagoas e mar; rio e raso.
 func na_agua(x: float, z: float) -> bool:
 	var h := altura(x, z)
 	return h < 0.1 or Dados.lagos[Dados.indice(x, z)] > h + 0.1
